@@ -1,4 +1,4 @@
-# Mass gap and confinement for 3D SU(2) Wilson lattice gauge theory at every β ∈ (0, 1.80]
+# Transfer-matrix gap and area law for 3D SU(2) Wilson lattice gauge theory at 0 ≤ β ≤ 1.80
 
 **Status: SKELETON — not yet assembled, not published.** This folder is the planned clean public repository. It will contain only material that
 is stable, reviewed and reproducible. The full working history (explorations, closed routes, numerical studies of the continuum problem) stays in

@@ -9,3 +9,6 @@ import LeanPilot.Doubling16
 import LeanPilot.SeedThreshold
 import LeanPilot.LemmaA
 import LeanPilot.StrongSeed
+import LeanPilot.AreaLawScalar
+import LeanPilot.AreaLawModel
+import LeanPilot.AreaLaw

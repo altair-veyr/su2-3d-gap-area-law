@@ -1,7 +1,7 @@
 6d61b1b91d764c18bfea4715e1f2ed0012ce0fe5c1fdd7c0b9e957fbb62edd9a  ./CITATION.cff
 1913bdb9b9975bdb6da6cf7dab5d7c546ebaa302db6e1c561c38b7761b8b4f27  ./LICENSE
 9ec101b8dbad31b391b7ca9ab77e95d9d4f6752b2a7415cbf987ca163dcad74d  ./LICENSE-CC-BY-4.0
-b60e654cc7982dcbcaee19256dc66596d67b20124e01c6272b257abcc56e47a1  ./README.md
+7c318e7ed71542d182fb4bf5ee9f58b5829d00df35fc44c88944b128b6c06ca0  ./README.md
 4246430c5daeb856bcb2df04490a1b440e221c49d03086772a2eb49754b07ac6  ./area-law-band-opus/README.md
 35c568e52ee0428c5c86ed458cbbf5e94ca0e043cf9b37578dacf75c047f874a  ./area-law-band-opus/bh_chain.out
 af99c7a1ae749ef5db404766d0d6a77ff3947e6e91f83ad726aad79b9402f4b7  ./area-law-band-opus/bh_chain.py
@@ -1153,7 +1153,10 @@ efeea945911675cb8c648791cee5927f49bb617a4728787dc890ed263dba5e11  ./insertion-pr
 6b857754247d9128c4ef50c017500715c77f9067a21d24129f075e6e951d59ef  ./insertion-proof/check_float.log
 23fc63a07978fbcf17e7b633a2244da64aaff171475edd4ad91320c72062cb36  ./insertion-proof/check_float.py
 a4450dbadef95be6dadea8f0ffae0a4f6635ecfd345be2560fa60a0c2c9fae9d  ./insertion-proof/exact3j.py
-7b9eba2a9318a0488e067e98615993cd725ea0eea6e6494240219916017cb2c6  ./lean-pilot/LeanPilot.lean
+0d3ea0cceb1a9d8ad6fab3412a99990488dc12b521fc4c47f1929d16b9711c2d  ./lean-pilot/LeanPilot.lean
+9df71f2d1bb80c92df8c9983996b163ba5d7735dfb9a402391d6b4eeb761f041  ./lean-pilot/LeanPilot/AreaLaw.lean
+da264e266aac237c7d7c019dbd4c3ea832e2c17aa85f1a7ebe6daaae27e5335b  ./lean-pilot/LeanPilot/AreaLawModel.lean
+50e7a565323eed47b2ec286f384a89f0c603657ceeab5115011abd84340c161d  ./lean-pilot/LeanPilot/AreaLawScalar.lean
 a88fef4d3efa63c9f9f5c948dd5ba1de3ea09d828ce8388ee83fa3d039e734a4  ./lean-pilot/LeanPilot/Basic.lean
 ecd03e0505e4e72d328d8fe56299fa08ddf0b53007b35a2cbc64c5521012895d  ./lean-pilot/LeanPilot/Constants.lean
 aa638705ed6fcc5975092b001ab35e220bc6d36edabd38f64d0a238304246766  ./lean-pilot/LeanPilot/Doubling.lean
@@ -1165,7 +1168,7 @@ aa638705ed6fcc5975092b001ab35e220bc6d36edabd38f64d0a238304246766  ./lean-pilot/L
 41fcc044bac3e2a7246c36944f73c499bb09e386895418c3352d5a47daca3563  ./lean-pilot/LeanPilot/SpectralMatrix.lean
 eeb8bdfab61aa71675e7db10b578d1c9855955e5785ee21bfc4d72a805ea132d  ./lean-pilot/LeanPilot/SpectralV.lean
 1084b84572e6ad009157040601256da28f2236196219b3bf94b9363991a585bd  ./lean-pilot/LeanPilot/StrongSeed.lean
-ffcf7e68f33ce2719c4ae04d36190f15add28a543164ca6932e000fcbfc1f11f  ./lean-pilot/README.md
+5c383de0d3d0f5054a4b1bd9698f6e00ff51a5c87f01862c0cc0b7d6675ac1c9  ./lean-pilot/README.md
 0a5f897e400b4332de0c9d7c4f9df8436ce7985bebc7104a04914ad03576b506  ./lean-pilot/lake-manifest.json
 f65bc5a72914184350bc0c282b9e3159fddd5896266b6041b0f4696d6749ab20  ./lean-pilot/lakefile.toml
 582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  ./lean-pilot/lean-toolchain

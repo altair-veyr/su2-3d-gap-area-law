@@ -260,6 +260,57 @@ numerici di 8 log Ẑ₂₂₂ (celle certificate di `full-band/`) non sono in L
 Tempi (portatile, `lake env lean -j 4`): LemmaA 6,2 s (3,2 GB RSS, 483 righe), StrongSeed 2,4 s (3,2 GB, 221 righe);
 `lake build` completo 10 s.
 
+### 10. `LeanPilot/AreaLawScalar.lean`, `AreaLawModel.lean`, `AreaLaw.lean` — Teorema AL, parte astratta (13 dic 2026)
+Fonte: `bh-foundation/README.md` §3 (riscrittura della parte di BH sulla legge dell'area; SA Lemmi 18.8–18.11, 18.14,
+Prop. 18.15, 18.16(a,b), 18.7) con le correzioni di `review-bh-foundation/README.md`; costanti di `bh-foundation/constants.py`.
+**Enunciato in parole.** Nel modello astratto, se il seme soddisfa e(l) = 2F(l,2l,2l) − F(2l,2l,2l) ≤ x₀ ≤ 0,069, allora con
+θ = 12,9·x₀ il peso del twist sui cubi n = 2^i l decade come θ^{n²/(2l²)} (V6), e, **sotto l'ipotesi S4** (twist ⇒ loop,
+Tomboulis–Yaffe / SA 18.11), ogni punto limite lungo i cubi dà **0 ≤ ν(W_{R×T}) ≤ θ^{RT/(2l²)}**; per l = 4, **θ^{RT/32}**.
+
+**Modello** (`structure TwistModel`): `F a b c = log Z`, simmetrica nei lati; `Spec` = spettro finito (autovalore massimo
+λ₀ > 0, gli altri in [0, λ₀]) di un operatore di trasferimento autoaggiunto positivo; **S1** `F_eq`: Z(t,b,c) = Σλ_i(b,c)^t
+(per simmetria anche nelle direzioni 2 e 3); **S2** `elec`: Z − Z⁻ = 2Σ_{i∈dispari} λ_i^t con il settore dispari (flusso del
+centro) che non contiene λ₀ (Jentzsch); **S3** `mag`: Z⁻(a,t,c) = Σμ″_i(a,c)^t con λ₋ > 0 (cioè 0 < Z⁻); Z⁻ simmetrico 1↔3;
+minorante lineare F ≥ κ|box|. Tutto solo per lati ≥ m0 (SA: ≥ 3). Pressione P = inf F/|box|, δ = F − |box|P, z₋ = (Z − Z⁻)/(2Z),
+ε_v = log(λ₀/λ₋). Il seme è `structure Seed` (l ≥ m0, 0 < x₀ ≤ 0,069, e(l) ≤ x₀).
+
+| Lean | Enunciato (`bh-foundation/README.md` §3) |
+|---|---|
+| `sum_pow_le_pow_sum`, `Spec.r_mul_le`, `Spec.Z_mul_le`, `Spec.logZ_div_anti` | D1: Σκ^M ≤ (Σκ)^M; r_{Mt} ≤ r_t^M; F/\|n\| non cresce in nessun lato |
+| `doubling_D2`, `TwistModel.D2_dir1` | D2: D ≥ log(1+r_t) ≥ 0; D < log 2 ⇒ η ≤ ϖ(e^D−1), D′ ≤ ω(D) (ramo r_t < 1, punto 2 del referee) |
+| `omega_scale`, `varpi_exp_scale`, `Psi_le`, `Phi_le`, `varpi_x_le`, `varpi_Y1_le` | K1–K2: Ψ(x) ≤ 12,9x², Φ(x) ≤ 19,89x², ϖ(e^x−1) ≤ 0,51832x, ϖ(e^{Y₁}−1) ≤ 1,0999x per x ≤ 0,069 |
+| `TwistModel.D3` | D3: e(2m) ≤ Ψ(e(m)), X(2m) ≤ Φ(e(m)) (telescopi con pesi 4, 2, 1) e i due numeri termici |
+| `Seed.seed_decay` | 12,9·e(2^k l) ≤ θ^{2^k} |
+| `Seed.r1`, `Seed.r2`, `Seed.δc_bound`, `Seed.dyadic_sum` | D4: r_n(n,n) ≤ 0,001615𝗍, r_n(2n,n) ≤ 0,00732𝗍, δ_c(n) ≤ 0,01655𝗍 (K3) |
+| `TwistModel.cube_approx`, `telescope`, `δc_le` | passaggio alla pressione: limite di F/n³ sui cubi diadici = inf; δ_c(n) = Σ 8^{−i−1}X(2^i n) (punto 2 del referee) |
+| `TwistModel.zm_le_elec` | S2 ⇒ z₋ ≤ r/(1+r) (SA 18.9(b)) |
+| `TwistModel.top_mg_le`, `εv_nonneg` | 0 < λ₋ ≤ λ₀ da 0 < Z⁻ ≤ Z con radici n-esime (punto 1 del referee) |
+| `TwistModel.V1` | V1: z₋(K₁a,b,K₃c) ≤ [z₋ e^δ]^{K₁K₃}, potenze intere |
+| `TwistModel.V2i`, `TwistModel.V2ii` | V2(i), V2(ii) |
+| `Seed.V3` | V3: l′ε_v(l′,l′) ≤ 0,01643θ^{l′/l} (K4) |
+| `Seed.V5` (passo = V4) | V4–V5: l_jε_v(l_j,l_j) ≤ 0,0165·2^{−j}θ^{2·4^j} (K5, K6; margine 9,03·10⁻⁵ contro 0,0165) |
+| `Seed.V6`, `Seed.V6_max`, `Seed.V6_simple` | V6: z₋(n,n,n) ≤ (0,0096M)^{M²}θ^{n²/2l²} ≤ max{1; 0,0096√(n/l)}^{n/l}θ^{n²/2l²} (K7) |
+| `Seed.area_law`, `Seed.area_law_l4` | Teorema AL: 0 ≤ ν(W) ≤ θ^{RT/(2l²)}; l = 4: θ^{RT/32} |
+| `TwistModel.X_eq_Δc` | X(n) = `Δc` di `OrdinaryDoubling` (collegamento con la mappa del raddoppio) |
+
+Tutte le costanti di `constants.py` (K1–K7) sono dimostrate in Lean con i maggioranti di Taylor di Mathlib (`exp_bound'`) e
+minoranti razionali delle radici; unica variante: in K7 il fattore δ ≤ 0,0523 si ottiene da K5 (2^{j+1}θ^{2^{j+1}} ≤ 3,153,
+0,01655·3,153 ≤ 0,0523) invece che da 1/(e·log(1/0,8901)). Etichetta: **[D, verificato da Lean]** nel modello astratto.
+
+**Che cosa resta ipotesi (§10).** (i) Dimensione finita: gli operatori di trasferimento di Wilson (classe traccia su
+L²(SU(2)^{sezione})) sono sostituiti da spettri finiti; non si costruiscono dalle matrici (manca il ponte `Spec` ↔ matrice con
+settori, che darebbe S2 dal teorema spettrale). (ii) S1, S2, S3 (rappresentazioni spettrali di Z e Z⁻, settore dispari senza λ₀,
+0 < Z⁻), la simmetria di F e di Z⁻ e il minorante lineare: sono i campi di `TwistModel`, cioè l'integrazione di Haar e la
+positività dei trasferimenti (punto 1 del referee) **non** sono dimostrate. (iii) **S4** (twist ⇒ loop di Wilson, SA 18.11 /
+Tomboulis–Yaffe, con traccia a due cariche e Hölder) è l'ipotesi `hS4` di `area_law`. (iv) Il punto limite: ν è il limite di
+⟨W⟩ lungo una sottosuccessione dei cubi (la compattezza debole delle misure non è formalizzata). (v) Il valore del seme
+e(l) ≤ x₀ (celle certificate di `area-law-band*/`, `full-band/`) è l'ipotesi `Seed.he`; la tabella delle fasce di β non è in
+Lean. (vi) La tensione forte σ⁺ (ricorrenza E₀…E₆ di SA 18.16(c)) non è formalizzata.
+**Verifica:** `cd lean-pilot && export PATH=$HOME/.elan/bin:$PATH && LEAN_NUM_THREADS=4 lake build`; gli `#print axioms` in fondo
+ad `AreaLaw.lean` stampano solo `[propext, Classical.choice, Quot.sound]`; nessun `sorry`.
+Tempi (portatile, `lake env lean`, 4 thread): AreaLawScalar 2,8 s (2,9 GB RSS, 497 righe), AreaLawModel 2,3 s (2,9 GB,
+514 righe), AreaLaw 8,4 s (3,4 GB, 610 righe); `lake build` completo (ricompilando i tre file) 14 s, picco 3,4 GB.
+
 ## Che cosa resta fuori
 - Pezzo 1: il caso complesso hermitiano (qui solo reale simmetrico, che è il caso del nucleo di trasferimento reale);
   la versione in dimensione infinita (operatori di classe traccia su L² della fetta);
@@ -532,6 +583,57 @@ values of 8 log Ẑ₂₂₂ (certified cells of `full-band/`) are not in Lean: 
 at the end of both files print only `[propext, Classical.choice, Quot.sound]`; `grep -c sorry` gives 0.
 Times (laptop, `lake env lean -j 4`): LemmaA 6.2 s (3.2 GB RSS, 483 lines), StrongSeed 2.4 s (3.2 GB, 221 lines);
 full `lake build` 10 s.
+
+### 10. `LeanPilot/AreaLawScalar.lean`, `AreaLawModel.lean`, `AreaLaw.lean` — Theorem AL, abstract part (13 Dec 2026)
+Source: `bh-foundation/README.md` §3 (rewrite of the area-law part of BH; SA Lemmas 18.8–18.11, 18.14, Prop. 18.15,
+18.16(a,b), 18.7) with the corrections of `review-bh-foundation/README.md`; constants from `bh-foundation/constants.py`.
+**Statement in words.** In the abstract model, if the seed satisfies e(l) = 2F(l,2l,2l) − F(2l,2l,2l) ≤ x₀ ≤ 0.069, then with
+θ = 12.9·x₀ the twist weight on the cubes n = 2^i l decays like θ^{n²/(2l²)} (V6), and, **under hypothesis S4** (twist ⇒ loop,
+Tomboulis–Yaffe / SA 18.11), every limit point along the cubes gives **0 ≤ ν(W_{R×T}) ≤ θ^{RT/(2l²)}**; for l = 4, **θ^{RT/32}**.
+
+**Model** (`structure TwistModel`): `F a b c = log Z`, symmetric in the sides; `Spec` = finite spectrum (top eigenvalue λ₀ > 0,
+the others in [0, λ₀]) of a positive self-adjoint transfer operator; **S1** `F_eq`: Z(t,b,c) = Σλ_i(b,c)^t (by symmetry also in
+directions 2 and 3); **S2** `elec`: Z − Z⁻ = 2Σ_{i∈odd} λ_i^t with the odd (centre-flux) sector not containing λ₀ (Jentzsch);
+**S3** `mag`: Z⁻(a,t,c) = Σμ″_i(a,c)^t with λ₋ > 0 (i.e. 0 < Z⁻); Z⁻ symmetric 1↔3; linear lower bound F ≥ κ|box|. All only for
+sides ≥ m0 (SA: ≥ 3). Pressure P = inf F/|box|, δ = F − |box|P, z₋ = (Z − Z⁻)/(2Z), ε_v = log(λ₀/λ₋). The seed is
+`structure Seed` (l ≥ m0, 0 < x₀ ≤ 0.069, e(l) ≤ x₀).
+
+| Lean | Statement (`bh-foundation/README.md` §3) |
+|---|---|
+| `sum_pow_le_pow_sum`, `Spec.r_mul_le`, `Spec.Z_mul_le`, `Spec.logZ_div_anti` | D1: Σκ^M ≤ (Σκ)^M; r_{Mt} ≤ r_t^M; F/\|n\| does not increase in any side |
+| `doubling_D2`, `TwistModel.D2_dir1` | D2: D ≥ log(1+r_t) ≥ 0; D < log 2 ⇒ η ≤ ϖ(e^D−1), D′ ≤ ω(D) (branch r_t < 1, referee point 2) |
+| `omega_scale`, `varpi_exp_scale`, `Psi_le`, `Phi_le`, `varpi_x_le`, `varpi_Y1_le` | K1–K2: Ψ(x) ≤ 12.9x², Φ(x) ≤ 19.89x², ϖ(e^x−1) ≤ 0.51832x, ϖ(e^{Y₁}−1) ≤ 1.0999x for x ≤ 0.069 |
+| `TwistModel.D3` | D3: e(2m) ≤ Ψ(e(m)), X(2m) ≤ Φ(e(m)) (telescopes with weights 4, 2, 1) and the two thermal numbers |
+| `Seed.seed_decay` | 12.9·e(2^k l) ≤ θ^{2^k} |
+| `Seed.r1`, `Seed.r2`, `Seed.δc_bound`, `Seed.dyadic_sum` | D4: r_n(n,n) ≤ 0.001615𝗍, r_n(2n,n) ≤ 0.00732𝗍, δ_c(n) ≤ 0.01655𝗍 (K3) |
+| `TwistModel.cube_approx`, `telescope`, `δc_le` | passage to the pressure: limit of F/n³ along dyadic cubes = inf; δ_c(n) = Σ 8^{−i−1}X(2^i n) (referee point 2) |
+| `TwistModel.zm_le_elec` | S2 ⇒ z₋ ≤ r/(1+r) (SA 18.9(b)) |
+| `TwistModel.top_mg_le`, `εv_nonneg` | 0 < λ₋ ≤ λ₀ from 0 < Z⁻ ≤ Z via n-th roots (referee point 1) |
+| `TwistModel.V1` | V1: z₋(K₁a,b,K₃c) ≤ [z₋ e^δ]^{K₁K₃}, integer powers |
+| `TwistModel.V2i`, `TwistModel.V2ii` | V2(i), V2(ii) |
+| `Seed.V3` | V3: l′ε_v(l′,l′) ≤ 0.01643θ^{l′/l} (K4) |
+| `Seed.V5` (step = V4) | V4–V5: l_jε_v(l_j,l_j) ≤ 0.0165·2^{−j}θ^{2·4^j} (K5, K6; margin 9.03·10⁻⁵ against 0.0165) |
+| `Seed.V6`, `Seed.V6_max`, `Seed.V6_simple` | V6: z₋(n,n,n) ≤ (0.0096M)^{M²}θ^{n²/2l²} ≤ max{1; 0.0096√(n/l)}^{n/l}θ^{n²/2l²} (K7) |
+| `Seed.area_law`, `Seed.area_law_l4` | Theorem AL: 0 ≤ ν(W) ≤ θ^{RT/(2l²)}; l = 4: θ^{RT/32} |
+| `TwistModel.X_eq_Δc` | X(n) = `Δc` of `OrdinaryDoubling` (link with the doubling map) |
+
+All constants of `constants.py` (K1–K7) are proved in Lean from Mathlib's Taylor upper bounds (`exp_bound'`) and rational lower
+bounds for the square roots; one variant: in K7 the factor δ ≤ 0.0523 comes from K5 (2^{j+1}θ^{2^{j+1}} ≤ 3.153,
+0.01655·3.153 ≤ 0.0523) instead of 1/(e·log(1/0.8901)). Label: **[D, verified by Lean]** in the abstract model.
+
+**What remains a hypothesis (§10).** (i) Finite dimension: the Wilson transfer operators (trace class on L²(SU(2)^{slice}))
+are replaced by finite spectra; they are not built from matrices (the bridge `Spec` ↔ matrix with sectors, which would give S2
+from the spectral theorem, is missing). (ii) S1, S2, S3 (spectral representations of Z and Z⁻, odd sector without λ₀, 0 < Z⁻), the
+symmetry of F and Z⁻ and the linear lower bound are the fields of `TwistModel`: the Haar integration and the positivity of the
+transfer operators (referee point 1) are **not** proved. (iii) **S4** (twist ⇒ Wilson loop, SA 18.11 / Tomboulis–Yaffe, with the
+two-charge trace and Hölder) is the hypothesis `hS4` of `area_law`. (iv) The limit point: ν is the limit of ⟨W⟩ along a
+subsequence of the cubes (weak compactness of the measures is not formalized). (v) The seed value e(l) ≤ x₀ (certified cells
+of `area-law-band*/`, `full-band/`) is the hypothesis `Seed.he`; the table of β bands is not in Lean. (vi) The strong tension σ⁺
+(recursion E₀…E₆ of SA 18.16(c)) is not formalized.
+**Check:** `cd lean-pilot && export PATH=$HOME/.elan/bin:$PATH && LEAN_NUM_THREADS=4 lake build`; the `#print axioms` at the end
+of `AreaLaw.lean` print only `[propext, Classical.choice, Quot.sound]`; no `sorry`.
+Times (laptop, `lake env lean`, 4 threads): AreaLawScalar 2.8 s (2.9 GB RSS, 497 lines), AreaLawModel 2.3 s (2.9 GB, 514 lines),
+AreaLaw 8.4 s (3.4 GB, 610 lines); full `lake build` (recompiling the three files) 14 s, peak 3.4 GB.
 
 ## What is left out
 - Piece 1: the complex Hermitian case (here only real symmetric, the case of a real transfer kernel); the

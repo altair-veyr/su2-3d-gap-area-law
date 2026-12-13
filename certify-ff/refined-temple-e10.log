@@ -1,0 +1,38 @@
+prepared 9/5 0 rayleigh ('1.105016327274', '1.105016327285') W leakage cap 7.224515186806
+prepared 9/5 1 rayleigh ('1.037607164713', '1.037607164717') W leakage cap 4.686620415110
+neutral by energy {0: 1, 2: 0, 4: 10, 6: 24, 8: 134, 10: 336} trial terms 53
+baseline 9/5 0 1.519048649537
+baseline 9/5 1 1.175140756446
+neutral E12 configurations 508
+electric tails 9/5 ['0.00010322390030', '0.00003946373392', '0.00001646403641', '0.00000407579278']
+projected 20 / 466
+projected 40 / 466
+projected 60 / 466
+projected 80 / 466
+projected 100 / 466
+projected 120 / 466
+beta 9/5 magnetic 0 e8-r10 variance upper 0.001767180271 upper fourth 1.502084186854
+beta 9/5 magnetic 0 e8-refined variance upper 0.001498314360 upper fourth 1.500523110086
+beta 9/5 magnetic 1 e8-r10 variance upper 0.001158847993 upper fourth 1.165585897303
+beta 9/5 magnetic 1 e8-refined variance upper 0.000981644249 upper fourth 1.164685537008
+projected 140 / 466
+projected 160 / 466
+projected 180 / 466
+projected 200 / 466
+projected 220 / 466
+projected 240 / 466
+projected 260 / 466
+projected 280 / 466
+projected 300 / 466
+projected 320 / 466
+projected 340 / 466
+projected 360 / 466
+projected 380 / 466
+projected 400 / 466
+projected 420 / 466
+projected 440 / 466
+projected 460 / 466
+beta 9/5 magnetic 0 e10-r12 variance upper 0.001415769109 upper fourth 1.500044084044
+beta 9/5 magnetic 0 e10-refined variance upper 0.001377227305 upper fourth 1.499820457815
+beta 9/5 magnetic 1 e10-r12 variance upper 0.000930137280 upper fourth 1.164423931484
+beta 9/5 magnetic 1 e10-refined variance upper 0.000907347614 upper fourth 1.164308196122

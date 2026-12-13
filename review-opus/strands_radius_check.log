@@ -1,0 +1,6 @@
+Clebsch-Gordan: engine exact rationals == independent Racah formula on 9753 entries (doubled spins <= 8); unitarity rows exact
+captured networks: 107
+networks checked: 107 (skipped 0 with a link tensor > 4096 entries)
+107 networks evaluated in 50 digits (0 skipped: memory cap 3 GB): all satisfy |mid - exact| <= declared radius
+max actual/declared ratio = 5.441e-02 ; max abs error = 2.665e-15 ; zero-radius networks = 0
+invariant bases met (40 spin tuples): max |Gram - I| in 50 digits = 1.200e-49

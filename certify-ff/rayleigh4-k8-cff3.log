@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "<project root>/certify-ff/rayleigh8.py", line 21, in <module>
+    exec(compile(source,str(path),"exec"), dict(__file__=str(path),__name__="__main__"))
+  File "<project root>/su2-trc4/code/double8.py", line 305, in <module>
+    main()
+  File "<project root>/su2-trc4/code/double8.py", line 295, in main
+    res = doubled_lower(beta, ar, a.K, tuple(a.drop), verbose=True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project root>/su2-trc4/code/double8.py", line 229, in doubled_lower
+    lat, blocks = geometry(K)
+                  ^^^^^^^^^^^
+  File "<project root>/su2-trc4/code/double8.py", line 100, in geometry
+    assert seen_key not in seen, name
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError: f8x1

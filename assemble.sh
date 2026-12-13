@@ -1,23 +1,43 @@
 #!/usr/bin/env bash
-# Assemble the clean repository from the private working repository (run when the v2 paper is final).
-# Usage: bash assemble.sh /path/to/mass_gap_YM        (dry run by default; add --do to copy)
+# Assemble (refresh) the clean repository from the private working repository `mass_gap_YM/`.
+# Usage: bash assemble.sh /path/to/mass_gap_YM [--do] [DEST]     (dry run by default; --do copies; DEST defaults to this folder)
+# Folder names are kept flat (as in the paper's archive) because scripts refer to siblings by relative path.
+# After copying: privacy substitutions (see PRIVACY below), then regenerate SHA256SUMS (last lines).
 set -euo pipefail
 SRC=${1:?path to mass_gap_YM}; DO=${2:-}
-here=$(cd "$(dirname "$0")" && pwd)
-copy() { # copy SRC_SUBPATH DEST_SUBPATH
-    echo "  $1  ->  $2"
-    if [ "$DO" = "--do" ]; then mkdir -p "$here/$2"; rsync -a --exclude __pycache__ --exclude '*.pyc' --exclude '.stage*' --exclude '.lake' \
-        --exclude 'paper.aux' --exclude 'paper.log' --exclude 'paper.out' --exclude 'paper.blg' --exclude 'paper.toc' "$SRC/$1" "$here/$2/"; fi
+here=$(cd "$(dirname "$0")" && pwd); DEST=${3:-$here}
+EXC=(--exclude __pycache__ --exclude '*.pyc' --exclude '.stage*' --exclude '.lake' --exclude '.gitignore' --exclude '*.pkl'
+     --exclude 'paper.aux' --exclude 'paper.log' --exclude 'paper.out' --exclude 'paper.blg' --exclude 'paper.toc' --exclude 'paper.bbl')
+copy() { # copy SRC_SUBDIR DEST_SUBDIR [extra rsync args]
+    local s=$1 d=$2; shift 2
+    echo "  $s  ->  $d"
+    if [ "$DO" = "--do" ]; then mkdir -p "$DEST/$d"; rsync -a "${EXC[@]}" "$@" "$SRC/$s/" "$DEST/$d/"; fi
 }
 echo "Assembly plan (dry run unless --do):"
-copy paper-2026-v3/            paper
-copy full-band-corrected/      certificates/full-band
-copy seed-reimpl/              certificates/seed-code
-for d in band-grid band-grid-2 certify-ff; do copy "$d/" certificates/band; done
-copy bh-foundation/            area-law
-copy lean-pilot/               lean
-for d in review-full-band review-seed-reimpl review-area-law-band review-bh-foundation review-sa-bh review-sa-bh-gpt \
-         review-lean-seed review-lean-doubling review-lean-threshold review-paper-final review-band-grid-2-full; do
-    copy "$d/" reviews
+# Paper (only these four files)
+copy paper-2026-v3 paper --include=paper.tex --include=refs.bib --include=paper.pdf --include=CHANGES.md --exclude='*'
+# Published paper v1 (hexagon:2612.00919): its tex is read by the check scripts of the [1.50, 1.80] certificate under this name
+copy paper-2026 paper-2026 --include=paper.tex --include=refs.bib --include=paper.pdf --exclude='*'
+# Certificate on [1.50, 1.80] (the published paper) and its shared code
+for d in band-grid band-grid-2 certify-ff su2-traces review-opus review-cfb review-fluxfree review-band-grid-2-full \
+         review-sa-bh review-sa-bh-gpt review-lemmaV review-lemmaV-gpt complete-theory lemma-u1 insertion-proof review-lemma-M; do
+    copy $d $d
 done
-[ "$DO" = "--do" ] && echo "Copied. Next: privacy pass, reproduce.sh, SHA256SUMS." || echo "Nothing copied (dry run)."
+copy seed-reimpl seed-reimpl --exclude cache
+copy lemma-M lemma-M --exclude 'out/*.log' --exclude 'out/*.txt' --exclude 'out/*.out'   # only cert2_*_200.json are used (+ scripts)
+# New cells on (0, 1.50]
+copy full-band-corrected full-band-corrected
+# Area law
+for d in bh-foundation area-law-band area-law-band-opus review-bh-foundation review-area-law-band; do copy $d $d; done
+# Lean (sources only)
+copy lean-pilot lean-pilot --exclude .github --exclude build
+# Reviews of the new components
+copy review-full-band review-full-band --exclude 'out/*.json'
+copy review-seed-reimpl review-seed-reimpl
+copy review-paper-final review-paper-final
+if [ "$DO" = "--do" ]; then
+    # PRIVACY: privacy.py: paths, machine name, prompt references, links to folders not included; files hashed in the paper are never touched
+    python3 "$here/privacy.py" "$DEST"
+    (cd "$DEST" && find . -type f -not -path './.git/*' -not -name SHA256SUMS -print0 | LC_ALL=C sort -z | xargs -0 sha256sum > SHA256SUMS)
+    echo "Copied; SHA256SUMS regenerated. Re-run reproduce.sh before committing."
+else echo "Nothing copied (dry run)."; fi

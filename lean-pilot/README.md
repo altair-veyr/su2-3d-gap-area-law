@@ -1,0 +1,557 @@
+# lean-pilot — pilota di formalizzazione in Lean 4
+
+Stato al 4 dic 2026, 16:58 circa (aggiunto il 10 dic: §4 `SeedCriterion.lean`). Lean v4.36.0 + Mathlib v4.36.0 (già in `.lake/`, nessuna nuova dipendenza).
+**`lake build` passa senza `sorry`** (verificato con `grep` e con `#print axioms`: solo `propext`, `Classical.choice`,
+`Quot.sound`, gli assiomi standard di Mathlib). Etichetta: **[D, verificato da Lean]** per gli enunciati qui sotto, che
+sono *versioni formalizzate di pezzi* della catena, non la catena intera.
+
+Tutti e tre i pezzi del prompt sono stati fatti; il pezzo 1 sia in forma diagonale sia in forma matriciale
+(matrice reale simmetrica semidefinita positiva, tramite il teorema spettrale di Mathlib).
+
+## Che cosa è formalizzato (enunciati Lean)
+
+### 1. `LeanPilot/SpectralV.lean` — nucleo spettrale del Lemma V (`complete-theory/README.md` §C.2)
+Base degli autovettori di T: λ₀ = `l0` > 0, altri autovalori `l r ∈ [0, l0]` (r in un `Finset I`), elementi diagonali
+`k0`, `k r` di K con |k| ≤ a·λ₀^τ (è ciò che |⟨ψ,Kψ⟩| ≤ a·λ₀^τ‖ψ‖² dà sugli autovettori unitari). Con s = t − τ:
+```lean
+theorem lemmaV_core {ι : Type*} (I : Finset ι) (s τ : ℕ) (a l0 k0 : ℝ) (l k : ι → ℝ)
+    (hl0 : 0 < l0) (hl : ∀ r, 0 ≤ l r) (hle : ∀ r, l r ≤ l0)
+    (hk0 : |k0| ≤ a * l0 ^ τ) (hk : ∀ r, |k r| ≤ a * l0 ^ τ) :
+    |(l0 ^ s * k0 + ∑ r ∈ I, l r ^ s * k r) / (l0 ^ (s + τ) + ∑ r ∈ I, l r ^ (s + τ)) - k0 / l0 ^ τ|
+      ≤ 2 * a * nu I l0 l s          -- nu I l0 l s = ∑ r ∈ I, (l r / l0) ^ s
+```
+cioè |Tr(T^{t−τ}K)/Tr(T^t) − a₀| ≤ 2a·ν(t−τ) con a₀ = ⟨0|K|0⟩/λ₀^τ. Inoltre `nu_antitone` (ν decrescente in s) e
+`lemmaV_core_mono` (stessa stima con ν(m) per ogni m ≤ t − τ), cioè esattamente il passo «≤ 2‖A‖_T ν_S(m)» della prova.
+Osservazione: la semplicità di λ₀ non serve per la disuguaglianza (serve solo perché ν(s) → 0); a ≥ 0 è dedotto.
+
+**Forma matriciale** (`LeanPilot/SpectralMatrix.lean`): T reale simmetrica semidefinita positiva su un tipo finito ι,
+K matrice reale qualsiasi (basta il controllo della forma quadratica), i₀ indice dell'autovalore massimo:
+```lean
+theorem lemmaV_matrix {T : Matrix ι ι ℝ} (hT : T.PosSemidef) (K : Matrix ι ι ℝ) (i₀ : ι)
+    (hpos : 0 < hT.1.eigenvalues i₀) (hmax : ∀ i, hT.1.eigenvalues i ≤ hT.1.eigenvalues i₀)
+    (s τ : ℕ) (a : ℝ)
+    (hK : ∀ v : ι → ℝ, |v ⬝ᵥ (K *ᵥ v)| ≤ a * hT.1.eigenvalues i₀ ^ τ * (v ⬝ᵥ v)) :
+    |trace (T ^ s * K) / trace (T ^ (s + τ))
+        - (⇑(hT.1.eigenvectorBasis i₀) ⬝ᵥ (K *ᵥ ⇑(hT.1.eigenvectorBasis i₀))) / hT.1.eigenvalues i₀ ^ τ|
+      ≤ 2 * a * nu (univ.erase i₀) (hT.1.eigenvalues i₀) hT.1.eigenvalues s
+```
+cioè |Tr(T^{t−τ}K)/Tr(T^t) − ⟨e₀,Ke₀⟩/λ₀^τ| ≤ 2a·Σ_{i≠i₀}(λ_i/λ₀)^{t−τ}. Lemmi ausiliari: `trace_pow_mul`
+(Tr(T^sK) = Σ_i λ_i^s (UᵀKU)_ii, da `spectral_theorem` + `map_pow` di `conjStarAlgAut`), `conj_diag`, `col_unit`.
+
+### 2. `LeanPilot/Constants.lean` — aritmetica dei certificati (`architecture/assembly.py`, `gap_const`)
+`C = 147/5`, `deltaS = -log(97/98)`, `gapConst ε` definita con gli stessi tre rami di `gap_const`.
+- `deltaS_ge : 0.0102565 ≤ deltaS`, `deltaS_le : deltaS ≤ 0.0102566`;
+- `log_seed_ge : 1.4283 ≤ log (1 / (C * 0.0081534))` e `gapConst_0081534 : 1.4283 ≤ gapConst 0.0081534`
+  (controlla anche che 0,0081534 sia nel primo ramo, ε₀ ≤ δ_s);
+- `half_log_ge : 0.6120 ≤ log (500/147) / 2`, `gapConst_031 : 0.6120 ≤ gapConst 0.031`, `gapConst_050 : 0.3060 ≤ gapConst 0.050`;
+- `phys_031`: c(0,031)/Λ_M ≥ 0,1224 / 0,0612 / 0,0306 per Λ_M = 5 / 10 / 20 (Teorema 1 di `architecture/`, parte aritmetica);
+- `seed_150`: a β = 1,50 con Δ(4) ≤ 0,0081534, m > c/4 ≥ 0,3570 e m/g² > c·β/16 ≥ 0,1339;
+- `two_log_14_ge : 12.2 ≤ 2 * log (14 / 0.031)` (condizione t·E ≥ 2ln(14/ε₀) = 12,2).
+Metodo: `Real.le_log_iff_exp_le` + maggioranti di Taylor di Mathlib (`Real.exp_bound'`, `Real.sum_le_exp_of_nonneg`),
+spezzando l'esponente (exp 1,4283 = exp(0,71415)², exp 6,1 = exp(0,61)¹⁰), poi `norm_num` su razionali esatti.
+Il margine più stretto è c(0,0081534): 1,428325… contro 1,4283 (margine relativo 2·10⁻⁵): passa con 12 termini di Taylor.
+
+### 3. `LeanPilot/Doubling.lean` — mappa del raddoppio Δ ↦ 16Δ²
+- `closed_form : 16 * iter Δ₀ k = (16 * Δ₀) ^ (2 ^ k)` e `iter_eq`;
+- soglia: `step_lt_of_lt` (0 < Δ < 1/16 ⇒ 16Δ² < Δ), `lt_step_of_gt` (Δ > 1/16 ⇒ cresce), `step_eq_self_iff` (punti fissi 0 e 1/16);
+- `iter_le_init`, `iter_antitone_step` (sotto 1/16 la successione decresce e resta ≥ 0);
+- `doubly_exp_decay : 0 ≤ Δ₀ ≤ 0.031 → iter Δ₀ k ≤ 0.496 ^ (2 ^ k) / 16` e `doubly_exp_decay_half` (≤ (1/2)^(2^k)/16);
+- `iter_succ_le_half` e `tail_sum_le : Σ_{j<N} Δ_{k+j} ≤ 2Δ_k` per Δ₀ ≤ 1/32 (somma convergente, come serve al Corollario V∞);
+- esempi numerici: Δ₀ = 0,031 ⇒ Δ₃ < 2,3·10⁻⁴, Δ₅ < 10⁻¹⁰.
+
+### 4. `LeanPilot/SeedCriterion.lean` — criterio «seme + raddoppio ⇒ gap» per sistemi di trasferimento (10 dic 2026)
+Enunciati astratti, **senza `sorry`**, assiomi solo `propext`, `Classical.choice`, `Quot.sound` (`#print axioms` su tutti i
+teoremi principali). Etichetta: **[D, verificato da Lean]** per le implicazioni; tutto ciò che è specifico di Yang–Mills è
+**ipotesi esplicita**. Rivisto dal referee GPT Sol il 10 dic (`review-lean-seed/`): **enunciati fedeli con correzioni di testo**, vedi l'ultimo punto.
+- **Punto 1, forma spettrale.** `defect T t := 2 log Tr T^t − log Tr T^(2t)`; per T reale simmetrica semidefinita positiva
+  con autovalore massimo λ₀ > 0 in i₀: `defect_spectral` : d(T,t) = 2 log(1+a) − log(1+b), a = Σ_{i≠i₀}(λ_i/λ₀)^t,
+  b = Σ_{i≠i₀}(λ_i/λ₀)^{2t} (λ₀ si cancella; da `trace_pow_mul`). `defect_nonneg` : d ≥ 0 è **dimostrato**, non ipotesi.
+- **Punto 2, dal difetto al gap.** `ratio_le_of_defect` : d ≤ ε ⇒ (λ_i/λ₀)^t ≤ e^ε − 1 (è la stima di purezza dell'articolo,
+  eq. (gap) nella prova del Lemma 3.3: **coincide**). `ratio_le_gSharp` : se ε < log 2, (λ_i/λ₀)^t ≤ g(ε) = u/(2 − u²),
+  u = e^ε − 1, dalla disuguaglianza (1+y)²/(1+y²) ≤ e^d (un livello y più un resto r: b ≤ y² + r, a = y + r). `gap_of_defect` :
+  t·(log λ₀ − log λ_i) ≥ log(1/g(ε)) per λ_i > 0. **Confronto [numerico, double]:** g ≈ u/2, quindi si guadagna ≈ log 2 su t·m
+  rispetto all'articolo (ε = 0,031: 3,458 → 4,150; ε = 0,050: 2,970 → 3,662). Perché: l'articolo usa p₁ ≤ 1 − p₀ (come se tutto
+  il peso eccitato potesse stare su un livello *senza* contare il suo quadrato in b); il caso peggiore vero è un solo livello,
+  dove e^d = (1+y)²/(1+y²) ≈ 1 + 2y. Il guadagno è un fattore 2 in y, non cambia l'ordine di grandezza.
+- **Punto 3, il criterio.** Struttura `Slice` (tipo finito, T simmetrica PSD — la positività di riflessione entra qui come
+  ipotesi —, i₀, λ₀ > 0 massimo) e `TransferTelescope` (`slice : ℕ → Fin 3 → Slice`, le fette n×n, 2n×n, 2n×2n).
+  (H1) è la **definizione** `Δ n = 4 d(T₁(n),n) + 2 d(T₂(n),n) + d(T₃(n),n)`; d_S ≥ 0 e d_S ≤ Δ sono dimostrati.
+  (H2) `Δ(2^{k+1} n₀) ≤ K Δ(2^k n₀)²` (solo lungo la catena diadica) e (H3) `K Δ(n₀) ≤ q < 1`, K ≥ 2, sono **ipotesi**.
+  `decay` : K Δ(2^k n₀) ≤ (K Δ(n₀))^{2^k}; `decay16` (K = 16, Δ(n₀) ≤ 0,031): Δ(2^k n₀) ≤ `iter` Δ(n₀) k ≤ 0,496^{2^k}/16
+  (da `Doubling.lean`). `criterion` : per ogni k, ogni fetta s e ogni i ≠ i₀, (λ_i/λ₀)^{n₀} ≤ q; `criterion_gap` :
+  n₀·(log λ₀ − log λ_i) ≥ log(1/q), **uniforme in k**; `criterion16_gap` : con K = 16 e seme 0,031, n₀·m ≥ 0,6931
+  (il valore vero log(1/0,496) = 0,70117… [numerico]; Lean dimostra il minorante 0,6931 < log 2 < log(1/0,496)).
+- **Confronto con il Lemma 3.3 (riga Δ(n₀) ≤ 0,031: m_M > ½ log(500/147)/n₀ = 0,61208/n₀, arrotondato per difetto).**
+  Il nostro 0,6931/n₀ *sembra* migliore ma **non è confrontabile**: (i) (H2) con K = 16 è un'ipotesi, non un lemma
+  dell'articolo — l'articolo dimostra la mappa a tre passi con F (Lemma 3.2) sui difetti direzionali, con C = 147/5 e limiti
+  sulle orbite dei vertici, e non contiene Δ(2n) ≤ 16Δ(n)²; (ii) noi copriamo solo le tre fette del telescopio alle scale
+  2^k n₀ (tempo n_k), l'articolo tutte le fette quadrate M ≥ n₀ (interpolazione d₁(n,M,M) ≤ Δ(n)); (iii) la nostra catena
+  usa la stima grezza e^Δ − 1 ≤ 2Δ ≤ KΔ. La forma generale n₀·m ≥ log(1/(K Δ₀)) è la stessa della prima riga del Lemma 3.3,
+  log(1/(C ε₀)), con K al posto di C = 147/5: istanziare (H2) con la mappa vera è il passo mancante.
+- **Punto 4, Lemma A.** `lemmaA` : a ≤ 1, 0 ≤ y ≤ a, y² ≤ b ⇒ y(1/(1+a) − y/(1+b)) ≥ 0 (prova del referee:
+  1 + b − y(1+a) = (1−y)² + y(1−a) + (b − y²)); `lemmaA_matrix` : la stessa per ogni livello j ≠ i₀ di una fetta.
+- **Tempo di build** (portatile, `LEAN_NUM_THREADS=4`): modulo 2,6 s, `lake env lean` 2,3 s, `lake build` completo 5,0 s,
+  3,3 GB RSS massimi.
+- **Proposta al gruppo YM** (`repo-study/README.md` §4, decisione del committente): riscrivere `Slice`/`TransferTelescope` come
+  istanza di `TransferSystem` (Tr T^t = Z tramite `partition_eq_trace`) e dedurre da `criterion` un `GappedTransfer` per ogni
+  fetta del telescopio, lasciando (H2) e il seme come ipotesi numeriche dichiarate: un enunciato piccolo che non chiede di
+  validare i nostri numeri.
+- **Referee GPT (10 dic, `review-lean-seed/`).** Enunciati fedeli; 15 `#print axioms` solo standard; istanza non vacua
+  T = diag(1, 1/1000), n₀ = 1 [dimostrato a mano]; costanti ricalcolate in aritmetica razionale (rieseguite dal coordinatore).
+  Correzioni: il gap logaritmico richiede anche λ_i > 0 e n₀ ≥ 1; g è un maggiorante esplicito, asintoticamente ottimale per
+  ε → 0⁺. **Novità [dimostrato dal referee, fuori da Lean, in attesa di un secondo referee]:** la mappa stretta del Lemma 3.2
+  *implica* (H2) con K = 16 per Δ(n) ≤ 0,031 (F(θv) ≤ θ²F(v) per convessità, quindi Δ(2n) ≤ H(Δ(n)) ≤ (Δ/0,031)²·H(0,031) e
+  H(0,031) ≤ 0,015372 < 16·0,031² = 0,015376). Con l'interpolazione ne seguirebbe m_M > log(1/0,496)/n₀ = 0,7012/n₀ per ogni
+  quadrato M ≥ n₀, meglio dello 0,6121/n₀ della seconda riga del Lemma 3.3. La frase sopra «l'articolo non contiene
+  Δ(2n) ≤ 16Δ(n)²» resta vera alla lettera, ma il punto (i) del confronto cade se la deduzione è confermata.
+
+### 5. `LeanPilot/OrdinaryDoubling.lean` — funzione F, mappa a tre passi, prima riga del Lemma 3.3 (10 dic 2026)
+**Senza `sorry`**, assiomi solo `propext`, `Classical.choice`, `Quot.sound` (`#print axioms` su 14 teoremi, in fondo al file).
+Etichetta: **[D, verificato da Lean]** per le implicazioni; rivisto dal referee GPT Sol il 10 dic (RLN2, `review-lean-doubling/`): **enunciati fedeli con correzioni di testo** — il modello assume una rappresentazione con matrici PSD reali finite, la simmetria dei lati (su tutte le terne) e la monotonia ℓᵖ nel lato 1; traccia, monotonia, non negatività e purezza riguardano lati positivi; la rappresentazione Wilson sullo spazio fisico a dimensione infinita e la prova per orbite dell'articolo restano fuori. `SeedCriterion.lean` non è stato toccato
+(viene importato). Notazione: F(u) = −log(1 − ½(e^u − 1)²), L = log(1+√2), C = 147/5, δ_s = −log(97/98); l'indice Lean
+`Fin 3` 0,1,2 corrisponde alle direzioni 1,2,3 dell'articolo.
+- **Punto 1, purezza ⇒ F (teorema, non più ipotesi).** `power_sum_ineq` : per x_i ≥ 0, S₂ ≤ S₁² e 2(S₂² − S₄) ≤ (S₁² − S₂)²
+  (è 1 − P′ ≤ (1−P)²/(2P²) con P = S₂/S₁², P′ = S₄/S₂²; per induzione sull'insieme finito). `defect_two_mul_le_F` : per T reale
+  simmetrica semidefinita positiva con un autovalore > 0, **d(T,t) < L ⇒ d(T,2t) ≤ F(d(T,t))** (Lemma `lem:purity`, prima parte).
+- **Punto 2, stime reali (dimostrate).** `F_mono` : F crescente su [0, L); `F_le` : F(u) ≤ (3/5)u² per 0 ≤ u ≤ 3/40
+  (da e^u − 1 ≤ u + u² e −log(1−s) ≤ s/(1−s)); `C_mul_deltaS_lt` : C·δ_s < 1/2; `seven_deltaS_le` : 7δ_s ≤ 3/40;
+  `three_fortieths_lt_L` : 3/40 < L.
+- **Punto 3, mappa a tre passi (Lemma `lem:map`) per B : ℕ×ℕ×ℕ → ℝ qualsiasi.** d_i(n) = 2B(n) − B(D_i n),
+  Δ(n) = 8B(n,n,n) − B(2n,2n,2n). **Algebra pura, senza ipotesi:** `telescope` : Δ(n) = 4d₁(n,n,n) + 2d₂(2n,n,n) + d₃(2n,2n,n);
+  `rectangle` : d_i(D_j n) = 2d_i(n) + d_j(D_i n) − 2d_j(n) (eq. `eq:rectangle`); `Δ_two_mul` : Δ(2n) = 4a + 2b + c;
+  `zz_two_mul` : z(2n) = c. **Ipotesi** (struttura `MapHyp`, solo su tori con lati positivi): d_i ≥ 0, simmetria per
+  permutazione dei lati, raddoppio di purezza d_i(D_i n) ≤ F(d_i(n)) se d_i(n) < L. `three_step_map` (n ≥ 1):
+  z < L ⇒ a ≤ F(z); 2z + a < L ⇒ b ≤ F(2z + a); 4z + 2a + b < L ⇒ c ≤ F(4z + 2a + b); Δ(2n) = 4a + 2b + c; z ≤ Δ(n); z′ = c
+  (z = d₃(2n,2n,n), a = d₁(2n,2n,2n), b = d₂(4n,2n,2n), c = d₃(4n,4n,2n), come nell'articolo).
+- **Punto 4, prima riga del Lemma 3.3.** `MapHyp.step` : z ≤ ε ≤ δ_s ⇒ a, b, c ≤ Cε² (gli argomenti di F restano ≤ 7ε ≤ 3/40).
+  `MapHyp.iterate` : seme Δ(n₀) ≤ ε₀ ≤ δ_s ⇒ per ogni k, z(2^k n₀) ≤ ε_k e **Δ(2^k n₀) ≤ 7ε_k**, ε_k = C⁻¹(Cε₀)^{2^k}
+  (`C_mul_epsSeq`). Poi il **modello di trasferimento finito** `TransferModel`: B(t,m₂,m₃) = log Tr T_{m₂,m₃}^t con T_{m₂,m₃}
+  una `Slice` di `SeedCriterion.lean` (reale simmetrica PSD di dimensione finita: qui entra come ipotesi la positività di
+  riflessione), simmetria per permutazione e monotonia di B(n)/|n| nel lato 1 (forma moltiplicata a·B(a′,b,c) ≤ a′·B(a,b,c),
+  0 < a ≤ a′) come **ipotesi**; tutte solo per lati positivi. Per un tale modello `TransferModel.mapHyp` **dimostra** le
+  ipotesi di `MapHyp` (d_i ≥ 0 da `SeedCriterion.defect_nonneg`, purezza da `defect_two_mul_le_F`). `interpolation` :
+  per n ≤ M ≤ 2n, 4n²·d₁(n,M,M) ≤ M²·Δ(n), quindi d₁(n,M,M) ≤ Δ(n) («Interpolation» della prova, dimostrata dalla monotonia).
+  `first_row_ratio` : per 2^k n₀ ≤ M ≤ 2^{k+1} n₀ e i ≠ i₀, (λ_i/λ₀)^{2^k n₀} ≤ e^{7ε_k} − 1 ≤ 8ε_k < (Cε₀)^{2^k}
+  (eq. `eq:gap` tramite `SeedCriterion.ratio_le_of_defect`). **`first_row_gap`** : seme Δ(n₀) ≤ ε₀ ≤ δ_s, ε₀ > 0, n₀ ≥ 1 ⇒
+  per **ogni lato quadrato M ≥ n₀** e ogni i ≠ i₀ con λ_i > 0, **n₀·(log λ₀ − log λ_i) > log(1/(Cε₀))**, cioè
+  m_M > n₀⁻¹ log[1/(Cε₀)]: è la prima riga della tabella del Lemma 3.3, condizionata alle ipotesi del modello.
+- **Che cosa resta fuori.** (i) Le righe 0,031 e 0,050 (soglie asimmetriche): servirebbero la convessità di F, la mappa
+  «looser» monotona e convessa limitata sul simplesso 4x + 2y + z ≤ δ dai valori sulle orbite dei vertici, i maggioranti
+  razionali di F e l'aritmetica delle orbite dell'Appendice `app:arithmetic` (non letta per questo compito: descrizione
+  dal testo della prova), e il passo e^{−nm} < 1/19 sulle scale iniziali; nulla di questo è formalizzato. (ii) Il passaggio
+  dal reticolo a B: che log Z del toro SU(2) sia log Tr T^t per un operatore di trasferimento (in dimensione infinita,
+  sul settore fisico), la positività di riflessione, la simmetria per permutazione e la monotonia ℓ^p (Z(v) ≤ Z(u)^{v/u})
+  sono **ipotesi** dei campi di `TransferModel`. (iii) La monotonia ℓ^p stessa, pur essendo una disuguaglianza
+  elementare sugli autovalori, non è dimostrata qui (nessun lemma pronto in Mathlib v4.36.0).
+- **Tempo di compilazione** (portatile, `LEAN_NUM_THREADS=4 lake env lean`, un file): 5,6–6,0 s, 3,3 GB RSS massimi
+  (647 righe). `lake build` completo rieseguito dal coordinatore dopo aver cancellato i file compilati del modulo: «Built LeanPilot.OrdinaryDoubling (5.8s)», «Build completed successfully (5582 jobs)»; restano solo avvisi di stile (righe oltre 100 caratteri, sistema di moduli).
+
+### 6. `LeanPilot/Doubling16.lean` — la mappa stretta implica Δ(2n) ≤ 16Δ(n)² per Δ(n) ≤ 0,031 (10 dic 2026)
+**Senza `sorry`**, assiomi solo `propext`, `Classical.choice`, `Quot.sound` (`#print axioms` su 9 teoremi). Etichetta:
+**[D, verificato da Lean]**; formalizza la deduzione «Raccordo» del referee GPT (`review-lean-seed/Proofs.md`); rivisto dal referee GPT Sol (RLN2, `review-lean-doubling/`): enunciati fedeli; costanti ricalcolate in aritmetica razionale esatta (H(0,031) ≤ 0,0153690 < 0,015376; log(1/0,496) > 0,7011; a n₀ = 4: 0,175 contro 0,153; H(0,05) ≈ 0,04385 > 0,04), script rieseguito dal coordinatore con output identico. Nota: `criterion16_gap'` dà il minorante non stretto 0,6931/n₀ sulle tre fette del telescopio, `row031_gap` quello stretto log(1/0,496)/n₀ su ogni fetta quadrata M ≥ n₀.
+- `F_scale` : F(θv) ≤ θ²F(v) per 0 ≤ θ ≤ 1, 0 ≤ v < log(1+√2) (convessità di exp: e^{θv} − 1 ≤ θ(e^v − 1); concavità di log:
+  −log(1 − θ²w) ≤ −θ² log(1 − w)). **Dimostrato.**
+- **Stima certificata** `H_le` : con e = 0,031, A = F(e) ≤ 0,0004958 (`A_le`), B = F(2e + 0,0004958) ≤ 0,0020817 (`B_le`),
+  D = F(4e + 2·0,0004958 + 0,0020817) ≤ 0,009223 (`D_le`), e 4A⁺ + 2B⁺ + D⁺ = 0,0153696 < 16e² = 0,015376. Strumento:
+  `F_le_of` (Taylor di exp all'ordine 6 con resto, `Real.exp_bound'`; serie di −log(1−w) a tre termini con resto w⁴/(1−w),
+  `Real.abs_log_sub_add_sum_range_le`); i razionali intermedi (12 cifre) sono verificati da `norm_num`, arrotondati per
+  eccesso. Valori veri [numerico, 40 cifre]: A = 0,00049579…, B = 0,00208164…, D = 0,00922254…, H = 0,01536900…; margine
+  finale ≈ 6·10⁻⁶. Tutti gli argomenti di F sono ≤ 0,1271 < 1/2 < log(1+√2) (`half_lt_L`).
+- `MapHyp.doubling16` : sotto le ipotesi della mappa a tre passi (`MapHyp`), **Δ(n) ≤ 0,031 ⇒ Δ(2n) ≤ 16Δ(n)²** (con
+  θ = Δ(n)/e: a ≤ θ²A⁺, b ≤ θ²B⁺, c ≤ θ²D⁺, quindi Δ(2n) ≤ θ²·16e² = 16Δ(n)²). `MapHyp.iterate16` : seme Δ(n₀) ≤ 0,031 ⇒
+  Δ(2^k n₀) ≤ (16Δ(n₀))^{2^k}/16 ≤ 0,496^{2^k}/16.
+- **Riga migliorata in un `TransferModel`** (stesse ipotesi del modello di §5): `row031_ratio` : (λ_i/λ₀)^{2^k n₀} ≤ e^Δ − 1 ≤ 2Δ
+  ≤ 0,496^{2^k}/8 < 0,496^{2^k} per 2^k n₀ ≤ M ≤ 2^{k+1} n₀; **`row031_gap`** : seme Δ(n₀) ≤ 0,031 ⇒ per ogni lato quadrato
+  M ≥ n₀ e ogni i ≠ i₀ con λ_i > 0, **n₀(log λ₀ − log λ_i) > log(1/0,496)**; `row031_gap_070` : > 0,70 (log(1/0,496) =
+  0,70117… [numerico]; Lean dimostra e^{0,7} < 1/0,496). Confronto: la riga 0,031 dell'articolo dà m_M > ½·log(500/147)/n₀
+  = 0,612/n₀; qui 0,70/n₀ (sotto le stesse ipotesi analitiche del modello; la riga dell'articolo usa i limiti sulle orbite,
+  qui si usa la mappa stretta con K = 16).
+- **Raccordo con `SeedCriterion.lean`** (non modificato): `TransferModel.toTelescope` costruisce la `TransferTelescope` con le
+  fette n×n, 2n×n, 2n×2n; `toTelescope_Δ` : il suo Δ coincide con Δ(n) = 8B(n,n,n) − B(2n,2n,2n) (n ≥ 1); **`H2_16`** :
+  l'ipotesi (H2) con K = 16 è ora un teorema dal seme 0,031; `criterion16_gap'` : `criterion16_gap` senza (H2).
+- **Resta fuori:** la riga 0,050 (servirebbe J = 2 passi con le orbite dell'Appendice `app:arithmetic`, oppure un'analoga
+  stima H(0,050) — non verificata; a e = 0,05 la stima 16e² non vale: H(0,05) ≈ 0,04385 > 16e² = 0,04 [numerico]); le ipotesi del `TransferModel` (§5).
+- **Tempo di compilazione** (portatile, `LEAN_NUM_THREADS=4 lake env lean`, un file): 7,5–8,8 s, 3,3 GB RSS massimi (307 righe). `lake build` completo rieseguito dal coordinatore dopo aver cancellato i file compilati del modulo: «Built LeanPilot.Doubling16 (6.6s)», «Build completed successfully (5584 jobs)», 3,3 GB; assiomi standard su tutti i teoremi stampati.
+
+### 7. `LeanPilot/SeedThreshold.lean` — soglia del seme oltre 0,050 con la mappa stretta (10 dic 2026)
+**Senza `sorry`**, assiomi solo `propext`, `Classical.choice`, `Quot.sound` (`#print axioms` su 9 teoremi). Etichetta:
+**[D, verificato da Lean]** sotto le ipotesi di `MapHyp`/`TransferModel` (§5); rivisto dal referee GPT Sol (RLN3, vedi l'ultimo punto). I file già committati non sono toccati.
+- H(x) = 4F(x) + 2F(2x + F(x)) + F(4x + 2F(x) + F(2x + F(x))) (`Hmap`); `Dom x` : i tre argomenti di F sono < log(1+√2).
+- `MapHyp.doubling_of_H_le` : Δ(n) ≤ s ⇒ Δ(2n) ≤ (H(s)/s²)·Δ(n)² (da `F_scale`, θ = Δ(n)/s). `MapHyp.doubling_q` : se H(s) ≤ q·s
+  allora Δ(2n) ≤ (q/s)·Δ(n)²; `MapHyp.step_H` : Δ(n) ≤ x ⇒ Δ(2n) ≤ H(x); `MapHyp.iterate_q` : seme Δ(n₀) ≤ s, 0 < q ≤ 1,
+  K = q/s ⇒ Δ(2^k n₀) ≤ s e KΔ(2^k n₀) ≤ (KΔ(n₀))^{2^k} ≤ q^{2^k}. **Dimostrati.**
+- Certificati: `F_le_of'` (Taylor di exp all'ordine 9 e sei termini di −log(1−w), entrambi con resto), `H_le_of_bounds`
+  (da F(x) ≤ A, F(2x+A) ≤ B, F(4x+2A+B) ≤ D segue H(x) ≤ 4A+2B+D e `Dom x`); razionali a 11–15 cifre arrotondati per
+  eccesso e controllati da `norm_num` (controprova: un maggiorante abbassato di 10⁻⁶ fa fallire la compilazione).
+- **Soglia certificata:** `cert05542` : **H(0,05542) ≤ 0,0554194458 = 0,99999·0,05542**. Il punto fisso di H è ≈ 0,05542
+  [numerico: H(0,05542)/0,05542 = 0,999981, H(0,05543)/0,05543 = 1,00021], quindi 0,05542 è in pratica il massimo per questa
+  strada. `row05542_gap` : seme Δ(n₀) ≤ 0,05542 ⇒ per ogni lato quadrato M ≥ n₀ e i ≠ i₀ con λ_i > 0,
+  n₀(log λ₀ − log λ_i) ≥ log(1/0,99999) ≈ 1,0·10⁻⁵ (costante positiva ma minuscola: vicino al punto fisso la contrazione è lenta).
+- **Nuova riga a 0,055:** `row055_gap` : seme Δ(n₀) ≤ 0,055 ⇒ **n₀(log λ₀ − log λ_i) ≥ log(1/0,982) > 0,018**. Conto: sei passi
+  certificati di H (`orbit0`–`orbit5`): Δ ≤ 0,055 → 0,054460972 → 0,053247086 → 0,050576696 → 0,045003336 → 0,034640072 →
+  0,019518793 alle scale 2^k n₀, k = 0…6; per k ≤ 5, 2Δ_k ≤ 0,982^{2^k}; dalla scala 2⁶n₀ il raddoppio K = 16 di §6
+  (Δ ≤ 0,031) e 16·0,019518793 = 0,3123 ≤ 0,982⁶⁴ = 0,3127 danno 2Δ ≤ 0,982^{2^k} per ogni k; `row_of_bounds` (generico)
+  converte questo in (λ_i/λ₀)^{n₀} ≤ 0,982. Il c diretto log(1/q) con q = 0,9903 sarebbe ≈ 0,0097 [numerico]: i passi a mano
+  lo quasi raddoppiano; l'ottimo numerico della stessa strada (più passi, coda K = 16) è ≈ 0,019.
+- **Confronto con la riga 0,050 dell'articolo (0,306/n₀, via orbite) [numerico, non in Lean]:** la nostra strada a 0,050
+  (orbita di H: 0,05 → 0,04385 → 0,03270 → 0,01724 → 0,00447, poi K = 16) dà c ≈ 0,16–0,17/n₀, **meno** dell'articolo. Motivo:
+  seguiamo solo Δ = 4x + 2y + z, circa 7 volte le componenti, con K = 16 (base 16Δ ≈ 112ε), mentre l'articolo segue le componenti
+  con C = 29,4 (base Cε). Per seme 0,031 vale il contrario (0,70 in Lean; la stessa via scalare con coda K = 16 non supera 0,7505 [referee RLN3, intervalli razionali]; contro 0,612). La nostra strada
+  serve dunque a **estendere la soglia** (0,050 → 0,05542), non a migliorare la costante a 0,050.
+- **Tempo di compilazione** (portatile, `LEAN_NUM_THREADS=4 lake env lean`, un file): 5,0–6,9 s, 3,3 GB RSS massimi (383 righe).
+- **Referee GPT (RLN3, 10 dic, `review-lean-threshold/`): enunciati fedeli con correzioni di testo.** Ipotesi da leggere negli enunciati: `MapHyp`, scala positiva, s > 0 e i tre argomenti di F a s sotto L (`Dom s`); `doubling_q`/`iterate_q` richiedono H(s) ≤ qs con 0 < q ≤ 1 e n₀ > 0; `row_of_bounds` richiede 2Δ(2^k n₀) ≤ r^{2^k} per ogni k; i decimali in ℝ sono razionali esatti. Costanti ricalcolate con intervalli razionali (punto fisso in [0,05542082; 0,05542084]; sei passi fino a 0,019518793; log(1/0,982) ≥ 0,01816), script rieseguito dal coordinatore con output identico. **Portata in β:** a β = 1,85 la mappa FF completa sui tetti archiviati dà ≈ 0,1039 (la stima quadratica 0,085 del coordinatore la sottostimava): 1,85 resta scoperto; servirebbe certificare ẑ ≤ 0,034 stringendo P₄₄₂ o P₄₄₄.
+
+### 8. `LeanPilot/LemmaA.lean` — Lemma A, crescita d'area dell'eccesso (13 dic 2026)
+Fonte: `sa-bridge-routes/README.md`, SEZIONE 2, §2.3 (Lemma A e Corollario A), rivista da RR2 («Lemma A dimostrato»).
+**Enunciato in parole.** Sia B(n₁,n₂,n₃) = log Z del toro periodico n₁×n₂×n₃ e δ = B − |box|·P l'eccesso sulla
+pressione P. Per ogni N ≥ 1 e ogni intero q ≥ 1: **δ((qN)³) ≤ (3q² − 3q + 1)·δ(N³)**. **Corollario A:** per ogni intero
+L ≥ 2, D_L(N) = L³B(N³) − B((LN)³) ≥ (L − 1)³·δ(N³), quindi **Δ(N) ≤ 8δ(N³) ≤ 8·D_L(N)/(L − 1)³** su ogni reticolo.
+
+**Modello astratto** (`structure AreaModel`): `B : ℕ×ℕ×ℕ → ℝ`; per ogni sezione m₂×m₃ una `Slice` (matrice reale
+simmetrica semidefinita positiva finita, autovalore massimo λ₀ > 0) con B(t,m₂,m₃) = log Tr T_{m₂,m₃}^t
+(**positività del trasferimento**, fatto (F1) del README); simmetria per permutazioni dei lati; un **minorante lineare**
+B(a,b,c) ≥ κ·abc (per l'azione di Wilson vale con κ = −β·cost). Nient'altro. `AreaModel.ofTransferModel` costruisce
+un `AreaModel` da un `TransferModel` (di `OrdinaryDoubling.lean`) più il minorante.
+**Novità rispetto al README:** i limiti termodinamici (F2) non sono ipotesi ma **teoremi** del modello: dalla sola
+positività (più il minorante) si dimostra che esistono i limiti iterati Λ(m,b) = lim_n B(n,m,b)/n = log λ₀(T_{m,b})
+(`tendsto_Λ`), L(b) = lim_m Λ(m,b)/m (lastra, `tendsto_L`) e P = lim_b L(b)/b (`tendsto_P`); δ è definito con questo P.
+Il lemma di convergenza usato è `tendsto_iInf_of_le_add` (a_n ≥ c, a_n ≤ a_k + C_k/n ⇒ a_n → inf a), applicato due volte:
+la disuguaglianza k·Λ(n,m) ≤ n·Λ(k,m) + G_{k,m}(1) viene dalla positività in due direzioni del box k×n×m.
+```lean
+theorem AreaModel.lemmaA (M : AreaModel) (N q : ℕ) (hN : 0 < N) (hq : 0 < q) :
+    M.δ (q * N) (q * N) (q * N) ≤ (3 * (q : ℝ) ^ 2 - 3 * q + 1) * M.δ N N N
+theorem AreaModel.corollaryA (Lq N : ℕ) (hL : 0 < Lq) (hN : 0 < N) :
+    ((Lq : ℝ) - 1) ^ 3 * M.δ N N N ≤ M.DL Lq N
+theorem AreaModel.Δc_le_DL (Lq N : ℕ) (hL : 2 ≤ Lq) (hN : 0 < N) :
+    Δc M.B N ≤ 8 * M.DL Lq N / ((Lq : ℝ) - 1) ^ 3
+theorem AreaModel.δ_nonneg (a b c : ℕ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) : 0 ≤ M.δ a b c
+```
+**Struttura della prova** (la stessa del README, passi (1)–(6)): (D1) B(n,b,c) = nΛ(b,c) + G_{b,c}(n) con
+G = log(1 + Σ_{i≠i₀}(λ_i/λ₀)^n) ≥ 0 non crescente (`B_eq`, `G_nonneg`, `G_anti`); (D2) ε(m,b) = b·ε₁(m) + h_m(b) con
+ε = Λ − mbP, ε₁ = L − mP, h_m(b) = lim_n G_{n,m}(b)/n ≥ 0 non crescente in b (`ε_eq`, `tendsto_h`, `h_nonneg`, `h_anti`);
+(D3) ε₁(b) = lim_m h_m(b)/m, quindi ε₁ ≥ 0 e non crescente (`ε₁_nonneg`, `ε₁_anti`, il passo (3) del README); poi i passi
+(4)–(6) sono algebra lineare (`lemmaA_alg`). Etichetta: **[D, verificato da Lean]** nel modello finito astratto.
+
+### 9. `LeanPilot/StrongSeed.lean` — seme a forte accoppiamento n₀ = 2 (13 dic 2026)
+Fonte: `full-band/README.md` §2, Lemma 1 (dimostrato a mano dal referee in `review-full-band/`).
+**Enunciato in parole.** Ẑ(4,4,4) ≥ 1, quindi **Δ(2) ≤ 8 log Ẑ(2,2,2)** (Ẑ = Z/c₀^{3V}). Prova: Ẑ(4,4,4) = Tr T⁴ con
+T ≥ 0; il vettore costante unitario Ω ha valore di Rayleigh ⟨Ω,TΩ⟩ = Σ_n r_n¹⁶ ≥ 1; quindi λ₀ ≥ 1 e Tr T⁴ ≥ λ₀⁴ ≥ 1.
+- `rayleigh_le_top`: ‖v‖ = 1 ⇒ ⟨v,Tv⟩ ≤ λ₀ (T reale simmetrica PSD, via teorema spettrale); `top_pow_le_trace`:
+  λ₀ⁿ ≤ Tr Tⁿ; `one_le_trace_pow`: ⟨v,Tv⟩ ≥ 1 ⇒ Tr Tⁿ ≥ 1 per ogni n.
+- `one_le_tsum_pow16`: r₀ = 1 e serie sommabile ⇒ Σ_n r_n¹⁶ ≥ 1.
+- `Δc_normalize`: Δ non dipende dalla normalizzazione Z ↦ Z/c^{|box|} (8·n³ = (2n)³).
+- `TransferModel.seed2`: se la fetta 4×4 ha un vettore unitario con valore di Rayleigh ≥ 1, allora
+  Tr T_{4,4}⁴ ≥ 1 e Δ(2) ≤ 8·B(2,2,2) (con B = log Ẑ). `WilsonSeedHyp.seed2`: la stessa conclusione sotto l'ipotesi
+  esplicita `WilsonSeedHyp` (⟨Ω,TΩ⟩ = Σ' r_n¹⁶, r₀ = 1, serie sommabile).
+- **Collegamento con il criterio (punto 3 del compito):** `seed2_gap05542` — Rayleigh ≥ 1 sulla fetta 4×4 e
+  8·B(2,2,2) ≤ 0,05542 ⇒ 2(log λ₀ − log λ_i) ≥ log(1/0,99999) su ogni fetta quadrata M ≥ 2 (via `row05542_gap`);
+  `seed2_gap070` — con 8·B(2,2,2) ≤ 0,031 il gap è 2(log λ₀ − log λ_i) > 0,70 (via `row031_gap_070`);
+  `gap_of_DL` — il Lemma A come seme: 8·D_L(N)/(L−1)³ ≤ 0,05542 ⇒ N(log λ₀ − log λ_i) ≥ log(1/0,99999) per M ≥ N.
+Etichetta: **[D, verificato da Lean]** per la parte astratta; **ipotesi** per la parte di Wilson (sotto).
+
+**Che cosa resta ipotesi (§8–§9).** (i) Il modello è finito-dimensionale: l'operatore di trasferimento di Wilson agisce
+su L²(SU(2)^{sezione}), qui è sostituito da una matrice finita (come nei file precedenti). (ii) L'integrazione di Haar:
+la formula ⟨Ω,TΩ⟩ = Σ_n r_n¹⁶ (ortogonalità dei caratteri sul 4×4 periodico) e r₀ = 1 sono il campo `WilsonSeedHyp`,
+non dimostrate. (iii) La normalizzazione: che log Ẑ sia il `B` di un `TransferModel` (T̂ = T/c₀^{48} resta PSD) è
+assunto; `Δc_normalize` mostra solo che Δ non cambia. (iv) Il minorante lineare di `AreaModel.lower`. (v) I valori
+numerici di 8 log Ẑ₂₂₂ (celle certificate di `full-band/`) non sono in Lean: entrano come l'ipotesi `hB`.
+**Verifica:** `cd lean-pilot && export PATH=$HOME/.elan/bin:$PATH && LEAN_NUM_THREADS=4 lake build`; gli
+`#print axioms` in fondo ai due file stampano solo `[propext, Classical.choice, Quot.sound]`; `grep -c sorry` dà 0.
+Tempi (portatile, `lake env lean -j 4`): LemmaA 6,2 s (3,2 GB RSS, 483 righe), StrongSeed 2,4 s (3,2 GB, 221 righe);
+`lake build` completo 10 s.
+
+## Che cosa resta fuori
+- Pezzo 1: il caso complesso hermitiano (qui solo reale simmetrico, che è il caso del nucleo di trasferimento reale);
+  la versione in dimensione infinita (operatori di classe traccia su L² della fetta);
+  la definizione di K_A dal nucleo di trasferimento; le disuguaglianze C.1 (a),(b) e la somma sui d passi del Lemma V.
+- Pezzo 2: il collegamento con il Lemma «Ordinary seed» (qui si verifica solo l'aritmetica delle costanti, non il lemma).
+- Pezzo 3: il legame Δ_{k+1} ≤ 16Δ_k² con la teoria di gauge (qui la mappa è un'iterazione reale astratta).
+- Nessuna parte della fisica (misure di Gibbs, matrice di trasferimento di SU(2)) è formalizzata.
+
+## Tempo di compilazione (portatile, un file alla volta)
+`lake env lean`: Doubling 3,8 s (1,9 GB RSS), Constants 3,9 s (2,6 GB), SpectralV 5,8 s (1,9 GB),
+SpectralMatrix 2,8 s (3,2 GB). `lake build` dei singoli moduli in sequenza: 5–7 s ciascuno; `lake build` finale 4 s. Gli import sono mirati (non `import Mathlib`) per contenere la memoria.
+
+## Dove riprendere / piano per il passo successivo
+1. Pezzo 1: estendere `lemmaV_matrix` a 𝕜 = ℂ (`RCLike`) e collegarlo a un modello finito del nucleo di trasferimento
+   (K_A con |K_A(U′,U)| ≤ ‖A‖_∞ T^τ(U′,U) ⇒ ipotesi `hK`, cioè la stima ‖A‖_T ≤ ‖A‖_∞ di §C.2).
+2. Formalizzare C.1(a) (ν ≤ e^{d} − 1, è una disuguaglianza su vettori di probabilità) e il Corollario R.
+3. Certificati: per costanti con molte cifre o funzioni come F(u) = −log(1 − (e^u − 1)²/2) su intervalli conviene
+   un'aritmetica a intervalli verificata. **`leancert`** (roadmap Tau Ceti; descrizione *a memoria, non verificata*:
+   libreria Lean 4 di aritmetica a intervalli/modelli di Taylor con tattiche che certificano limiti su funzioni
+   trascendenti) sostituirebbe i passi manuali «spezza l'esponente + Taylor + `norm_num`» di `Constants.lean`.
+   Come usarla: in un ramo separato, aggiungerla a `lakefile.toml` fissando una versione compatibile con Mathlib v4.36.0,
+   riprovare prima gli stessi enunciati di `Constants.lean` (confronto diretto), poi le tabelle di `lemma_v.py`.
+   Non installata ora, come richiesto.
+
+---
+
+# lean-pilot — Lean 4 formalization pilot (English)
+
+Status as of 4 Dec 2026, about 16:58 (added 10 Dec: §4 `SeedCriterion.lean`). Lean v4.36.0 + Mathlib v4.36.0 (already in `.lake/`, no new dependency).
+**`lake build` passes with no `sorry`** (checked with `grep` and `#print axioms`: only `propext`, `Classical.choice`,
+`Quot.sound`, the standard Mathlib axioms). Label: **[D, checked by Lean]** for the statements below, which are
+*formalized versions of pieces* of the chain, not the whole chain.
+
+All three pieces of the prompt were done; piece 1 both in diagonal form and in matrix form (real symmetric
+positive semidefinite matrix, through Mathlib's spectral theorem).
+
+## What is formalized (Lean statements)
+
+### 1. `LeanPilot/SpectralV.lean` — spectral core of Lemma V (`complete-theory/README.md` §C.2)
+Eigenbasis of T: λ₀ = `l0` > 0, other eigenvalues `l r ∈ [0, l0]` (r in `Fin n`), diagonal elements `k0`, `k r` of K
+with |k| ≤ a·λ₀^τ (what |⟨ψ,Kψ⟩| ≤ a·λ₀^τ‖ψ‖² gives on unit eigenvectors), r ranging over a `Finset I`. With s = t − τ, theorem `lemmaV_core`
+(statement as in the Italian section) says |Tr(T^{t−τ}K)/Tr(T^t) − a₀| ≤ 2a·ν(t−τ), a₀ = ⟨0|K|0⟩/λ₀^τ,
+ν(s) = Σ_r (λ_r/λ₀)^s. Also `nu_antitone` (ν decreasing in s) and `lemmaV_core_mono` (same bound with ν(m) for any
+m ≤ t − τ), i.e. exactly the step "≤ 2‖A‖_T ν_S(m)" of the proof. Remark: simplicity of λ₀ is not needed for the
+inequality (only for ν(s) → 0); a ≥ 0 is derived.
+
+**Matrix form** (`LeanPilot/SpectralMatrix.lean`, theorem `lemmaV_matrix`, statement as in the Italian section): T real
+symmetric positive semidefinite on a finite type ι, K any real matrix with |vᵀKv| ≤ a·λ₀^τ (v·v), i₀ the index of the
+largest eigenvalue (> 0): |Tr(T^{t−τ}K)/Tr(T^t) − ⟨e₀,Ke₀⟩/λ₀^τ| ≤ 2a·Σ_{i≠i₀}(λ_i/λ₀)^{t−τ}. Auxiliary lemmas:
+`trace_pow_mul` (Tr(T^sK) = Σ_i λ_i^s (UᵀKU)_ii, from `spectral_theorem` + `map_pow` of `conjStarAlgAut`), `conj_diag`, `col_unit`.
+
+### 2. `LeanPilot/Constants.lean` — certificate arithmetic (`architecture/assembly.py`, `gap_const`)
+`C = 147/5`, `deltaS = -log(97/98)`, `gapConst ε` defined with the same three branches as `gap_const`.
+- `deltaS_ge : 0.0102565 ≤ deltaS`, `deltaS_le : deltaS ≤ 0.0102566`;
+- `log_seed_ge : 1.4283 ≤ log (1 / (C * 0.0081534))` and `gapConst_0081534 : 1.4283 ≤ gapConst 0.0081534`
+  (also checks that 0.0081534 is in the first branch, ε₀ ≤ δ_s);
+- `half_log_ge : 0.6120 ≤ log (500/147) / 2`, `gapConst_031 : 0.6120 ≤ gapConst 0.031`, `gapConst_050 : 0.3060 ≤ gapConst 0.050`;
+- `phys_031`: c(0.031)/Λ_M ≥ 0.1224 / 0.0612 / 0.0306 for Λ_M = 5 / 10 / 20 (Theorem 1 of `architecture/`, arithmetic part);
+- `seed_150`: at β = 1.50 with Δ(4) ≤ 0.0081534, m > c/4 ≥ 0.3570 and m/g² > c·β/16 ≥ 0.1339;
+- `two_log_14_ge : 12.2 ≤ 2 * log (14 / 0.031)` (condition t·E ≥ 2ln(14/ε₀) = 12.2).
+Method: `Real.le_log_iff_exp_le` + Mathlib Taylor bounds (`Real.exp_bound'`, `Real.sum_le_exp_of_nonneg`), splitting the
+exponent (exp 1.4283 = exp(0.71415)², exp 6.1 = exp(0.61)¹⁰), then `norm_num` on exact rationals. Tightest margin is
+c(0.0081534): 1.428325… vs 1.4283 (relative margin 2·10⁻⁵); it passes with 12 Taylor terms.
+
+### 3. `LeanPilot/Doubling.lean` — doubling map Δ ↦ 16Δ²
+- `closed_form : 16 * iter Δ₀ k = (16 * Δ₀) ^ (2 ^ k)` and `iter_eq`;
+- threshold: `step_lt_of_lt` (0 < Δ < 1/16 ⇒ 16Δ² < Δ), `lt_step_of_gt` (Δ > 1/16 ⇒ increases), `step_eq_self_iff` (fixed points 0 and 1/16);
+- `iter_le_init`, `iter_antitone_step` (below 1/16 the sequence decreases and stays ≥ 0);
+- `doubly_exp_decay : 0 ≤ Δ₀ ≤ 0.031 → iter Δ₀ k ≤ 0.496 ^ (2 ^ k) / 16` and `doubly_exp_decay_half` (≤ (1/2)^(2^k)/16);
+- `iter_succ_le_half` and `tail_sum_le : Σ_{j<N} Δ_{k+j} ≤ 2Δ_k` for Δ₀ ≤ 1/32 (convergent sum, as needed for Corollary V∞);
+- numerical examples: Δ₀ = 0.031 ⇒ Δ₃ < 2.3·10⁻⁴, Δ₅ < 10⁻¹⁰.
+
+### 4. `LeanPilot/SeedCriterion.lean` — "seed + doubling ⇒ gap" criterion for transfer systems (10 Dec 2026)
+Abstract statements, **no `sorry`**, axioms only `propext`, `Classical.choice`, `Quot.sound` (`#print axioms` on all main
+theorems). Label: **[D, checked by Lean]** for the implications; everything specific to Yang–Mills is an **explicit
+hypothesis**. Reviewed by the GPT Sol referee on 10 Dec (`review-lean-seed/`): **faithful statements with text corrections**, see the last item.
+- **Point 1, spectral form.** `defect T t := 2 log Tr T^t − log Tr T^(2t)`; for T real symmetric PSD with top eigenvalue
+  λ₀ > 0 at i₀: `defect_spectral` : d(T,t) = 2 log(1+a) − log(1+b), a = Σ_{i≠i₀}(λ_i/λ₀)^t, b = Σ_{i≠i₀}(λ_i/λ₀)^{2t}
+  (λ₀ cancels; from `trace_pow_mul`). `defect_nonneg` : d ≥ 0 is **proved**, not assumed.
+- **Point 2, from defect to gap.** `ratio_le_of_defect` : d ≤ ε ⇒ (λ_i/λ₀)^t ≤ e^ε − 1 (the paper's purity bound, eq. (gap)
+  in the proof of Lemma 3.3: **identical**). `ratio_le_gSharp` : if ε < log 2, (λ_i/λ₀)^t ≤ g(ε) = u/(2 − u²), u = e^ε − 1,
+  from (1+y)²/(1+y²) ≤ e^d (one level y plus a remainder r: b ≤ y² + r, a = y + r). `gap_of_defect` :
+  t·(log λ₀ − log λ_i) ≥ log(1/g(ε)) for λ_i > 0. **Comparison [numerical, double]:** g ≈ u/2, so t·m gains ≈ log 2 over the
+  paper (ε = 0.031: 3.458 → 4.150; ε = 0.050: 2.970 → 3.662). Why: the paper uses p₁ ≤ 1 − p₀ (as if all excited weight could
+  sit on one level *without* its square counting in b); the true worst case is a single level, where e^d = (1+y)²/(1+y²) ≈ 1 + 2y.
+  The gain is a factor 2 in y, not a change of order.
+- **Point 3, the criterion.** Structure `Slice` (finite type, symmetric PSD T — reflection positivity enters here as a
+  hypothesis —, i₀, top eigenvalue λ₀ > 0) and `TransferTelescope` (`slice : ℕ → Fin 3 → Slice`, slices n×n, 2n×n, 2n×2n).
+  (H1) is the **definition** `Δ n = 4 d(T₁(n),n) + 2 d(T₂(n),n) + d(T₃(n),n)`; d_S ≥ 0 and d_S ≤ Δ are proved.
+  (H2) `Δ(2^{k+1} n₀) ≤ K Δ(2^k n₀)²` (only along the dyadic chain) and (H3) `K Δ(n₀) ≤ q < 1`, K ≥ 2, are **hypotheses**.
+  `decay` : K Δ(2^k n₀) ≤ (K Δ(n₀))^{2^k}; `decay16` (K = 16, Δ(n₀) ≤ 0.031): Δ(2^k n₀) ≤ `iter` Δ(n₀) k ≤ 0.496^{2^k}/16
+  (from `Doubling.lean`). `criterion` : for every k, slice s and i ≠ i₀, (λ_i/λ₀)^{n₀} ≤ q; `criterion_gap` :
+  n₀·(log λ₀ − log λ_i) ≥ log(1/q), **uniform in k**; `criterion16_gap` : with K = 16 and seed 0.031, n₀·m ≥ 0.6931
+  (true value log(1/0.496) = 0.70117… [numerical]; Lean proves the lower bound 0.6931 < log 2 < log(1/0.496)).
+- **Comparison with Lemma 3.3 (row Δ(n₀) ≤ 0.031: m_M > ½ log(500/147)/n₀ = 0.61208/n₀, rounded down).** Our 0.6931/n₀
+  *looks* better but is **not comparable**: (i) (H2) with K = 16 is a hypothesis, not a lemma of the paper — the paper proves
+  the three-step map with F (Lemma 3.2) on directional defects, with C = 147/5 and vertex-orbit bounds, and does not contain
+  Δ(2n) ≤ 16Δ(n)²; (ii) we cover only the three telescope slices at scales 2^k n₀ (time n_k), the paper all square slices
+  M ≥ n₀ (interpolation d₁(n,M,M) ≤ Δ(n)); (iii) our chain uses the crude e^Δ − 1 ≤ 2Δ ≤ KΔ. The general form
+  n₀·m ≥ log(1/(K Δ₀)) is the same as the first row of Lemma 3.3, log(1/(C ε₀)), with K in place of C = 147/5: instantiating
+  (H2) with the true map is the missing step.
+- **Point 4, Lemma A.** `lemmaA` : a ≤ 1, 0 ≤ y ≤ a, y² ≤ b ⇒ y(1/(1+a) − y/(1+b)) ≥ 0 (referee's proof:
+  1 + b − y(1+a) = (1−y)² + y(1−a) + (b − y²)); `lemmaA_matrix` : the same for every level j ≠ i₀ of a slice.
+- **Build time** (laptop, `LEAN_NUM_THREADS=4`): module 2.6 s, `lake env lean` 2.3 s, full `lake build` 5.0 s, 3.3 GB peak RSS.
+- **Proposal to the YM group** (`repo-study/README.md` §4, the commissioner's decision): restate `Slice`/`TransferTelescope` as
+  an instance of `TransferSystem` (Tr T^t = Z via `partition_eq_trace`) and derive from `criterion` a `GappedTransfer` for each
+  telescope slice, keeping (H2) and the seed as declared numerical hypotheses: a small statement that does not ask anyone to
+  validate our numbers.
+- **GPT referee (10 Dec, `review-lean-seed/`).** Faithful statements; 15 `#print axioms` standard only; non-vacuous instance
+  T = diag(1, 1/1000), n₀ = 1 [proved by hand]; constants recomputed in rational arithmetic (rerun by the coordinator).
+  Corrections: the logarithmic gap also needs λ_i > 0 and n₀ ≥ 1; g is an explicit upper bound, asymptotically optimal as
+  ε → 0⁺. **New [proved by the referee, outside Lean, awaiting a second referee]:** the tight map of Lemma 3.2 *implies* (H2)
+  with K = 16 for Δ(n) ≤ 0.031 (F(θv) ≤ θ²F(v) by convexity, hence Δ(2n) ≤ H(Δ(n)) ≤ (Δ/0.031)²·H(0.031) and
+  H(0.031) ≤ 0.015372 < 16·0.031² = 0.015376). With the interpolation this would give m_M > log(1/0.496)/n₀ = 0.7012/n₀ for
+  every square M ≥ n₀, better than the 0.6121/n₀ of the second row of Lemma 3.3. The sentence above "the paper does not
+  contain Δ(2n) ≤ 16Δ(n)²" stays literally true, but item (i) of the comparison falls if the deduction is confirmed.
+
+### 5. `LeanPilot/OrdinaryDoubling.lean` — function F, three-step map, first row of Lemma 3.3 (10 Dec 2026)
+**No `sorry`**, axioms only `propext`, `Classical.choice`, `Quot.sound` (`#print axioms` on 14 theorems, end of file).
+Label: **[D, checked by Lean]** for the implications; reviewed by the GPT Sol referee on 10 Dec (RLN2, `review-lean-doubling/`): **faithful statements with text corrections** — the model assumes a representation by finite real PSD matrices, side symmetry (on all triples) and ℓᵖ monotonicity in side 1; trace, monotonicity, nonnegativity and purity concern positive sides; the Wilson representation on the infinite-dimensional physical space and the paper's orbit proof stay out. `SeedCriterion.lean` was not touched
+(it is imported). Notation: F(u) = −log(1 − ½(e^u − 1)²), L = log(1+√2), C = 147/5, δ_s = −log(97/98); the Lean index
+`Fin 3` 0,1,2 is the paper's direction 1,2,3.
+- **Point 1, purity ⇒ F (a theorem, no longer a hypothesis).** `power_sum_ineq` : for x_i ≥ 0, S₂ ≤ S₁² and
+  2(S₂² − S₄) ≤ (S₁² − S₂)² (this is 1 − P′ ≤ (1−P)²/(2P²) with P = S₂/S₁², P′ = S₄/S₂²; by induction on the finite set).
+  `defect_two_mul_le_F` : for T real symmetric positive semidefinite with an eigenvalue > 0,
+  **d(T,t) < L ⇒ d(T,2t) ≤ F(d(T,t))** (Lemma `lem:purity`, first claim).
+- **Point 2, real estimates (proved).** `F_mono` : F increasing on [0, L); `F_le` : F(u) ≤ (3/5)u² for 0 ≤ u ≤ 3/40
+  (from e^u − 1 ≤ u + u² and −log(1−s) ≤ s/(1−s)); `C_mul_deltaS_lt` : C·δ_s < 1/2; `seven_deltaS_le` : 7δ_s ≤ 3/40;
+  `three_fortieths_lt_L` : 3/40 < L.
+- **Point 3, three-step map (Lemma `lem:map`) for any B : ℕ×ℕ×ℕ → ℝ.** d_i(n) = 2B(n) − B(D_i n),
+  Δ(n) = 8B(n,n,n) − B(2n,2n,2n). **Pure algebra, no hypotheses:** `telescope` : Δ(n) = 4d₁(n,n,n) + 2d₂(2n,n,n) + d₃(2n,2n,n);
+  `rectangle` : d_i(D_j n) = 2d_i(n) + d_j(D_i n) − 2d_j(n) (eq. `eq:rectangle`); `Δ_two_mul` : Δ(2n) = 4a + 2b + c;
+  `zz_two_mul` : z(2n) = c. **Hypotheses** (structure `MapHyp`, only on tori with positive sides): d_i ≥ 0, permutation
+  symmetry of the sides, purity doubling d_i(D_i n) ≤ F(d_i(n)) if d_i(n) < L. `three_step_map` (n ≥ 1):
+  z < L ⇒ a ≤ F(z); 2z + a < L ⇒ b ≤ F(2z + a); 4z + 2a + b < L ⇒ c ≤ F(4z + 2a + b); Δ(2n) = 4a + 2b + c; z ≤ Δ(n); z′ = c
+  (z = d₃(2n,2n,n), a = d₁(2n,2n,2n), b = d₂(4n,2n,2n), c = d₃(4n,4n,2n), as in the paper).
+- **Point 4, first row of Lemma 3.3.** `MapHyp.step` : z ≤ ε ≤ δ_s ⇒ a, b, c ≤ Cε² (the arguments of F stay ≤ 7ε ≤ 3/40).
+  `MapHyp.iterate` : seed Δ(n₀) ≤ ε₀ ≤ δ_s ⇒ for every k, z(2^k n₀) ≤ ε_k and **Δ(2^k n₀) ≤ 7ε_k**, ε_k = C⁻¹(Cε₀)^{2^k}
+  (`C_mul_epsSeq`). Then the **finite transfer model** `TransferModel`: B(t,m₂,m₃) = log Tr T_{m₂,m₃}^t with T_{m₂,m₃} a
+  `Slice` of `SeedCriterion.lean` (real symmetric PSD, finite-dimensional: reflection positivity enters here as a
+  hypothesis), permutation symmetry and monotonicity of B(n)/|n| in side 1 (multiplied form a·B(a′,b,c) ≤ a′·B(a,b,c),
+  0 < a ≤ a′) as **hypotheses**; all only for positive sides. For such a model `TransferModel.mapHyp` **proves** the
+  hypotheses of `MapHyp` (d_i ≥ 0 from `SeedCriterion.defect_nonneg`, purity from `defect_two_mul_le_F`). `interpolation` :
+  for n ≤ M ≤ 2n, 4n²·d₁(n,M,M) ≤ M²·Δ(n), hence d₁(n,M,M) ≤ Δ(n) (the proof's "Interpolation", proved from monotonicity).
+  `first_row_ratio` : for 2^k n₀ ≤ M ≤ 2^{k+1} n₀ and i ≠ i₀, (λ_i/λ₀)^{2^k n₀} ≤ e^{7ε_k} − 1 ≤ 8ε_k < (Cε₀)^{2^k}
+  (eq. `eq:gap` through `SeedCriterion.ratio_le_of_defect`). **`first_row_gap`** : seed Δ(n₀) ≤ ε₀ ≤ δ_s, ε₀ > 0, n₀ ≥ 1 ⇒
+  for **every square side M ≥ n₀** and every i ≠ i₀ with λ_i > 0, **n₀·(log λ₀ − log λ_i) > log(1/(Cε₀))**, i.e.
+  m_M > n₀⁻¹ log[1/(Cε₀)]: the first row of the table of Lemma 3.3, conditional on the model hypotheses.
+- **What is left out.** (i) Rows 0.031 and 0.050 (asymmetric thresholds): they would need convexity of F, the monotone
+  convex "looser" map bounded on the simplex 4x + 2y + z ≤ δ by its values on the vertex orbits, the rational majorants
+  of F and the orbit arithmetic of Appendix `app:arithmetic` (not read for this task: description taken from the text of
+  the proof), and the step e^{−nm} < 1/19 on the early scales; none of this is formalized. (ii) The passage from the lattice
+  to B: that log Z of the SU(2) torus is log Tr T^t for a transfer operator (infinite-dimensional, on the physical sector),
+  reflection positivity, permutation symmetry and the ℓ^p monotonicity (Z(v) ≤ Z(u)^{v/u}) are **hypotheses** (fields of
+  `TransferModel`). (iii) The ℓ^p monotonicity itself, although an elementary inequality on eigenvalues, is not proved
+  here (no ready-made lemma in Mathlib v4.36.0).
+- **Compile time** (laptop, `LEAN_NUM_THREADS=4 lake env lean`, one file): 5.6–6.0 s, 3.3 GB peak RSS (647 lines).
+  Full `lake build` rerun by the coordinator after deleting the module's compiled files: "Built LeanPilot.OrdinaryDoubling (5.8s)", "Build completed successfully (5582 jobs)"; only style warnings remain.
+
+### 6. `LeanPilot/Doubling16.lean` — the tight map implies Δ(2n) ≤ 16Δ(n)² for Δ(n) ≤ 0.031 (10 Dec 2026)
+**No `sorry`**, axioms only `propext`, `Classical.choice`, `Quot.sound` (`#print axioms` on 9 theorems). Label:
+**[D, checked by Lean]**; it formalizes the "Raccordo" deduction of the GPT referee (`review-lean-seed/Proofs.md`); reviewed by the GPT Sol referee (RLN2, `review-lean-doubling/`): faithful statements; constants recomputed in exact rational arithmetic (H(0.031) ≤ 0.0153690 < 0.015376; log(1/0.496) > 0.7011; at n₀ = 4: 0.175 versus 0.153; H(0.05) ≈ 0.04385 > 0.04), script rerun by the coordinator with identical output. Note: `criterion16_gap'` gives the non-strict bound 0.6931/n₀ on the three telescope slices, `row031_gap` the strict bound log(1/0.496)/n₀ on every square slice M ≥ n₀.
+- `F_scale` : F(θv) ≤ θ²F(v) for 0 ≤ θ ≤ 1, 0 ≤ v < log(1+√2) (convexity of exp: e^{θv} − 1 ≤ θ(e^v − 1); concavity of log:
+  −log(1 − θ²w) ≤ −θ² log(1 − w)). **Proved.**
+- **Certified bound** `H_le` : with e = 0.031, A = F(e) ≤ 0.0004958 (`A_le`), B = F(2e + 0.0004958) ≤ 0.0020817 (`B_le`),
+  D = F(4e + 2·0.0004958 + 0.0020817) ≤ 0.009223 (`D_le`), and 4A⁺ + 2B⁺ + D⁺ = 0.0153696 < 16e² = 0.015376. Tool:
+  `F_le_of` (order-6 Taylor bound of exp with remainder, `Real.exp_bound'`; three-term series of −log(1−w) with remainder
+  w⁴/(1−w), `Real.abs_log_sub_add_sum_range_le`); the intermediate rationals (12 digits) are checked by `norm_num`, rounded
+  up. True values [numerical, 40 digits]: A = 0.00049579…, B = 0.00208164…, D = 0.00922254…, H = 0.01536900…; final margin
+  ≈ 6·10⁻⁶. All arguments of F are ≤ 0.1271 < 1/2 < log(1+√2) (`half_lt_L`).
+- `MapHyp.doubling16` : under the hypotheses of the three-step map (`MapHyp`), **Δ(n) ≤ 0.031 ⇒ Δ(2n) ≤ 16Δ(n)²** (with
+  θ = Δ(n)/e: a ≤ θ²A⁺, b ≤ θ²B⁺, c ≤ θ²D⁺, hence Δ(2n) ≤ θ²·16e² = 16Δ(n)²). `MapHyp.iterate16` : seed Δ(n₀) ≤ 0.031 ⇒
+  Δ(2^k n₀) ≤ (16Δ(n₀))^{2^k}/16 ≤ 0.496^{2^k}/16.
+- **Improved row in a `TransferModel`** (same model hypotheses as §5): `row031_ratio` : (λ_i/λ₀)^{2^k n₀} ≤ e^Δ − 1 ≤ 2Δ
+  ≤ 0.496^{2^k}/8 < 0.496^{2^k} for 2^k n₀ ≤ M ≤ 2^{k+1} n₀; **`row031_gap`** : seed Δ(n₀) ≤ 0.031 ⇒ for every square side
+  M ≥ n₀ and every i ≠ i₀ with λ_i > 0, **n₀(log λ₀ − log λ_i) > log(1/0.496)**; `row031_gap_070` : > 0.70 (log(1/0.496) =
+  0.70117… [numerical]; Lean proves e^{0.7} < 1/0.496). Comparison: the paper's 0.031 row gives m_M > ½·log(500/147)/n₀
+  = 0.612/n₀; here 0.70/n₀ (under the same analytic hypotheses of the model; the paper's row uses the orbit bounds, here the
+  tight map with K = 16 is used).
+- **Link with `SeedCriterion.lean`** (unchanged): `TransferModel.toTelescope` builds the `TransferTelescope` with slices
+  n×n, 2n×n, 2n×2n; `toTelescope_Δ` : its Δ equals Δ(n) = 8B(n,n,n) − B(2n,2n,2n) (n ≥ 1); **`H2_16`** : hypothesis (H2) with
+  K = 16 is now a theorem from the seed 0.031; `criterion16_gap'` : `criterion16_gap` without (H2).
+- **Left out:** the 0.050 row (it would need J = 2 steps with the orbits of Appendix `app:arithmetic`, or an analogous bound
+  on H(0.050) — not checked; at e = 0.05 the bound 16e² does not hold: H(0.05) ≈ 0.04385 > 16e² = 0.04 [numerical]); the `TransferModel` hypotheses (§5).
+- **Compile time** (laptop, `LEAN_NUM_THREADS=4 lake env lean`, one file): 7.5–8.8 s, 3.3 GB peak RSS (307 lines). Full `lake build` rerun by the coordinator after deleting the module's compiled files: "Built LeanPilot.Doubling16 (6.6s)", "Build completed successfully (5584 jobs)", 3.3 GB; standard axioms on all printed theorems.
+
+### 7. `LeanPilot/SeedThreshold.lean` — seed threshold beyond 0.050 with the tight map (10 Dec 2026)
+**No `sorry`**, axioms only `propext`, `Classical.choice`, `Quot.sound` (`#print axioms` on 9 theorems). Label:
+**[D, checked by Lean]** under the hypotheses of `MapHyp`/`TransferModel` (§5); reviewed by the GPT Sol referee (RLN3, see the last item). Committed files are untouched.
+- H(x) = 4F(x) + 2F(2x + F(x)) + F(4x + 2F(x) + F(2x + F(x))) (`Hmap`); `Dom x` : the three arguments of F are < log(1+√2).
+- `MapHyp.doubling_of_H_le` : Δ(n) ≤ s ⇒ Δ(2n) ≤ (H(s)/s²)·Δ(n)² (from `F_scale`, θ = Δ(n)/s). `MapHyp.doubling_q` : if
+  H(s) ≤ q·s then Δ(2n) ≤ (q/s)·Δ(n)²; `MapHyp.step_H` : Δ(n) ≤ x ⇒ Δ(2n) ≤ H(x); `MapHyp.iterate_q` : seed Δ(n₀) ≤ s,
+  0 < q ≤ 1, K = q/s ⇒ Δ(2^k n₀) ≤ s and KΔ(2^k n₀) ≤ (KΔ(n₀))^{2^k} ≤ q^{2^k}. **Proved.**
+- Certificates: `F_le_of'` (order-9 Taylor bound of exp and six terms of −log(1−w), both with remainder), `H_le_of_bounds`
+  (F(x) ≤ A, F(2x+A) ≤ B, F(4x+2A+B) ≤ D give H(x) ≤ 4A+2B+D and `Dom x`); rationals with 11–15 digits rounded up and checked by
+  `norm_num` (counter-test: lowering one bound by 10⁻⁶ makes compilation fail).
+- **Certified threshold:** `cert05542` : **H(0.05542) ≤ 0.0554194458 = 0.99999·0.05542**. The fixed point of H is ≈ 0.05542
+  [numerical: H(0.05542)/0.05542 = 0.999981, H(0.05543)/0.05543 = 1.00021], so 0.05542 is in practice the maximum for this
+  route. `row05542_gap` : seed Δ(n₀) ≤ 0.05542 ⇒ for every square side M ≥ n₀ and i ≠ i₀ with λ_i > 0,
+  n₀(log λ₀ − log λ_i) ≥ log(1/0.99999) ≈ 1.0·10⁻⁵ (positive but tiny: near the fixed point the contraction is slow).
+- **New row at 0.055:** `row055_gap` : seed Δ(n₀) ≤ 0.055 ⇒ **n₀(log λ₀ − log λ_i) ≥ log(1/0.982) > 0.018**. Computation: six
+  certified steps of H (`orbit0`–`orbit5`): Δ ≤ 0.055 → 0.054460972 → 0.053247086 → 0.050576696 → 0.045003336 → 0.034640072 →
+  0.019518793 at the scales 2^k n₀, k = 0…6; for k ≤ 5, 2Δ_k ≤ 0.982^{2^k}; from the scale 2⁶n₀ the K = 16 doubling of §6
+  (Δ ≤ 0.031) and 16·0.019518793 = 0.3123 ≤ 0.982⁶⁴ = 0.3127 give 2Δ ≤ 0.982^{2^k} for every k; `row_of_bounds` (generic)
+  turns this into (λ_i/λ₀)^{n₀} ≤ 0.982. The direct c = log(1/q) with q = 0.9903 would be ≈ 0.0097 [numerical]: the hand
+  steps nearly double it; the numerical optimum of the same route (more steps, K = 16 tail) is ≈ 0.019.
+- **Comparison with the paper's 0.050 row (0.306/n₀, via orbits) [numerical, not in Lean]:** our route at 0.050 (orbit of H:
+  0.05 → 0.04385 → 0.03270 → 0.01724 → 0.00447, then K = 16) gives c ≈ 0.16–0.17/n₀, **less** than the paper. Reason: we
+  track only Δ = 4x + 2y + z, about 7 times the components, with K = 16 (base 16Δ ≈ 112ε), while the paper tracks the
+  components with C = 29.4 (base Cε). For seed 0.031 it is the other way round (0.70 in Lean; the same scalar route with K = 16 tail does not exceed 0.7505 [RLN3 referee, rational intervals]; against
+  0.612). Our route therefore **extends the threshold** (0.050 → 0.05542); it does not improve the constant at 0.050.
+- **Compile time** (laptop, `LEAN_NUM_THREADS=4 lake env lean`, one file): 5.0–6.9 s, 3.3 GB peak RSS (383 lines).
+- **GPT referee (RLN3, 10 Dec, `review-lean-threshold/`): faithful statements with text corrections.** Hypotheses to read in the statements: `MapHyp`, positive scale, s > 0 and the three arguments of F at s below L (`Dom s`); `doubling_q`/`iterate_q` need H(s) ≤ qs with 0 < q ≤ 1 and n₀ > 0; `row_of_bounds` needs 2Δ(2^k n₀) ≤ r^{2^k} for every k; decimals in ℝ are exact rationals. Constants recomputed with rational intervals (fixed point in [0.05542082, 0.05542084]; six steps down to 0.019518793; log(1/0.982) ≥ 0.01816), script rerun by the coordinator with identical output. **Reach in β:** at β = 1.85 the full FF map on the archived bounds gives ≈ 0.1039 (the coordinator's quadratic estimate 0.085 underestimated it): 1.85 stays uncovered; one would need to certify ẑ ≤ 0.034 by tightening P₄₄₂ or P₄₄₄.
+
+### 8. `LeanPilot/LemmaA.lean` — Lemma A, area growth of the excess (13 Dec 2026)
+Source: `sa-bridge-routes/README.md`, SECTION 2, §2.3 (Lemma A and Corollary A), reviewed by RR2 ("Lemma A proved").
+**Statement in words.** Let B(n₁,n₂,n₃) = log Z of the periodic torus n₁×n₂×n₃ and δ = B − |box|·P the excess over the
+pressure P. For every N ≥ 1 and every integer q ≥ 1: **δ((qN)³) ≤ (3q² − 3q + 1)·δ(N³)**. **Corollary A:** for every
+integer L ≥ 2, D_L(N) = L³B(N³) − B((LN)³) ≥ (L − 1)³·δ(N³), hence **Δ(N) ≤ 8δ(N³) ≤ 8·D_L(N)/(L − 1)³** on every lattice.
+
+**Abstract model** (`structure AreaModel`): `B : ℕ×ℕ×ℕ → ℝ`; for every cross-section m₂×m₃ a `Slice` (finite real
+symmetric positive semidefinite matrix, top eigenvalue λ₀ > 0) with B(t,m₂,m₃) = log Tr T_{m₂,m₃}^t (**transfer
+positivity**, fact (F1) of the README); permutation symmetry of the sides; a **linear lower bound** B(a,b,c) ≥ κ·abc
+(for Wilson's action it holds with κ = −β·const). Nothing else. `AreaModel.ofTransferModel` builds an `AreaModel` from a
+`TransferModel` (of `OrdinaryDoubling.lean`) plus the lower bound.
+**New with respect to the README:** the thermodynamic limits (F2) are not hypotheses but **theorems** of the model: from
+positivity alone (plus the lower bound) we prove that the iterated limits Λ(m,b) = lim_n B(n,m,b)/n = log λ₀(T_{m,b})
+(`tendsto_Λ`), L(b) = lim_m Λ(m,b)/m (slab, `tendsto_L`) and P = lim_b L(b)/b (`tendsto_P`) exist; δ is defined with
+this P. The convergence lemma is `tendsto_iInf_of_le_add` (a_n ≥ c, a_n ≤ a_k + C_k/n ⇒ a_n → inf a), used twice: the
+inequality k·Λ(n,m) ≤ n·Λ(k,m) + G_{k,m}(1) comes from positivity in two directions of the box k×n×m.
+```lean
+theorem AreaModel.lemmaA (M : AreaModel) (N q : ℕ) (hN : 0 < N) (hq : 0 < q) :
+    M.δ (q * N) (q * N) (q * N) ≤ (3 * (q : ℝ) ^ 2 - 3 * q + 1) * M.δ N N N
+theorem AreaModel.corollaryA (Lq N : ℕ) (hL : 0 < Lq) (hN : 0 < N) :
+    ((Lq : ℝ) - 1) ^ 3 * M.δ N N N ≤ M.DL Lq N
+theorem AreaModel.Δc_le_DL (Lq N : ℕ) (hL : 2 ≤ Lq) (hN : 0 < N) :
+    Δc M.B N ≤ 8 * M.DL Lq N / ((Lq : ℝ) - 1) ^ 3
+theorem AreaModel.δ_nonneg (a b c : ℕ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) : 0 ≤ M.δ a b c
+```
+**Proof structure** (the README's, steps (1)–(6)): (D1) B(n,b,c) = nΛ(b,c) + G_{b,c}(n) with
+G = log(1 + Σ_{i≠i₀}(λ_i/λ₀)^n) ≥ 0 non-increasing (`B_eq`, `G_nonneg`, `G_anti`); (D2) ε(m,b) = b·ε₁(m) + h_m(b) with
+ε = Λ − mbP, ε₁ = L − mP, h_m(b) = lim_n G_{n,m}(b)/n ≥ 0 non-increasing in b (`ε_eq`, `tendsto_h`, `h_nonneg`,
+`h_anti`); (D3) ε₁(b) = lim_m h_m(b)/m, hence ε₁ ≥ 0 and non-increasing (`ε₁_nonneg`, `ε₁_anti`, step (3) of the README);
+then steps (4)–(6) are linear algebra (`lemmaA_alg`). Label: **[D, checked by Lean]** in the abstract finite model.
+
+### 9. `LeanPilot/StrongSeed.lean` — strong-coupling seed n₀ = 2 (13 Dec 2026)
+Source: `full-band/README.md` §2, Lemma 1 (proved by hand by the referee in `review-full-band/`).
+**Statement in words.** Ẑ(4,4,4) ≥ 1, hence **Δ(2) ≤ 8 log Ẑ(2,2,2)** (Ẑ = Z/c₀^{3V}). Proof: Ẑ(4,4,4) = Tr T⁴ with
+T ≥ 0; the constant unit vector Ω has Rayleigh value ⟨Ω,TΩ⟩ = Σ_n r_n¹⁶ ≥ 1; so λ₀ ≥ 1 and Tr T⁴ ≥ λ₀⁴ ≥ 1.
+- `rayleigh_le_top`: ‖v‖ = 1 ⇒ ⟨v,Tv⟩ ≤ λ₀ (T real symmetric PSD, via the spectral theorem); `top_pow_le_trace`:
+  λ₀ⁿ ≤ Tr Tⁿ; `one_le_trace_pow`: ⟨v,Tv⟩ ≥ 1 ⇒ Tr Tⁿ ≥ 1 for every n.
+- `one_le_tsum_pow16`: r₀ = 1 and a summable series ⇒ Σ_n r_n¹⁶ ≥ 1.
+- `Δc_normalize`: Δ does not depend on the normalization Z ↦ Z/c^{|box|} (8·n³ = (2n)³).
+- `TransferModel.seed2`: if the 4×4 slice has a unit vector with Rayleigh value ≥ 1, then Tr T_{4,4}⁴ ≥ 1 and
+  Δ(2) ≤ 8·B(2,2,2) (with B = log Ẑ). `WilsonSeedHyp.seed2`: the same conclusion under the explicit hypothesis
+  `WilsonSeedHyp` (⟨Ω,TΩ⟩ = Σ' r_n¹⁶, r₀ = 1, summable series).
+- **Link with the criterion (item 3 of the task):** `seed2_gap05542` — Rayleigh ≥ 1 on the 4×4 slice and
+  8·B(2,2,2) ≤ 0.05542 ⇒ 2(log λ₀ − log λ_i) ≥ log(1/0.99999) on every square slice M ≥ 2 (via `row05542_gap`);
+  `seed2_gap070` — with 8·B(2,2,2) ≤ 0.031 the gap is 2(log λ₀ − log λ_i) > 0.70 (via `row031_gap_070`);
+  `gap_of_DL` — Lemma A as a seed: 8·D_L(N)/(L−1)³ ≤ 0.05542 ⇒ N(log λ₀ − log λ_i) ≥ log(1/0.99999) for M ≥ N.
+Label: **[D, checked by Lean]** for the abstract part; **hypothesis** for the Wilson part (below).
+
+**What remains a hypothesis (§8–§9).** (i) The model is finite-dimensional: Wilson's transfer operator acts on
+L²(SU(2)^{slice}), here replaced by a finite matrix (as in the earlier files). (ii) Haar integration: the formula
+⟨Ω,TΩ⟩ = Σ_n r_n¹⁶ (character orthogonality on the periodic 4×4 slice) and r₀ = 1 are the `WilsonSeedHyp` field, not
+proved. (iii) Normalization: that log Ẑ is the `B` of a `TransferModel` (T̂ = T/c₀^{48} stays PSD) is assumed;
+`Δc_normalize` only shows that Δ does not change. (iv) The linear lower bound `AreaModel.lower`. (v) The numerical
+values of 8 log Ẑ₂₂₂ (certified cells of `full-band/`) are not in Lean: they enter as the hypothesis `hB`.
+**Check:** `cd lean-pilot && export PATH=$HOME/.elan/bin:$PATH && LEAN_NUM_THREADS=4 lake build`; the `#print axioms`
+at the end of both files print only `[propext, Classical.choice, Quot.sound]`; `grep -c sorry` gives 0.
+Times (laptop, `lake env lean -j 4`): LemmaA 6.2 s (3.2 GB RSS, 483 lines), StrongSeed 2.4 s (3.2 GB, 221 lines);
+full `lake build` 10 s.
+
+## What is left out
+- Piece 1: the complex Hermitian case (here only real symmetric, the case of a real transfer kernel); the
+  infinite-dimensional version (trace-class operators on L² of the slice); the
+  definition of K_A from the transfer kernel; inequalities C.1 (a),(b) and the sum over the d steps of Lemma V.
+- Piece 2: the link with the "Ordinary seed" lemma (only the arithmetic of the constants is checked, not the lemma).
+- Piece 3: the link Δ_{k+1} ≤ 16Δ_k² with the gauge theory (here the map is an abstract real iteration).
+- No part of the physics (Gibbs measures, SU(2) transfer matrix) is formalized.
+
+## Compile time (laptop, one file at a time)
+`lake env lean`: Doubling 3.8 s (1.9 GB RSS), Constants 3.9 s (2.6 GB), SpectralV 5.8 s (1.9 GB),
+SpectralMatrix 2.8 s (3.2 GB). `lake build` of the single modules in sequence: 5–7 s each; final `lake build` 4 s. Imports are targeted (not `import Mathlib`) to keep memory low.
+
+## Where to resume / plan for the next step
+1. Piece 1: extend `lemmaV_matrix` to 𝕜 = ℂ (`RCLike`) and connect it to a finite model of the transfer kernel
+   (K_A with |K_A(U′,U)| ≤ ‖A‖_∞ T^τ(U′,U) ⇒ hypothesis `hK`, i.e. the bound ‖A‖_T ≤ ‖A‖_∞ of §C.2).
+2. Formalize C.1(a) (ν ≤ e^{d} − 1, an inequality on probability vectors) and Corollary R.
+3. Certificates: for constants with many digits or functions like F(u) = −log(1 − (e^u − 1)²/2) on intervals, verified
+   interval arithmetic is preferable. **`leancert`** (Tau Ceti roadmap; description *from memory, not verified*: a Lean 4
+   library of interval arithmetic / Taylor models with tactics certifying bounds on transcendental functions) would
+   replace the manual "split exponent + Taylor + `norm_num`" steps of `Constants.lean`. How: on a separate branch, add
+   it to `lakefile.toml` pinned to a version compatible with Mathlib v4.36.0, first re-prove the same statements of
+   `Constants.lean` (direct comparison), then the tables of `lemma_v.py`. Not installed now, as requested.

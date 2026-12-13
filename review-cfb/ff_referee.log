@@ -1,0 +1,366 @@
+==============================================================================
+RCFB - ricontrollo indipendente della mappa FF stretta (CFB)
+==============================================================================
+
+[0] autocontrollo del valutatore (riferimento Decimal a 60 cifre)
+    exp: 11 punti, violazioni 0, ampiezza max 1.0e-45
+    log: 11 punti, violazioni 0, ampiezza max 3.0e-44
+    FF con tutti gli ingressi nulli = 0.0 (esatto 0)
+    monotonia (9 coordinate, +1e-6): violazioni 0
+
+[1] soglia delta_s = log(98/97)
+    serie alternata (5 termini) minorante : 0.010256500167387432
+    + resto                              : 0.010256500167587519
+    soglia usata nei margini             : 0.0102565
+    0.0102565 < minorante ? True  scarto = 1.673874320004522e-10
+
+[2] riproduzione riga per riga
+    (FF dai 'FF inputs upper' stampati, ricalcolo razionale)
+
+  beta = 1.50   [assemble-cff4.log . 3/2 CFF4 Temple]
+    tabella README      0.008816712
+    log 'FF upper'      0.008816712  (stringa 1102089/125000000)
+    ricalcolo (esatto)  0.008816717108
+    ricalcolo ceil 9    0.008816718
+    scarto vs tabella   +5.108e-09  (+5.1075 unita' 1e-9)
+    finestra ingressi   [0.008816708041; 0.008816717108]  (ampiezza 9.07e-09)
+    ceil 9 possibili    [0.008816709; 0.008816718]  (9 ulp)  tabella dentro? True
+    margini (soglia-maggiorante), tabella / ricalcolo:
+      delta_s  +0.001439788 / +0.001439783   README 0.001439788  OK
+      0.031    +0.022183288 / +0.022183283   README 0.022183288  OK
+      0.050    +0.041183288 / +0.041183283   README 0.041183288  OK
+    controlli su quantita' ausiliarie del log:
+      R term  log 0.000436263  ricalc 0.000436268  diff +5.1e-09
+      first v log 0.016682462  ricalc 0.016682462  diff -2.3e-10
+    ricostruzione xh,yh,zh,R2 dai P stampati vs 'FF inputs upper':
+      xh  da P 0.004634669   log 0.004634668   diff +9.9e-10
+      yh  da P 0.008271904   log 0.008271903   diff +1.3e-09
+      zh  da P 0.016544839   log 0.016544838   diff +9.6e-10
+      R2  da P 0.000054535   log 0.000054535   diff +4.7e-10
+    pesi r (non ricostruibili dai soli P):
+      r0 = 0.033497080
+      r1 = 0.000718446
+      r2 = 0.000000946
+      r3 = 0.004263381
+      r4 = 0.064488825
+      vincolo r_i <= zhi_i/plo_i-1: ok
+    VERDETTO: riprodotto (finestra 9 ulp)
+
+  beta = 1.55   [assemble-cfb.log . 31/20 CFF4+CFF3 Temple]
+    tabella README      0.002739695
+    log 'FF upper'      0.002739695  (stringa 547939/200000000)
+    ricalcolo (esatto)  0.002739695573
+    ricalcolo ceil 9    0.002739696
+    scarto vs tabella   +5.725e-10  (+0.5725 unita' 1e-9)
+    finestra ingressi   [0.002739687073; 0.002739695573]  (ampiezza 8.50e-09)
+    ceil 9 possibili    [0.002739688; 0.002739696]  (8 ulp)  tabella dentro? True
+    margini (soglia-maggiorante), tabella / ricalcolo:
+      delta_s  +0.007516805 / +0.007516804   README 0.007516805  OK
+      0.031    +0.028260305 / +0.028260304   README 0.028260305  OK
+      0.050    +0.047260305 / +0.047260304   README 0.047260305  OK
+    controlli su quantita' ausiliarie del log:
+      R term  log 0.000726646  ricalc 0.000726647  diff +1.0e-09
+      first v log 0.008308648  ricalc 0.008308648  diff -1.9e-10
+      v_b (diagn.) ricalc 0.016818147
+      v_c  log [0.034211677, 0.034211678]  ricalc 0.034211678
+    ricostruzione xh,yh,zh,R2 dai P stampati vs 'FF inputs upper':
+      xh  da P 0.006705938   log 0.006705937   diff +7.1e-10
+      yh  da P 0.010276797   log 0.010276796   diff +1.1e-09
+      zh  da P 0.008274322   log 0.008274321   diff +8.1e-10
+      R2  da P 0.000090836   log 0.000090835   diff +1.3e-09
+    pesi r (non ricostruibili dai soli P):
+      r0 = 0.038353563
+      r1 = 0.000992125
+      r2 = 0.000001918
+      r3 = 0.005505019
+      r4 = 0.072964760
+      vincolo r_i <= zhi_i/plo_i-1: ok
+    VERDETTO: riprodotto (finestra 8 ulp)
+
+  beta = 1.60   [assemble-cfb.log . 8/5 CFF4+CFF3 Temple]
+    tabella README      0.004794357
+    log 'FF upper'      0.004794357  (stringa 4794357/1000000000)
+    ricalcolo (esatto)  0.004794359531
+    ricalcolo ceil 9    0.004794360
+    scarto vs tabella   +2.531e-09  (+2.5312 unita' 1e-9)
+    finestra ingressi   [0.004794350852; 0.004794359531]  (ampiezza 8.68e-09)
+    ceil 9 possibili    [0.004794351; 0.004794360]  (9 ulp)  tabella dentro? True
+    margini (soglia-maggiorante), tabella / ricalcolo:
+      delta_s  +0.005462143 / +0.005462140   README 0.005462143  OK
+      0.031    +0.026205643 / +0.026205640   README 0.026205643  OK
+      0.050    +0.045205643 / +0.045205640   README 0.045205643  OK
+    controlli su quantita' ausiliarie del log:
+      R term  log 0.001200835  ricalc 0.001200838  diff +2.9e-09
+      first v log 0.011027569  ricalc 0.011027568  diff -7.0e-10
+      v_b (diagn.) ricalc 0.022403589
+      v_c  log [0.045834045, 0.045834046]  ricalc 0.045834046
+    ricostruzione xh,yh,zh,R2 dai P stampati vs 'FF inputs upper':
+      xh  da P 0.009705056   log 0.009705056   diff +3.7e-10
+      yh  da P 0.012963225   log 0.012963223   diff +1.7e-09
+      zh  da P 0.010967209   log 0.010967208   diff +1.4e-09
+      R2  da P 0.000150117   log 0.000150116   diff +1.0e-09
+    pesi r (non ricostruibili dai soli P):
+      r0 = 0.043875567
+      r1 = 0.001378947
+      r2 = 0.000003944
+      r3 = 0.007081201
+      r4 = 0.082280838
+      vincolo r_i <= zhi_i/plo_i-1: ok
+    VERDETTO: riprodotto (finestra 9 ulp)
+
+  beta = 1.65   [assemble-cfb.log . 33/20 CFF4+CFF3 Temple]
+    tabella README      0.008482763
+    log 'FF upper'      0.008482763  (stringa 8482763/1000000000)
+    ricalcolo (esatto)  0.008482767501
+    ricalcolo ceil 9    0.008482768
+    scarto vs tabella   +4.501e-09  (+4.5012 unita' 1e-9)
+    finestra ingressi   [0.008482758565; 0.008482767501]  (ampiezza 8.94e-09)
+    ceil 9 possibili    [0.008482759; 0.008482768]  (9 ulp)  tabella dentro? True
+    margini (soglia-maggiorante), tabella / ricalcolo:
+      delta_s  +0.001773737 / +0.001773732   README 0.001773737  OK
+      0.031    +0.022517237 / +0.022517232   README 0.022517237  OK
+      0.050    +0.041517237 / +0.041517232   README 0.041517237  OK
+    controlli su quantita' ausiliarie del log:
+      R term  log 0.001970546  ricalc 0.001970549  diff +3.3e-09
+      first v log 0.014711294  ricalc 0.014711294  diff +4.5e-10
+      v_b (diagn.) ricalc 0.030031631
+      v_c  log [0.061922966, 0.061922967]  ricalc 0.061922966
+    ricostruzione xh,yh,zh,R2 dai P stampati vs 'FF inputs upper':
+      xh  da P 0.014038212   log 0.014038212   diff +4.4e-10
+      yh  da P 0.016315341   log 0.016315339   diff +1.9e-09
+      zh  da P 0.014604133   log 0.014604133   diff -3.0e-10
+      R2  da P 0.000246349   log 0.000246349   diff -3.3e-10
+    pesi r (non ricostruibili dai soli P):
+      r0 = 0.050199804
+      r1 = 0.001933241
+      r2 = 0.000008255
+      r3 = 0.009077636
+      r4 = 0.092452836
+      vincolo r_i <= zhi_i/plo_i-1: ok
+    VERDETTO: riprodotto (finestra 9 ulp)
+
+  beta = 1.70   [assemble-cfb.log . 17/10 CFF4+CFF3 Temple]
+    tabella README      0.015230106
+    log 'FF upper'      0.015230106  (stringa 7615053/500000000)
+    ricalcolo (esatto)  0.015230111383
+    ricalcolo ceil 9    0.015230112
+    scarto vs tabella   +5.383e-09  (+5.3827 unita' 1e-9)
+    finestra ingressi   [0.015230102070; 0.015230111383]  (ampiezza 9.31e-09)
+    ceil 9 possibili    [0.015230103; 0.015230112]  (9 ulp)  tabella dentro? True
+    margini (soglia-maggiorante), tabella / ricalcolo:
+      delta_s  -0.004973606 / -0.004973611   README -0.004973606  OK
+      0.031    +0.015769894 / +0.015769889   README 0.015769894  OK
+      0.050    +0.034769894 / +0.034769889   README 0.034769894  OK
+    controlli su quantita' ausiliarie del log:
+      R term  log 0.003224290  ricalc 0.003224294  diff +4.2e-09
+      first v log 0.019725587  ricalc 0.019725588  diff +5.7e-10
+      v_b (diagn.) ricalc 0.040525986
+      v_c  log [0.084475580, 0.084475581]  ricalc 0.084475581
+    ricostruzione xh,yh,zh,R2 dai P stampati vs 'FF inputs upper':
+      xh  da P 0.020277702   log 0.020277702   diff -1.7e-10
+      yh  da P 0.020530284   log 0.020530283   diff +6.4e-10
+      zh  da P 0.019533560   log 0.019533559   diff +5.7e-10
+      R2  da P 0.000403118   log 0.000403118   diff -6.1e-11
+    pesi r (non ricostruibili dai soli P):
+      r0 = 0.057509704
+      r1 = 0.002739019
+      r2 = 0.000017631
+      r3 = 0.011620395
+      r4 = 0.103545063
+      vincolo r_i <= zhi_i/plo_i-1: ok
+    VERDETTO: riprodotto (finestra 9 ulp)
+
+  beta = 1.75   [assemble-cff4.log . 7/4 CFF4 Temple]
+    tabella README      0.028139595
+    log 'FF upper'      0.028139595  (stringa 5627919/200000000)
+    ricalcolo (esatto)  0.028139602447
+    ricalcolo ceil 9    0.028139603
+    scarto vs tabella   +7.447e-09  (+7.4469 unita' 1e-9)
+    finestra ingressi   [0.028139592547; 0.028139602447]  (ampiezza 9.90e-09)
+    ceil 9 possibili    [0.028139593; 0.028139603]  (10 ulp)  tabella dentro? True
+    margini (soglia-maggiorante), tabella / ricalcolo:
+      delta_s  -0.017883095 / -0.017883102   README -0.017883095  OK
+      0.031    +0.002860405 / +0.002860398   README 0.002860405  OK
+      0.050    +0.021860405 / +0.021860398   README 0.021860405  OK
+    controlli su quantita' ausiliarie del log:
+      R term  log 0.005289492  ricalc 0.005289499  diff +6.9e-09
+      first v log 0.026725389  ricalc 0.026725389  diff -2.8e-10
+    ricostruzione xh,yh,zh,R2 dai P stampati vs 'FF inputs upper':
+      xh  da P 0.029221037   log 0.029221036   diff +1.3e-09
+      yh  da P 0.025895271   log 0.025895271   diff +2.6e-10
+      zh  da P 0.026374503   log 0.026374502   diff +6.1e-10
+      R2  da P 0.000661406   log 0.000661406   diff +1.7e-10
+    pesi r (non ricostruibili dai soli P):
+      r0 = 0.066052975
+      r1 = 0.003927199
+      r2 = 0.000038498
+      r3 = 0.014892898
+      r4 = 0.115640263
+      vincolo r_i <= zhi_i/plo_i-1: ok
+    VERDETTO: riprodotto (finestra 10 ulp)
+
+  beta = 1.80   [assemble-cfb.log . 9/5 CFF4+CFF3 Temple]
+    tabella README      0.054205322
+    log 'FF upper'      0.054205322  (stringa 27102661/500000000)
+    ricalcolo (esatto)  0.054205330715
+    ricalcolo ceil 9    0.054205331
+    scarto vs tabella   +8.715e-09  (+8.7146 unita' 1e-9)
+    finestra ingressi   [0.054205319835; 0.054205330715]  (ampiezza 1.09e-08)
+    ceil 9 possibili    [0.054205320; 0.054205331]  (11 ulp)  tabella dentro? True
+    margini (soglia-maggiorante), tabella / ricalcolo:
+      delta_s  -0.043948822 / -0.043948831   README -0.043948822  OK
+      0.031    -0.023205322 / -0.023205331   README -0.023205322  OK
+      0.050    -0.004205322 / -0.004205331   README -0.004205322  OK
+    controlli su quantita' ausiliarie del log:
+      R term  log 0.008765046  ricalc 0.008765053  diff +6.6e-09
+      first v log 0.036676250  ricalc 0.036676251  diff +5.6e-10
+      v_b (diagn.) ricalc 0.076936793
+      v_c  log [0.166700125, 0.166700126]  ricalc 0.166700126
+    ricostruzione xh,yh,zh,R2 dai P stampati vs 'FF inputs upper':
+      xh  da P 0.041965131   log 0.041965129   diff +1.8e-09
+      yh  da P 0.032848644   log 0.032848643   diff +6.0e-10
+      zh  da P 0.036019675   log 0.036019675   diff -1.4e-10
+      R2  da P 0.001096232   log 0.001096232   diff -9.2e-11
+    pesi r (non ricostruibili dai soli P):
+      r0 = 0.076165139
+      r1 = 0.005702858
+      r2 = 0.000086007
+      r3 = 0.019176031
+      r4 = 0.128855083
+      vincolo r_i <= zhi_i/plo_i-1: ok
+    VERDETTO: riprodotto (finestra 11 ulp)
+
+  beta = 1.85   [assemble-cfb.log . 37/20 CFF4+CFF3 Temple]
+    tabella README      0.111570508
+    log 'FF upper'      0.111570508  (stringa 27892627/250000000)
+    ricalcolo (esatto)  0.111570511690
+    ricalcolo ceil 9    0.111570512
+    scarto vs tabella   +3.690e-09  (+3.6905 unita' 1e-9)
+    finestra ingressi   [0.111570498962; 0.111570511690]  (ampiezza 1.27e-08)
+    ceil 9 possibili    [0.111570499; 0.111570512]  (13 ulp)  tabella dentro? True
+    margini (soglia-maggiorante), tabella / ricalcolo:
+      delta_s  -0.101314008 / -0.101314012   README -0.101314008  OK
+      0.031    -0.080570508 / -0.080570512   README -0.080570508  OK
+      0.050    -0.061570508 / -0.061570512   README -0.061570508  OK
+    controlli su quantita' ausiliarie del log:
+      R term  log 0.014819704  ricalc 0.014819705  diff +1.0e-09
+      first v log 0.051219448  ricalc 0.051219448  diff +2.8e-10
+      v_b (diagn.) ricalc 0.109345854
+      v_c  log [0.245544408, 0.245544409]  ricalc 0.245544409
+    ricostruzione xh,yh,zh,R2 dai P stampati vs 'FF inputs upper':
+      xh  da P 0.059995224   log 0.059995223   diff +1.3e-09
+      yh  da P 0.042092776   log 0.042092775   diff +1.4e-09
+      zh  da P 0.049950832   log 0.049950831   diff +5.5e-10
+      R2  da P 0.001854181   log 0.001854180   diff +1.1e-09
+    pesi r (non ricostruibili dai soli P):
+      r0 = 0.088300789
+      r1 = 0.008388181
+      r2 = 0.000196486
+      r3 = 0.024923539
+      r4 = 0.143368671
+      vincolo r_i <= zhi_i/plo_i-1: ok
+    VERDETTO: riprodotto (finestra 13 ulp)
+
+  beta = 1.90   [assemble-cfb.log . 19/10 CFF4+CFF3 Temple]
+    tabella README      0.258012748
+    log 'FF upper'      0.258012748  (stringa 64503187/250000000)
+    ricalcolo (esatto)  0.258012754051
+    ricalcolo ceil 9    0.258012755
+    scarto vs tabella   +6.051e-09  (+6.0509 unita' 1e-9)
+    finestra ingressi   [0.258012736927; 0.258012754051]  (ampiezza 1.71e-08)
+    ceil 9 possibili    [0.258012737; 0.258012755]  (18 ulp)  tabella dentro? True
+    margini (soglia-maggiorante), tabella / ricalcolo:
+      delta_s  -0.247756248 / -0.247756254   README -0.247756248  OK
+      0.031    -0.227012748 / -0.227012754   README -0.227012748  OK
+      0.050    -0.208012748 / -0.208012754   README -0.208012748  OK
+    controlli su quantita' ausiliarie del log:
+      R term  log 0.025916063  ricalc 0.025916065  diff +2.0e-09
+      first v log 0.073252360  ricalc 0.073252360  diff -1.6e-11
+      v_b (diagn.) ricalc 0.160594035
+      v_c  log [0.382650400, 0.382650401]  ricalc 0.382650400
+    ricostruzione xh,yh,zh,R2 dai P stampati vs 'FF inputs upper':
+      xh  da P 0.085284363   log 0.085284362   diff +7.2e-10
+      yh  da P 0.054809461   log 0.054809461   diff +3.2e-10
+      zh  da P 0.070693417   log 0.070693417   diff +2.6e-10
+      R2  da P 0.003244761   log 0.003244761   diff +4.2e-10
+    pesi r (non ricostruibili dai soli P):
+      r0 = 0.103074647
+      r1 = 0.012489762
+      r2 = 0.000458294
+      r3 = 0.032908619
+      r4 = 0.159475515
+      vincolo r_i <= zhi_i/plo_i-1: ok
+    VERDETTO: riprodotto (finestra 18 ulp)
+
+==============================================================================
+[3] verdetto sintetico
+    beta 1.50: riprodotto (finestra 9 ulp)  (scarto +5.11e-09)
+    beta 1.55: riprodotto (finestra 8 ulp)  (scarto +5.73e-10)
+    beta 1.60: riprodotto (finestra 9 ulp)  (scarto +2.53e-09)
+    beta 1.65: riprodotto (finestra 9 ulp)  (scarto +4.50e-09)
+    beta 1.70: riprodotto (finestra 9 ulp)  (scarto +5.38e-09)
+    beta 1.75: riprodotto (finestra 10 ulp)  (scarto +7.45e-09)
+    beta 1.80: riprodotto (finestra 11 ulp)  (scarto +8.71e-09)
+    beta 1.85: riprodotto (finestra 13 ulp)  (scarto +3.69e-09)
+    beta 1.90: riprodotto (finestra 18 ulp)  (scarto +6.05e-09)
+
+[4] coerenza delle righe 'CFB tabella' nei log
+    1.50: nessuna riga 'CFB tabella' in assemble-cfb.log (riga CFF4)
+    1.55: log tabella 3525831/250000000 margini -480853/125000000, 4224169/250000000, 8974169/250000000
+    1.55: log tabella 547939/200000000 margini 1503361/200000000, 5652061/200000000, 9452061/200000000
+    1.60: log tabella 23270333/1000000000 margini -13013833/1000000000, 7729667/1000000000, 26729667/1000000000
+    1.60: log tabella 4794357/1000000000 margini 5462143/1000000000, 26205643/1000000000, 45205643/1000000000
+    1.65: log tabella 38624023/1000000000 margini -28367523/1000000000, -7624023/1000000000, 11375977/1000000000
+    1.65: log tabella 8482763/1000000000 margini 1773737/1000000000, 22517237/1000000000, 41517237/1000000000
+    1.70: log tabella 32520961/500000000 margini -27392711/500000000, -17020961/500000000, -7520961/500000000
+    1.70: log tabella 7615053/500000000 margini -2486803/500000000, 7884947/500000000, 17384947/500000000
+    1.75: nessuna riga 'CFB tabella' in assemble-cfb.log (riga CFF4)
+    1.80: log tabella 204745427/1000000000 margini -194488927/1000000000, -173745427/1000000000, -154745427/1000000000
+    1.80: log tabella 27102661/500000000 margini -21974411/500000000, -11602661/500000000, -2102661/500000000
+    1.85: log tabella 51278143/125000000 margini -99992161/250000000, -47403143/125000000, -45028143/125000000
+    1.85: log tabella 27892627/250000000 margini -12664251/125000000, -20142627/250000000, -15392627/250000000
+    1.90: log tabella 132863679/125000000 margini -263163233/250000000, -128988679/125000000, -126613679/125000000
+    1.90: log tabella 64503187/250000000 margini -30969531/125000000, -56753187/250000000, -52003187/250000000
+
+[5] selezione del ramo (tutti i blocchi per beta)
+    beta 1.85:
+      assemble-cfb.log     37/20 CFF2/CFF4 generico estremi ereditati FF = fuori dominio
+      assemble-cfb.log     37/20 CFF2/CFF4 generico Temple          FF = 51278143/125000000
+      assemble-cfb.log     37/20 CFF4+CFF3 estremi ereditati        FF = 456929681/500000000
+      assemble-cfb.log     37/20 CFF4+CFF3 Temple                   FF = 27892627/250000000
+    beta 1.90:
+      assemble-cfb.log     19/10 CFF2/CFF4 generico estremi ereditati FF = fuori dominio
+      assemble-cfb.log     19/10 CFF2/CFF4 generico Temple          FF = 132863679/125000000
+      assemble-cfb.log     19/10 CFF4+CFF3 estremi ereditati        FF = fuori dominio
+      assemble-cfb.log     19/10 CFF4+CFF3 Temple                   FF = 64503187/250000000
+
+[6] budget su zh (altri tetti fissi) ricalcolato per bisezione
+    beta 1.50: ricalcolo zh <= [0.017845, 0.030353, 0.037754]   log [0.030353, 0.037754]
+    beta 1.55: ricalcolo zh <= [0.017581, 0.03021, 0.037645]   log [0.03021, 0.037645]
+    beta 1.60: ricalcolo zh <= [0.017141, 0.029976, 0.037466]   log [0.029976, 0.037466]
+    beta 1.65: ricalcolo zh <= [0.0164, 0.02959, 0.037174]   log [0.02959, 0.037174]
+    beta 1.70: ricalcolo zh <= [0.01511, 0.028951, 0.036692]   log [0.028951, 0.036692]
+    beta 1.75: ricalcolo zh <= [0.012688, 0.027861, 0.035882]   log [0.027861, 0.035882]
+    beta 1.80: ricalcolo zh <= [0.006849, 0.025915, 0.034471]   log [0.025915, 0.034471]
+    beta 1.85: ricalcolo zh <= [None, 0.022082, 0.031844]   log [0.022082, 0.031844]
+    beta 1.90: ricalcolo zh <= [None, 0.01209, 0.026287]   log [0.01209, 0.026287]
+
+[7] controllo di contenimento degli intervalli (righe 'input containment')
+    righe controllate: 34, violazioni: 0
+
+[8] banda di Lipschitz a beta = 1.5
+    larghezza 0.0000009: tetto+1536*w = 0.010199112   < 0.0102565 ? True   margine 0.000057388
+    larghezza 0.0100000: tetto+1536*w = 15.368816712   < 0.0102565 ? False   margine -15.358560212
+    Lipschitz richiesto su [1.5,1.51]: < 0.1439788
+
+[9] sensibilita' a un +10% relativo sui pesi r (non ricostruibili)
+     beta         r0         r1         r2         r3         r4
+     1.50   0.00e+00   1.45e-18   2.84e-14   3.47e-06   0.00e+00
+     1.55   0.00e+00   4.49e-18   5.45e-14   2.71e-06   0.00e+00
+     1.60   0.00e+00   4.08e-17   3.12e-13   6.07e-06   0.00e+00
+     1.65   0.00e+00   3.77e-16   1.88e-12   1.37e-05   1.47e-43
+     1.70   0.00e+00   3.60e-15   1.20e-11   3.14e-05   1.43e-40
+     1.75   0.00e+00   3.66e-14   8.20e-11   7.44e-05   1.72e-37
+     1.80   4.00e-44   4.10e-13   6.15e-10   1.86e-04   2.63e-34
+     1.85   6.00e-40   5.36e-12   5.21e-09   5.11e-04   5.33e-31
+     1.90   1.43e-35   9.19e-11   5.38e-08   1.70e-03   1.56e-27

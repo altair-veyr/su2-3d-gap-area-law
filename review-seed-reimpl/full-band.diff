@@ -1,0 +1,123 @@
+identical seed-reimpl/amplitudes.py full-band/code/amplitudes.py
+identical seed-reimpl/bessel.py full-band/code/bessel.py
+--- seed-reimpl/chain.py
++++ full-band/code/chain.py
+@@ -23,7 +23,7 @@
+ from fractions import Fraction as Q
+ 
+ HERE = os.path.dirname(os.path.abspath(__file__))
+-ROOT = os.path.dirname(HERE)
++ROOT = os.path.dirname(os.path.dirname(HERE))   # project root (full-band/code -> mass_gap_YM)
+ GRID = 10 ** 30
+ 
+ 
+@@ -107,7 +107,7 @@
+     xh = up(2 * log_up(P222[1]) - log_dn(P422[0]))
+     yh = up(2 * log_up(P422[1]) - log_dn(P442_lo))
+     zh = up(2 * log_up(P442_hi) - log_dn(P444_lo))
+-    r2 = up(2 * r1 ** 2 * exp_up(yh))
++    r2 = up(2 * r1 ** 2 * exp_up(max(yh, Q(0))))   # exp_up needs an argument >= 0; max keeps an upper bound
+     for name, val in (('P222', P222), ('P422', P422)):
+         print(f'{name} in [{float(val[0]):.12f}, {float(val[1]):.12f}]')
+     print(f'P442 in [{float(P442_lo):.12f}, {float(P442_hi):.12f}]')
+@@ -116,7 +116,7 @@
+     print(f'Q0 <= {float(Q0):.9f}  Q1 <= {float(Q1):.9f}  delta(444) <= {float(delta):.3e}')
+     inputs = dict(xh=xh, yh=yh, zh=zh, r0=r0, r1=r1, r2=r2, r3=r3, r4=r4, R2=R2)
+     print('FF inputs (upper bounds):', {k: f'{float(v):.9f}' for k, v in inputs.items()})
+-    sys.path.insert(0, os.path.join(ROOT, 'review-opus'))
++    sys.path.insert(0, HERE)   # local copy of review-opus/ff_map_check.py
+     from ff_map_check import ff
+     out = ff(**inputs)
+     total = out['total']
+@@ -133,7 +133,13 @@
+                P222=[str(x) for x in P222], P422=[str(x) for x in P422],
+                P442=[str(P442_lo), str(P442_hi)], P444_lo=str(P444_lo), Z444_lo=str(Z444_lo),
+                Q0=str(Q0), Q1=str(Q1), delta=str(delta), margin=str(dn(ds_lo - total)))
+-    with open(os.path.join(HERE, 'chain.json'), 'w') as fh:
++    res['beta'] = two['beta']
++    # direct seed n0 = 2: Delta(2) = 8 log Z222 - log Z444 <= 8 log(sum_e S2_e^+) - 4 log mu0^-
++    Z222_hi = up(sum(Q(S[f'{e},0']['S2'][1]) for e in range(4)))
++    d2 = up(8 * log_up(Z222_hi) - log_dn(Z444_lo))
++    res['Z222_hi'] = str(Z222_hi); res['Delta2_direct'] = str(d2)
++    print(f'Z222 <= {float(Z222_hi):.12f}   Delta(2) <= 8 log Z222 - log Z444 <= {float(d2):.9f}')
++    with open(sys.argv[3] if len(sys.argv) > 3 else os.path.join(HERE, 'chain.json'), 'w') as fh:
+         json.dump(res, fh, indent=1)
+     # cross-check with the other independent map (review-cfb), if importable
+     try:
+identical review-opus/ff_map_check.py full-band/code/ff_map_check.py
+--- seed-reimpl/fourbyfour.py
++++ full-band/code/fourbyfour.py
+@@ -23,7 +23,9 @@
+ from su2exact import adm
+ from ivl import I, isum, from_frac_pair, up
+ 
+-BETA = Fraction(3, 2)
++BETA = Fraction(os.environ.get('BETA', '3/2'))
++TAG = os.environ.get('TAG', 'b' + str(BETA).replace('/', '_'))
++OUT = os.environ.get('OUT', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'out'))
+ T = Torus(4, 4)
+ 
+ 
+@@ -133,8 +135,7 @@
+     lz = 4 * math.log(mu0)
+     print(f'log Z444 >= 4 log mu0 ~ {lz:.6f} (float log; rigorous rounding in chain.py)')
+     out['time_s'] = time.time() - t0
+-    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+-                           f'fourbyfour_K{Kg}_E{Ec}.json'), 'w') as fh:
++    with open(os.path.join(OUT, f'fourbyfour_{TAG}_K{Kg}_E{Ec}.json'), 'w') as fh:
+         json.dump(out, fh, indent=1)
+ 
+ 
+identical seed-reimpl/ivl.py full-band/code/ivl.py
+identical seed-reimpl/lattice.py full-band/code/lattice.py
+identical seed-reimpl/spinnet.py full-band/code/spinnet.py
+identical seed-reimpl/su2exact.py full-band/code/su2exact.py
+--- seed-reimpl/twobytwo.py
++++ full-band/code/twobytwo.py
+@@ -25,9 +25,12 @@
+ from su2exact import sd_interval, adm
+ from ivl import I, isum, from_frac_pair, frac_hi, frac_lo, up, dn
+ 
+-BETA = Fraction(3, 2)
++BETA = Fraction(os.environ.get('BETA', '3/2'))
++TAG = os.environ.get('TAG', 'b' + str(BETA).replace('/', '_'))
++OUT = os.environ.get('OUT', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'out'))
++EP_ENV = int(os.environ.get('EP', 8))
+ N = int(os.environ.get('NCUT', 10))
+-EP = 8           # energy cutoff of the explicit block
++EP = EP_ENV      # energy cutoff of the explicit block (default 8, as in seed-reimpl)
+ EL = 24          # enumeration cutoff for the electric trace Tr(P_e D^2)
+ T = Torus(2, 2)
+ F = T.F
+@@ -91,7 +94,7 @@
+ 
+     out = {'beta': str(BETA), 'N': N, 'eta_hi': eta_hi}
+     import pickle
+-    cache = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cache', f'twobytwo_N{N}.pkl')
++    cache = os.path.join(OUT, 'cache', f'twobytwo_{TAG}_N{N}.pkl')
+     sectors = {}
+     if os.path.exists(cache):
+         with open(cache, 'rb') as fh:
+@@ -149,9 +152,10 @@
+         trDQ2 = isum(trD2) + I(0.0, chern.hi)
+         sectors[e] = dict(states=st, d=d, M=M, diag2=diag2, full2=full2, alpha=alpha, trDQ2=trDQ2)
+         log(f'   alpha<= {alpha.hi:.4e}  Tr(D_Q^2)<= {trDQ2.hi:.4e}')
+-        os.makedirs(os.path.dirname(cache), exist_ok=True)
+-        with open(cache, 'wb') as fh:
+-            pickle.dump(sectors, fh)
++        if os.environ.get('CACHE'):
++            os.makedirs(os.path.dirname(cache), exist_ok=True)
++            with open(cache, 'wb') as fh:
++                pickle.dump(sectors, fh)
+ 
+     res = {}
+     for e in range(4):
+@@ -229,7 +233,7 @@
+         log(f'FINAL e={e} m={m}:', {k: v for k, v in item.items() if k != 'S2_parts'})
+     out['sectors'] = final
+     out['time_s'] = time.time() - t0
+-    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), f'twobytwo_N{N}.json'), 'w') as fh:
++    with open(os.path.join(OUT, f'twobytwo_{TAG}_N{N}_EP{EP}.json'), 'w') as fh:
+         json.dump(out, fh, indent=1, default=float)
+     log(f'done in {time.time() - t0:.0f}s')
+ 

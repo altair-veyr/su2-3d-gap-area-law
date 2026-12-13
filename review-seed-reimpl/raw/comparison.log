@@ -1,0 +1,6 @@
+twobytwo_N10.json: 0/63 fields differ (excluding time_s)
+  A4_hi >= square of S2_hi on saved binary64 endpoints: True
+fourbyfour_K6_E12.json: 0/30 fields differ (excluding time_s)
+chain.json: 0/22 fields differ (excluding time_s)
+  Delta(4) <= 0.007767878571
+  margin >= 0.002488621596

@@ -1,0 +1,94 @@
+== Lemma V: costanti (razionali esatti, maggioranti arrotondati per eccesso a 1e-30) ==
+delta_s = -log(97/98) = 0.0102565002 (virgola mobile, solo per riferimento)
+
+[d=3] seme Delta(n0) <= 0.001531471807   (beta = 1,50, [cert] band-grid via continuum/ C1)
+  k   Delta(2^k n0) <=      eta_k = exp(2^d D_k + D_(k+1)) - 1 <=     4 d eta_k <=     4 d sum_(j>=k) eta_j <=
+  0       0.001531471807      0.0124377636591     0.149253163909     0.152440961419
+  1     3.3191697515e-05      0.0002656091855   0.00318731022599   0.00318779750984
+  2     5.0758730256e-09    4.06069859715e-08   4.87283831658e-07   4.87283842966e-07
+  3    1.17791728071e-16    9.42333824567e-16   1.13080058948e-14   1.13080058948e-14
+  4                7e-30              6.4e-29           7.68e-28          3.504e-27
+  z_J al passo J = 7: <= 1e-30;  coda sum_(j>=J) eta_j <= 1e-28
+
+[d=3] seme Delta(n0) <= 0.00777   (beta = 1,5, [cert] seed-reimpl via nucleo/ par. 6)
+  k   Delta(2^k n0) <=      eta_k = exp(2^d D_k + D_(k+1)) - 1 <=     4 d eta_k <=     4 d sum_(j>=k) eta_j <=
+  0              0.00777       0.067297348468     0.807568181616     0.894421528733
+  1    0.000893982626889     0.00720724972464    0.0864869966957    0.0868533471164
+  2    3.81595863456e-06    3.05286677896e-05   0.000366344013475   0.00036635042071
+  3    6.67420287841e-11    5.33936230578e-10   6.40723476694e-09   6.40723476889e-09
+  4     2.0363643603e-20    1.62909148832e-19   1.95490978598e-18   1.95490978872e-18
+  z_J al passo J = 7: <= 1e-30;  coda sum_(j>=J) eta_j <= 1e-28
+
+[d=3] seme Delta(n0) <= 0.0102566   (soglia simmetrica delta_s (arrotondata per eccesso))
+  k   Delta(2^k n0) <=      eta_k = exp(2^d D_k + D_(k+1)) - 1 <=     4 d eta_k <=     4 d sum_(j>=k) eta_j <=
+  0            0.0102566       0.091274121854      1.09528946225       1.2509402142
+  1     0.00158715812428      0.0128730982318     0.154477178782     0.155650751955
+  2    1.22227533042e-05    9.77922750104e-05   0.00117350730012   0.00117357317366
+  3     6.8618263398e-10    5.48946110412e-09   6.58735332495e-08   6.58735334561e-08
+  4    2.15251698536e-18    1.72201358829e-17   2.06641630595e-16   2.06641630598e-16
+  z_J al passo J = 7: <= 1e-30;  coda sum_(j>=J) eta_j <= 1e-28
+
+[d=3] seme Delta(n0) <= 0.031   (soglia asimmetrica)
+  k   Delta(2^k n0) <=      eta_k = exp(2^d D_k + D_(k+1)) - 1 <=     4 d eta_k <=     4 d sum_(j>=k) eta_j <=
+  0                0.031       0.361003618235      4.33204341882      6.45300225938
+  1       0.017248095889       0.162429549809       1.9491545977      2.12095884056
+  2     0.00174804494159      0.0141979957536     0.170375949043      0.17180424286
+  3    1.48751462916e-05    0.000119016350345   0.00142819620414   0.00142829381749
+  4    1.01680569758e-09    8.13444565153e-09   9.76133478184e-08   9.76133482722e-08
+  z_J al passo J = 7: <= 1e-30;  coda sum_(j>=J) eta_j <= 1e-28
+
+[d=3] seme Delta(n0) <= 0.050   (soglia asimmetrica)
+  k   Delta(2^k n0) <=      eta_k = exp(2^d D_k + D_(k+1)) - 1 <=     4 d eta_k <=     4 d sum_(j>=k) eta_j <=
+  0                 0.05       0.833549996824      10.0025999619      23.7289289664
+  1      0.0546099087933       0.857610629496       10.291327554      13.7263290045
+  2      0.0247947833431       0.253509995662      3.04211994794      3.43500145051
+  3     0.00388184026593      0.0321310452284      0.38557254274     0.392881502572
+  4    7.60585780536e-05    0.000608865879769   0.00730639055723    0.0073089598312
+  z_J al passo J = 7: <= 2.9e-29;  coda sum_(j>=J) eta_j <= 2.9e-27
+
+== Raddoppio 4D: ricontrollo indipendente delle soglie di feasibility-4d ==
+  Delta <= 0.010: max_j a_j dopo 1,2,3 gradini <= 0.003952824086, 0.0005413401991, 9.47749625e-06;  Delta ai gradini 1,2,3 <= 0.00696442, 0.000991303, 1.77141e-05
+  Delta <= 0.014: max_j a_j dopo 1,2,3 gradini <= 0.008521953913, 0.00277614945, 0.000260643933;  Delta ai gradini 1,2,3 <= 0.0146098, 0.00493904, 0.000480721
+  Delta <= 0.0175: max_j a_j dopo 1,2,3 gradini <= 0.01456423867, 0.009353015798, 0.003407205069;  Delta ai gradini 1,2,3 <= 0.0243458, 0.0159708, 0.00602885
+  Delta <= 0.020: max_j a_j dopo 1,2,3 gradini <= 0.02036427376, 0.02133026353, 0.02405629397;  Delta ai gradini 1,2,3 <= 0.0334047, 0.034891, 0.0390547
+  Delta <= 0.025: mappa fuori dominio (fuori dominio)
+
+[d=4] seme Delta(n0) <= 0.010   (soglia 4D)
+  k   Delta(2^k n0) <=      eta_k = exp(2^d D_k + D_(k+1)) - 1 <=     4 d eta_k <=     4 d sum_(j>=k) eta_j <=
+  0                 0.01       0.200428920112      3.20686272179      5.49614204779
+  1     0.00696442142787       0.126661602254      2.02658563607        2.289279326
+  2    0.000991302958006      0.0161347581683     0.258156130692     0.262693689937
+  3    1.77140916059e-05    0.000283511211593   0.00453617938549   0.00453755924476
+  4    5.39007427103e-09      8.624119627e-08   1.37985914032e-06   1.37985926727e-06
+  z_J al passo J = 7: <= 1e-30;  coda sum_(j>=J) eta_j <= 2.6e-28
+
+[d=4] seme Delta(n0) <= 0.014   (soglia 4D)
+  k   Delta(2^k n0) <=      eta_k = exp(2^d D_k + D_(k+1)) - 1 <=     4 d eta_k <=     4 d sum_(j>=k) eta_j <=
+  0                0.014       0.313386966335      5.01419146136      11.5378388779
+  1      0.0146097733324       0.313534714928      5.01655543885      6.52364741658
+  2     0.00493904246686      0.0863724790519      1.38195966483      1.50709197773
+  3    0.000480721042027     0.00775530933486     0.124084949358     0.125132312896
+  4    4.09069168841e-06    6.54556376439e-05    0.0010472902023   0.00104736353841
+  z_J al passo J = 7: <= 1e-30;  coda sum_(j>=J) eta_j <= 2.6e-28
+
+== Lemma C in d dimensioni: taglia minima t*E1 >= 2 ln(2 W / eps0), W = 2^d - 1 ==
+  d=3, eps0=0.031: t*E1 >= 12.226  [aritmetica in virgola mobile]
+  d=3, eps0=0.05: t*E1 >= 11.270  [aritmetica in virgola mobile]
+  d=4, eps0=0.01: t*E1 >= 16.013  [aritmetica in virgola mobile]
+  d=4, eps0=0.0175: t*E1 >= 14.894  [aritmetica in virgola mobile]
+
+== 4D: passi 'fattore 2' fra accoppiamento di riferimento e crossover (un loop) [stima] ==
+  b = 11*2/(24 pi^2) = 0.09288;  d beta per raddoppio = 4 b ln 2 = 0.2575
+  beta_bar =   2.5: passi fattore 2 fino a beta ~ 2,3:    0.8; rapporto di scala 2^k = 1.71
+  beta_bar =   3.0: passi fattore 2 fino a beta ~ 2,3:    2.7; rapporto di scala 2^k = 6.58
+  beta_bar =   4.0: passi fattore 2 fino a beta ~ 2,3:    6.6; rapporto di scala 2^k = 97.1
+  beta_bar =   6.0: passi fattore 2 fino a beta ~ 2,3:   14.4; rapporto di scala 2^k = 2.11e+04
+  beta_bar =  10.0: passi fattore 2 fino a beta ~ 2,3:   29.9; rapporto di scala 2^k = 1e+09
+  beta_bar =  20.0: passi fattore 2 fino a beta ~ 2,3:   68.7; rapporto di scala 2^k = 4.91e+20
+
+== Corollario R: gap (unita' di reticolo) su fette con lati in [2^k n0, 4*2^k n0] ==
+  [d=3] seme 0.001531471807 a n0=4 (beta = 1,50): gap >= [1.096, 1.029, 1.063, 1.081] per k=0..3; per ogni k >= 4: >= 1.014;  minimo sui k con limite: 1.014
+  [d=3] seme 0.00777 a n0=4 (beta = 1,5 (seed-reimpl)): gap >= [0.674, 0.616, 0.649, 0.667] per k=0..3; per ogni k >= 4: >= 0.652;  minimo sui k con limite: 0.616
+  [d=3] seme 0.0102566 a n0=4 (celle sotto delta_s): gap >= [0.598, 0.544, 0.577, 0.594] per k=0..3; per ogni k >= 4: >= 0.579;  minimo sui k con limite: 0.544
+  [d=3] seme 0.031 a n0=4 (celle sotto 0,031): gap >= [0.254, 0.227, 0.265, 0.282, 0.291] per k=0..4; per ogni k >= 5: >= 0.283;  minimo sui k con limite: 0.227
+  [d=3] seme 0.050 a n0=4 (celle sotto 0,050): gap >= [0.045, 0.019, 0.085, 0.107, 0.115, 0.119] per k=0..5; per ogni k >= 6: >= 0.116;  minimo sui k con limite: 0.019

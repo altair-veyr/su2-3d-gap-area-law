@@ -1,0 +1,25 @@
+prepared 37/20 1 rayleigh ('1.044069208362', '1.044069208370') W leakage cap 5.410998987545
+prepared 37/20 0 rayleigh ('1.119216491137', '1.119216491159') W leakage cap 8.483588608105
+prepared 9/5 0 rayleigh ('1.105016327274', '1.105016327285') W leakage cap 7.224515186806
+prepared 9/5 1 rayleigh ('1.037607164713', '1.037607164717') W leakage cap 4.686620415110
+neutral by energy {0: 1, 2: 0, 4: 10, 6: 24, 8: 134} trial terms 53
+baseline 9/5 0 1.519048649537
+baseline 9/5 1 1.175140756446
+baseline 37/20 0 1.611302821758
+baseline 37/20 1 1.211718997579
+electric tail 9/5 E10 configurations 208 r^10 upper 0.00010322390030 refined upper 0.00003946373392
+electric tail 37/20 E10 configurations 208 r^10 upper 0.00012794557338 refined upper 0.00004923326015
+projected 20 / 130
+projected 40 / 130
+projected 60 / 130
+projected 80 / 130
+projected 100 / 130
+projected 120 / 130
+beta 9/5 magnetic 0 r10 projection ('2.879968633914', '3.007762718105') variance upper 0.001767180271 upper fourth 1.502084186854
+beta 9/5 magnetic 0 refined projection ('2.879968633914', '3.007762718105') variance upper 0.001498314360 upper fourth 1.500523110086
+beta 9/5 magnetic 1 r10 projection ('1.818585974756', '1.907438937793') variance upper 0.001158847993 upper fourth 1.165585897303
+beta 9/5 magnetic 1 refined projection ('1.818585974756', '1.907438937793') variance upper 0.000981644249 upper fourth 1.164685537008
+beta 37/20 magnetic 0 r10 projection ('3.216703005549', '3.410411753077') variance upper 0.002439581580 upper fourth 1.585932315441
+beta 37/20 magnetic 0 refined projection ('3.216703005549', '3.410411753077') variance upper 0.002040247099 upper fourth 1.583465185964
+beta 37/20 magnetic 1 r10 projection ('1.989729000717', '2.122336551252') variance upper 0.001572599649 upper fourth 1.197859513640
+beta 37/20 magnetic 1 refined projection ('1.989729000717', '2.122336551252') variance upper 0.001313734788 upper fourth 1.196478476133

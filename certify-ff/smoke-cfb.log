@@ -1,0 +1,5 @@
+prepared 31/20 0 rayleigh ('1.052172633465', '1.052172633466') W leakage cap 3.140177122526
+prepared 31/20 1 rayleigh ('1.014719457860', '1.014719457861') W leakage cap 2.212754858335
+neutral by energy {0: 1, 2: 0, 4: 10, 6: 24, 8: 134} trial terms 53
+baseline 31/20 0 1.229269260572
+baseline 31/20 1 1.062588434067

@@ -1,0 +1,12 @@
+beta = 1.2125 in cell [1.2, 1.225]
+  S2_0: piece [1.0319587668, 1.0337750588]  point [1.0332812620, 1.0332833915]  OK
+  S2_1: piece [1.0027189442, 1.0044183448]  point [1.0039901290, 1.0039920162]  OK
+  Y_0: piece [1.0643350291, 1.0680764512]  point [1.0670615469, 1.0670635949]  OK
+  Y_1: piece [1.0048896289, 1.0082911222]  point [1.0074363145, 1.0074379130]  OK
+  charged e=1 m=0: piece <= 1.938e-02  point [1.534e-02, 1.534e-02]  OK
+  charged e=1 m=1: piece <= 1.756e-02  point [1.395e-02, 1.395e-02]  OK
+  charged e=2 m=0: piece <= 1.938e-02  point [1.534e-02, 1.534e-02]  OK
+  charged e=2 m=1: piece <= 1.756e-02  point [1.395e-02, 1.395e-02]  OK
+  charged e=3 m=0: piece <= 9.854e-04  point [7.486e-04, 7.498e-04]  OK
+  charged e=3 m=1: piece <= 8.382e-04  point [6.401e-04, 6.412e-04]  OK
+ALL COMPATIBLE

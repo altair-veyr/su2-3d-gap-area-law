@@ -1,0 +1,14 @@
+== Controllo [N] del Lemma V, Ising 2D, m = 2, scatole con lati in [4, 8] ==
+K= 0.01  Delta(2)=1.600e-03  Delta(4)=3.203e-07  eta=6.422e-03  (i) True (max rapporto 0.250)  (ii) True (max rapporto 0.500)  (iii) scarto max=1.002e-06 <= 4d*eta=5.137e-02: True
+K= 0.02  Delta(2)=6.403e-03  Delta(4)=5.142e-06  eta=2.595e-02  (i) True (max rapporto 0.250)  (ii) True (max rapporto 0.500)  (iii) scarto max=8.051e-06 <= 4d*eta=2.076e-01: True
+K= 0.03  Delta(2)=1.442e-02  Delta(4)=2.617e-05  eta=5.939e-02  (i) True (max rapporto 0.250)  (ii) True (max rapporto 0.500)  (iii) scarto max=2.739e-05 <= 4d*eta=4.751e-01: True
+K= 0.05  Delta(2)=4.013e-02  Delta(4)=2.054e-04  eta=1.743e-01  (i) True (max rapporto 0.249)  (ii) True (max rapporto 0.499)  (iii) scarto max=1.301e-04 <= 4d*eta=1.395e+00: True
+K= 0.10  Delta(2)=1.617e-01  Delta(4)=3.554e-03  eta=9.164e-01  (i) True (max rapporto 0.246)  (ii) True (max rapporto 0.498)  (iii) scarto max=1.168e-03 <= 4d*eta=7.331e+00: True
+K= 0.15  Delta(2)=3.662e-01  Delta(4)=2.039e-02  eta=3.415e+00  (i) True (max rapporto 0.242)  (ii) True (max rapporto 0.496)  (iii) scarto max=4.713e-03 <= 4d*eta=2.732e+01: True
+K= 0.20  Delta(2)=6.486e-01  Delta(4)=7.573e-02  eta=1.344e+01  (i) True (max rapporto 0.237)  (ii) True (max rapporto 0.496)  (iii) scarto max=1.388e-02 <= 4d*eta=1.076e+02: True
+K= 0.25  Delta(2)=9.893e-01  Delta(4)=2.205e-01  eta=6.421e+01  (i) True (max rapporto 0.230)  (ii) True (max rapporto 0.500)  (iii) scarto max=3.350e-02 <= 4d*eta=5.137e+02: True
+K= 0.30  Delta(2)=1.347e+00  Delta(4)=5.328e-01  eta=3.711e+02  (i) True (max rapporto 0.221)  (ii) True (max rapporto 0.509)  (iii) scarto max=6.579e-02 <= 4d*eta=2.969e+03: True
+K= 0.35  Delta(2)=1.663e+00  Delta(4)=1.058e+00  eta=2.232e+03  (i) True (max rapporto 0.208)  (ii) True (max rapporto 0.526)  (iii) scarto max=9.475e-02 <= 4d*eta=1.786e+04: True
+K= 0.44  Delta(2)=2.005e+00  Delta(4)=1.943e+00  eta=2.119e+04  (i) True (max rapporto 0.175)  (ii) True (max rapporto 0.619)  (iii) scarto max=4.796e-02 <= 4d*eta=1.696e+05: True
+K= 0.60  Delta(2)=2.109e+00  Delta(4)=2.084e+00  eta=3.708e+04  (i) True (max rapporto 0.111)  (ii) True (max rapporto 0.854)  (iii) scarto max=3.227e-03 <= 4d*eta=2.967e+05: True
+TUTTE LE DISUGUAGLIANZE RISPETTATE

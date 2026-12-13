@@ -1,0 +1,21 @@
+--- <project root>/full-band/out/twobytwo_b0.80_N10_EP8.json	2026-12-12 10:49:42.828075194 +0100
++++ out/twobytwo_b0.80_N10_EP8.json	2026-12-12 17:00:21.098431220 +0100
+@@ -120,5 +120,5 @@
+    }
+   }
+  },
+- "time_s": 156.84401988983154
++ "time_s": 180.21692061424255
+ }
+\ No newline at end of file
+--- <project root>/full-band/out/fourbyfour_b0.80_K6_E12.json	2026-12-12 10:50:54.461278027 +0100
++++ out/fourbyfour_b0.80_K6_E12.json	2026-12-12 17:01:26.601227026 +0100
+@@ -49,5 +49,5 @@
+    1.0000047364332347
+   ]
+  },
+- "time_s": 71.47030115127563
++ "time_s": 65.31747794151306
+ }
+\ No newline at end of file
+chain_b0.80: byte-identical

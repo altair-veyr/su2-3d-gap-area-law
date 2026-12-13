@@ -1,0 +1,19 @@
+delta_s in [0.010256500167, 0.010309278351]
+sup F(u)/u^2 on [0,3/40] <= 1600/2729 = 0.5862953462806889 <= 3/5: True
+(e^{7eps}-1)/eps <= 7.258764 < 8 < C
+e^0.05-1 = 0.051271096 < 1/19 = 0.052631579
+delta=0.031 J=1 paper map: max components ['0.000495791', '0.002081644', '0.009222544']
+   tighter map implied by the proof: max components ['0.000495791', '0.002081644', '0.009222544']
+delta=0.05 J=2 paper map: max components ['0.001005304', '0.003312529', '0.007328839']
+   Delta(2 n0) at vertices <= 0.043852796 (<= 0.050 needed)
+   tighter map implied by the proof: max components ['0.000379946', '0.001585426', '0.006928800']
+   delta=0.031 J=1: max component 0.009223
+   delta=0.031 J=2: max component 0.000730
+   delta=0.031 J=3: max component 0.000004
+   delta=0.05 J=1: max component 0.027190
+   delta=0.05 J=2: max component 0.007329
+   delta=0.05 J=3: max component 0.000465
+purity inequality 1-P' <= (1-P)^2/(2P^2): max violation 8.881784197001252e-16
+convexity sanity delta=0.031: 0 violations in 20000 random points
+convexity sanity delta=0.05: 0 violations in 20000 random points
+ALL LEMMA CHECKS PASSED

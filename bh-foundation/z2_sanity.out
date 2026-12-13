@@ -1,0 +1,18 @@
+beta=0.2: <W_p>=0.205700  <p_o p_r>=0.078844  z_-=3.103667e-03  2 sqrt(z+ z-)=0.111248
+beta=0.35: <W_p>=0.391644  <p_o p_r>=0.251845  z_-=3.062615e-02  2 sqrt(z+ z-)=0.344605
+beta=0.5: <W_p>=0.654778  <p_o p_r>=0.566009  z_-=1.377973e-01  2 sqrt(z+ z-)=0.689374
+beta=0.65: <W_p>=0.882565  <p_o p_r>=0.853790  z_-=3.003133e-01  2 sqrt(z+ z-)=0.916788
+beta=0.8: <W_p>=0.968755  <p_o p_r>=0.962032  z_-=4.024138e-01  2 sqrt(z+ z-)=0.980769
+beta=1.0: <W_p>=0.994578  <p_o p_r>=0.993598  z_-=4.603739e-01  2 sqrt(z+ z-)=0.996855
+
+P  0 <= Z^- <= Z                                        casi=  588 violazioni=  0 margine minimo=0.000e+00
+V1 a_- potenza (log, relativo)                          casi=  584 violazioni=  0 margine minimo=1.730e-03
+P  F/|n| non crescente                                  casi=  588 violazioni=  0 margine minimo=1.045e-07
+V2 eps_v >= 0                                           casi=   24 violazioni=  0 margine minimo=9.363e-07
+V2a 2z_- <= n eps + r_n                                 casi=  120 violazioni=  0 margine minimo=1.709e-11
+V2b n eps <= r_n - log(1-2z_-(2n))                      casi=  120 violazioni=  0 margine minimo=3.767e-06
+TY forza bruta = trasferimento (Z^-/Z, relativo)        casi=    6 violazioni=  0 margine minimo=1.000e-09
+TY <W_p> >= 0                                           casi=    6 violazioni=  0 margine minimo=2.057e-01
+TY <p_o p_r> >= 0                                       casi=    6 violazioni=  0 margine minimo=7.884e-02
+TY <W_p> <= <p_o p_r>^(1/2)                             casi=    6 violazioni=  0 margine minimo=2.216e-03
+TY <p_o p_r> <= 2 (z_+ z_-)^(1/2)                       casi=    6 violazioni=  0 margine minimo=3.256e-03

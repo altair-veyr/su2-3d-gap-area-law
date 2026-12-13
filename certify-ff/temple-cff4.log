@@ -1,0 +1,42 @@
+prepared 3/2 0 rayleigh ('1.044700143217', '1.044700143219') W leakage cap 2.638804868307
+prepared 3/2 1 rayleigh ('1.011736195661', '1.011736195662') W leakage cap 1.889259526814
+prepared 7/4 1 rayleigh ('1.031828562353', '1.031828562355') W leakage cap 4.051672537962
+prepared 7/4 0 rayleigh ('1.092130109308', '1.092130109313') W leakage cap 6.141317702839
+neutral by energy {0: 1, 2: 0, 4: 10, 6: 24, 8: 134} trial terms 53
+baseline 7/4 0 1.441381847933
+baseline 7/4 1 1.144510183110
+baseline 3/2 0 1.193560200607
+baseline 3/2 1 1.049391204474
+projected 20 / 130
+projected 40 / 130
+projected 60 / 130
+projected 80 / 130
+projected 100 / 130
+projected 120 / 130
+beta 7/4 magnetic 0 projection ('2.567740185627', '2.651355043835') variance upper 0.001271518010 upper fourth 1.430046278195
+beta 7/4 magnetic 1 projection ('1.654442748671', '1.713483535525') variance upper 0.000848152275 upper fourth 1.137932387070
+beta 3/2 magnetic 0 projection ('1.365349111453', '1.374023512229') variance upper 0.000215964777 upper fourth 1.192158537193
+beta 3/2 magnetic 1 projection ('0.966522681439', '0.973098250667') variance upper 0.000156323404 upper fourth 1.048460381549
+	Command being timed: "../.venv/bin/python -u temple-cff4.py --beta 1.75 1.5 --face-cutoff 8"
+	User time (seconds): 3001.62
+	System time (seconds): 0.52
+	Percent of CPU this job got: 688%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 7:15.90
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 167136
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 292939
+	Voluntary context switches: 641
+	Involuntary context switches: 5015
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 24
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

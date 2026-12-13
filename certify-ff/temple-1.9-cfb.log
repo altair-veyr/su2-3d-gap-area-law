@@ -1,0 +1,16 @@
+prepared 19/10 0 rayleigh ('1.134808799136', '1.134808799182') W leakage cap 9.945442634474
+prepared 19/10 1 rayleigh ('1.051255703148', '1.051255703165') W leakage cap 6.236747321905
+neutral by energy {0: 1, 2: 0, 4: 10, 6: 24, 8: 134} trial terms 53
+baseline 19/10 0 1.722270837326
+baseline 19/10 1 1.255972736958
+electric tail 19/10 E10 configurations 208 r^10 upper 0.00015729550253 refined upper 0.00006092459177
+projected 20 / 130
+projected 40 / 130
+projected 60 / 130
+projected 80 / 130
+projected 100 / 130
+projected 120 / 130
+beta 19/10 magnetic 0 r10 projection ('3.576521143750', '3.867874643745') variance upper 0.003347407494 upper fourth 1.684264827631
+beta 19/10 magnetic 0 refined projection ('3.576521143750', '3.867874643745') variance upper 0.002761675238 upper fourth 1.680373706041
+beta 19/10 magnetic 1 r10 projection ('2.165969584608', '2.362352330677') variance upper 0.002121127741 upper fourth 1.235845605157
+beta 19/10 magnetic 1 refined projection ('2.165969584608', '2.362352330677') variance upper 0.001747732664 upper fourth 1.233732399059

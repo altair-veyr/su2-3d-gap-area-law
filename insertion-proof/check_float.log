@@ -1,0 +1,6 @@
+(a) conventions: max deviation 1.44e-15
+(b) identity (E): 3418 label sets, max deviation 1.67e-16
+(c) Lemma L / Lemma R: 29166 cases, max deviation 1.67e-16 / 1.67e-16
+(d) vertex lemma A_v:  29166 cases, max deviation 2.22e-16
+(e) vertex product lemma (9j): 847 cases, max deviation 5.00e-16
+ALL FLOAT CHECKS PASSED

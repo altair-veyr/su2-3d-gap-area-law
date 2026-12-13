@@ -1,0 +1,57 @@
+purity-e6/1.610.log:mixed 161/100 0 0.010350456977085
+purity-e6/1.610.log:mixed 161/100 1 0.010267900195493
+purity-e6/1.620.log:mixed 81/50 0 0.010849680518968
+purity-e6/1.620.log:mixed 81/50 1 0.010759432882589
+purity-e6/1.630.log:mixed 163/100 0 0.011370817494723
+purity-e6/1.630.log:mixed 163/100 1 0.011272219415227
+purity-e6/1.640.log:mixed 41/25 0 0.011914775932268
+purity-e6/1.640.log:mixed 41/25 1 0.011807115949177
+purity-e6/1.660.log:mixed 83/50 0 0.013076152030280
+purity-e6/1.660.log:mixed 83/50 1 0.012947853315102
+purity-e6/1.670.log:mixed 167/100 0 0.013694572858840
+purity-e6/1.670.log:mixed 167/100 1 0.013554702416318
+purity-e6/1.680.log:mixed 42/25 0 0.014339858263281
+purity-e6/1.680.log:mixed 42/25 1 0.014187453256924
+purity-e6/1.690.log:mixed 169/100 0 0.015013121066360
+purity-e6/1.690.log:mixed 169/100 1 0.014847144951232
+purity-e6/1.710.log:mixed 171/100 0 0.016449025550321
+purity-e6/1.710.log:mixed 171/100 1 0.016252331661102
+purity-e6/1.720.log:mixed 43/25 0 0.017213471822159
+purity-e6/1.720.log:mixed 43/25 1 0.016999577783305
+purity-e6/1.730.log:mixed 173/100 0 0.018010837868775
+purity-e6/1.730.log:mixed 173/100 1 0.017778353336545
+purity-e6/1.740.log:mixed 87/50 0 0.018842486512117
+purity-e6/1.740.log:mixed 87/50 1 0.018589917436190
+purity-e6/1.760.log:mixed 44/25 0 0.020614365307149
+purity-e6/1.760.log:mixed 44/25 1 0.020316694057466
+purity-e6/1.770.log:mixed 177/100 0 0.021558330538161
+purity-e6/1.770.log:mixed 177/100 1 0.021235320898015
+purity-e6/1.775.log:mixed 71/40 0 0.022045024965660
+purity-e6/1.775.log:mixed 71/40 1 0.021708642045199
+purity-e6/1.780.log:mixed 89/50 0 0.022542008011507
+purity-e6/1.780.log:mixed 89/50 1 0.022191737485857
+purity-e6/1.785.log:mixed 357/200 0 0.023049490353673
+purity-e6/1.785.log:mixed 357/200 1 0.022684799548649
+purity-e6/1.790.log:mixed 179/100 0 0.023567686954378
+purity-e6/1.790.log:mixed 179/100 1 0.023188024239619
+purity-e6/1.795.log:mixed 359/200 0 0.024096817145477
+purity-e6/1.795.log:mixed 359/200 1 0.023701611309021
+purity-e6/1.610.log.time:	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:12.85
+purity-e6/1.620.log.time:	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:12.63
+purity-e6/1.630.log.time:	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:12.63
+purity-e6/1.640.log.time:	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:12.52
+purity-e6/1.660.log.time:	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:12.64
+purity-e6/1.670.log.time:	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:12.74
+purity-e6/1.680.log.time:	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:13.39
+purity-e6/1.690.log.time:	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:13.64
+purity-e6/1.710.log.time:	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:13.76
+purity-e6/1.720.log.time:	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:13.39
+purity-e6/1.730.log.time:	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:13.75
+purity-e6/1.740.log.time:	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:13.36
+purity-e6/1.760.log.time:	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:13.33
+purity-e6/1.770.log.time:	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:13.85
+purity-e6/1.775.log.time:	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:14.20
+purity-e6/1.780.log.time:	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:14.34
+purity-e6/1.785.log.time:	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:14.00
+purity-e6/1.790.log.time:	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:14.09
+purity-e6/1.795.log.time:	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:13.96

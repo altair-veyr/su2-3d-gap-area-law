@@ -1,0 +1,34 @@
+beta = 0.6125 in cell [0.6, 0.625]
+  S2_0: piece [1.0000083334, 1.0018796581]  point [1.0014213611, 1.0014213611]  OK
+  S2_1: piece [0.9979479750, 0.9997882600]  point [0.9993403204, 0.9993403204]  OK
+  Y_0: piece [1.0000132349, 1.0037592659]  point [1.0028412172, 1.0028412173]  OK
+  Y_1: piece [0.9958968159, 0.9995730349]  point [0.9986775692, 0.9986775693]  OK
+  charged e=1 m=0: piece <= 1.313e-03  point [1.044e-03, 1.044e-03]  OK
+  charged e=1 m=1: piece <= 1.304e-03  point [1.037e-03, 1.037e-03]  OK
+  charged e=2 m=0: piece <= 1.313e-03  point [1.044e-03, 1.044e-03]  OK
+  charged e=2 m=1: piece <= 1.304e-03  point [1.037e-03, 1.037e-03]  OK
+  charged e=3 m=0: piece <= 4.689e-06  point [3.439e-06, 3.439e-06]  OK
+  charged e=3 m=1: piece <= 4.621e-06  point [3.393e-06, 3.393e-06]  OK
+beta = 1.2125 in cell [1.2, 1.225]
+  S2_0: piece [1.0319587668, 1.0337750588]  point [1.0332812620, 1.0332833915]  OK
+  S2_1: piece [1.0027189442, 1.0044183448]  point [1.0039901290, 1.0039920162]  OK
+  Y_0: piece [1.0643350291, 1.0680764512]  point [1.0670615469, 1.0670635949]  OK
+  Y_1: piece [1.0048896289, 1.0082911222]  point [1.0074363145, 1.0074379130]  OK
+  charged e=1 m=0: piece <= 1.938e-02  point [1.534e-02, 1.534e-02]  OK
+  charged e=1 m=1: piece <= 1.756e-02  point [1.395e-02, 1.395e-02]  OK
+  charged e=2 m=0: piece <= 1.938e-02  point [1.534e-02, 1.534e-02]  OK
+  charged e=2 m=1: piece <= 1.756e-02  point [1.395e-02, 1.395e-02]  OK
+  charged e=3 m=0: piece <= 9.854e-04  point [7.486e-04, 7.498e-04]  OK
+  charged e=3 m=1: piece <= 8.382e-04  point [6.401e-04, 6.412e-04]  OK
+beta = 1.4875 in cell [1.475, 1.5]
+  S2_0: piece [1.0879591409, 1.0901976586]  point [1.0894258856, 1.0896252640]  OK
+  S2_1: piece [1.0223696607, 1.0242785269]  point [1.0236349263, 1.0238265320]  OK
+  Y_0: piece [1.1809429862, 1.1852865012]  point [1.1840138041, 1.1840616920]  OK
+  Y_1: piece [1.0430022881, 1.0464230438]  point [1.0454832105, 1.0455165741]  OK
+  charged e=1 m=0: piece <= 4.661e-02  point [3.618e-02, 3.641e-02]  OK
+  charged e=1 m=1: piece <= 3.797e-02  point [2.961e-02, 2.983e-02]  OK
+  charged e=2 m=0: piece <= 4.661e-02  point [3.618e-02, 3.641e-02]  OK
+  charged e=2 m=1: piece <= 3.797e-02  point [2.961e-02, 2.983e-02]  OK
+  charged e=3 m=0: piece <= 5.244e-03  point [3.773e-03, 3.953e-03]  OK
+  charged e=3 m=1: piece <= 3.927e-03  point [2.798e-03, 2.975e-03]  OK
+ALL COMPATIBLE

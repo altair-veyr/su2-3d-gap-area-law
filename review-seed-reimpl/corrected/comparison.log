@@ -1,0 +1,47 @@
+twobytwo_N10.json: 22/63 fields differ (excluding time_s)
+  max absolute difference at sectors.0,1.nu_hi: 421/72057594037927936
+  sectors.0,0.S2_parts.qq: +2.71050543121e-19
+  sectors.0,1.Y4.0: -8.881784197e-16
+  sectors.0,1.Y4.1: +1.7763568394e-15
+  sectors.0,1.mu.0: -2.22044604925e-16
+  sectors.0,1.mu.1: +2.22044604925e-16
+  sectors.0,1.lam0_TN_hi: +4.4408920985e-16
+  sectors.0,1.var_hi: +6.66133814775e-16
+  sectors.0,1.nu_hi: +5.84254866709e-15
+  sectors.0,1.S2_parts.qq: +2.71050543121e-19
+  sectors.1,0.A4_hi: -1.08420217249e-18
+  sectors.1,0.S2_parts.qq: +3.25260651746e-19
+  sectors.1,1.A4_hi: -8.67361737988e-19
+  sectors.1,1.S2_parts.qq: +3.25260651746e-19
+  sectors.2,0.A4_hi: -1.08420217249e-18
+  sectors.2,0.S2_parts.qq: +3.25260651746e-19
+  sectors.2,1.A4_hi: -8.67361737988e-19
+  sectors.2,1.S2_parts.qq: +3.25260651746e-19
+  sectors.3,0.S2.1: +8.67361737988e-19
+  sectors.3,0.A4_hi: -6.77626357803e-21
+  sectors.3,0.S2_parts.qq: +2.98155597434e-19
+  sectors.3,1.A4_hi: -8.47032947254e-21
+  sectors.3,1.S2_parts.qq: +2.98155597434e-19
+  A4_hi >= square of S2_hi on saved binary64 endpoints: True
+fourbyfour_K6_E12.json: 0/30 fields differ (excluding time_s)
+chain.json: 16/22 fields differ (excluding time_s)
+  max absolute difference at inputs.zh: 1585761683593883/500000000000000000000000000000
+  inputs.xh: +3.9645702945e-16
+  inputs.yh: +1.58576263955e-15
+  inputs.zh: +3.17152336719e-15
+  inputs.r1: -4.50253714485e-19
+  inputs.r2: +1.675132755e-21
+  inputs.r3: +5.21459002435e-17
+  inputs.r4: +4.21874205321e-16
+  inputs.R2: +1.34960492758e-18
+  total: +3.13142891986e-15
+  P422.0: -4.4408920985e-16
+  P422.1: +8.881784197e-16
+  P442.1: +1.98985976587e-15
+  Q0: +4.43001619546e-16
+  Q1: +4.43001619546e-16
+  delta: +8.99636196551e-19
+  margin: -3.13142891986e-15
+  Delta(4) <= 0.007767878571
+  margin >= 0.002488621596
+elapsed=0.02 s max_rss=12112 KiB

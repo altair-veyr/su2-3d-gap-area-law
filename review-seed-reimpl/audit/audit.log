@@ -1,0 +1,9 @@
+E <= 8: exact sector multiplicities [169, 142, 142, 164]
+E <= 10: exact sector multiplicities [505, 544, 544, 500]
+Independent character-power Taylor enclosures for c0 and r_1..r_30 contained
+Raw sup_wN minus exact sum of endpoint products: 327237701/604462909807314587353088
+Raw sup_wN dominates rational Bessel upper at the seed: True
+Raw denominator tail m=0, sign vs exact expression: -1
+Raw denominator tail m=1, sign vs exact expression: -1
+Mixed float/int upper endpoint loses 1: True
+elapsed=0.67 s max_rss=28152 KiB

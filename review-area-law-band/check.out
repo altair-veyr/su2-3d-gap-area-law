@@ -1,0 +1,8 @@
+18 n=2 cells, (0, 0.70], Delta(2) <= 0.049685635107
+  after one doubling: e(4) <= 0.027158767000, Delta(4) <= 0.043636061000
+  from the threshold 0.050 alone: Delta(4) <= 0.044267520000
+40 FF cells, [0.50, 1.50], Delta(4) <= 0.016781039253
+33 paper cells, [1.50, 1.80], Delta(4) <= 0.044888407760
+Uniform x0 = 0.044888407760, BH margin >= 0.024111592240
+Prop. 18.7: tension > 0.0170
+BH(b): tension > 0.0431

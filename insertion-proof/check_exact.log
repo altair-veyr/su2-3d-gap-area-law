@@ -1,0 +1,13 @@
+(1) 6j = tetrahedral 3j contraction: 1479 exhaustive (labels <= 5) + 2000 random (max label 24): exact equality
+(2a) vertex lemma, exhaustive n <= 2, k <= 3: 535 cases, exact equality
+(2c) A_v / (code per-vertex factor) = (-1)^{(nE+nN+nW+nS)/2}: +1 in 228 cases, -1 in 254 cases (exact)
+     sample (1, 15, 15, 7, 16, 9, 20, 15, 8) ok
+     sample (11, 14, 13, 6, 15, 20, 12, 15, 11) ok
+     sample (12, 6, 12, 12, 14, 14, 20, 8, 14) ok
+     sample (9, 5, 3, 13, 12, 10, 15, 16, 13) ok
+     sample (15, 7, 12, 2, 12, 14, 7, 17, 17) ok
+(2b) vertex lemma, 2000 random cases with max k >= 16 (max n/x seen 28, max k seen 24): exact equality  [69 s]
+(3a) 9j = six-3j contraction: 2000 random cases (a,b,d,e <= 8, max coupled label 16): exact equality  [6 s]
+(3b) {y y 0; z z 0; x x 0} = 1/sqrt((x+1)(y+1)(z+1)): 1785 cases (y,z <= 16), exact
+(3c) {0 0 0; k k k}^2 = 1/(k+1), k <= 40 (2D gluing formula as a corollary), exact
+ALL EXACT CHECKS PASSED

@@ -1,0 +1,9 @@
+Original check.py replay: byte-identical to archive
+18 low / 40 middle CELL rows match referee archives; 33 paper rows match source logs
+Cell maxima: 0.049685635107 0.016781039253 0.044888407760
+Independent bridge: e(4) <= 0.026791388327, Delta(4) <= 0.043233412420
+x0 = 0.044888407760, margin >= 0.024111592240
+theta = 0.579060460104, Lambda in [0.546348385264, 0.546348385265]
+Prop. 18.7: [0.017073387039, 0.017073387040] per lattice square
+BH(b): [0.043167137039, 0.043167137040] per lattice square
+BH(b) with common x0: finite cube requires n >= 21, plus the rectangle size restrictions

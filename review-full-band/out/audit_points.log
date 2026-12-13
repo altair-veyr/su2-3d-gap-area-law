@@ -1,0 +1,6 @@
+twobytwo_b0.80_N10_EP8.json: all JSON fields except time_s identical
+fourbyfour_b0.80_K6_E12.json: all JSON fields except time_s identical
+chain_b0.80.json: all JSON fields except time_s identical
+check/twobytwo_b1.2125_N10_EP8.json: all JSON fields except time_s identical
+Off-grid 97/80: all 10 point enclosures contained on piece [387/320, 97/80]
+Off-grid 97/80: all 10 point enclosures contained on piece [97/80, 389/320]

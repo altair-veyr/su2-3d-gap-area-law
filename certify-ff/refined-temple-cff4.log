@@ -1,0 +1,48 @@
+prepared 7/4 1 rayleigh ('1.031828562353', '1.031828562355') W leakage cap 4.051672537962
+prepared 7/4 0 rayleigh ('1.092130109308', '1.092130109313') W leakage cap 6.141317702839
+prepared 2 0 rayleigh ('1.170480952912', '1.170480952923') W leakage cap 13.604714259303
+prepared 2 1 rayleigh ('1.067963620493', '1.067963620498') W leakage cap 8.248084533294
+neutral by energy {0: 1, 2: 0, 4: 10, 6: 24, 8: 134} trial terms 53
+baseline 7/4 0 1.441381847933
+baseline 7/4 1 1.144510183110
+baseline 2 0 2.028989716644
+baseline 2 1 1.380349406715
+electric tail 7/4 E10 configurations 208 r^10 upper 0.00008256268732 refined upper 0.00003136292636
+electric tail 2 E10 configurations 208 r^10 upper 0.00023235758406 refined upper 0.00009119927288
+projected 20 / 130
+projected 40 / 130
+projected 60 / 130
+projected 80 / 130
+projected 100 / 130
+projected 120 / 130
+beta 7/4 magnetic 0 r10 projection ('2.567740185627', '2.651355043835') variance upper 0.001271518010 upper fourth 1.430046278195
+beta 7/4 magnetic 0 refined projection ('2.567740185627', '2.651355043835') variance upper 0.001092830931 upper fourth 1.429062690520
+beta 7/4 magnetic 1 r10 projection ('1.654442748671', '1.713483535525') variance upper 0.000848152275 upper fourth 1.137932387070
+beta 7/4 magnetic 1 refined projection ('1.654442748671', '1.713483535525') variance upper 0.000728436507 upper fourth 1.137348272016
+beta 2 magnetic 0 r10 projection ('4.351750356850', '4.996845011933') variance upper 0.006203545163 upper fourth 1.942155703621
+beta 2 magnetic 0 refined projection ('4.351750356850', '4.996845011933') variance upper 0.004988307574 upper fourth 1.932426347113
+beta 2 magnetic 1 r10 projection ('2.521478636246', '2.943164260132') variance upper 0.003799837810 upper fourth 1.337135881139
+beta 2 magnetic 1 refined projection ('2.521478636246', '2.943164260132') variance upper 0.003050915281 upper fourth 1.332159286690
+	Command being timed: "../.venv/bin/python -u temple-cff4.py --beta 1.75 2 --face-cutoff 8 --translate-trial"
+	User time (seconds): 1783.83
+	System time (seconds): 0.67
+	Percent of CPU this job got: 1063%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:47.80
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 195788
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 389151
+	Voluntary context switches: 711
+	Involuntary context switches: 2516
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 24
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

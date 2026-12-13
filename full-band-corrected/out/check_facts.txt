@@ -1,0 +1,13 @@
+(a) r_n increasing on [0.01, 2], n = 1..12: True
+(b) max |d/dbeta log c0 - r_1| (finite differences): 1.02e-08
+(c) raw log S2 m=0: min/max second difference 5.324 / 5.993; non-decreasing: True
+(c) raw log S2 m=1: min/max second difference 5.035 / 5.991; non-decreasing: True
+(c) raw log Y4 m=0: min/max second difference 10.552 / 11.986; non-decreasing: True
+(c) raw log Y4 m=1: min/max second difference 9.977 / 11.983; non-decreasing: True
+(d) charged e=1 m=0: min second difference in log(beta) 0.849
+(d) charged e=1 m=1: min second difference in log(beta) 0.849
+(d) charged e=2 m=0: min second difference in log(beta) 0.849
+(d) charged e=2 m=1: min second difference in log(beta) 0.849
+(d) charged e=3 m=0: min second difference in log(beta) 0.850
+(d) charged e=3 m=1: min second difference in log(beta) 0.850
+(e) max over the grid of 8 log Zhat222 / (72 beta^2 + 1.5 beta^4): 0.0078 (must be <= 1)

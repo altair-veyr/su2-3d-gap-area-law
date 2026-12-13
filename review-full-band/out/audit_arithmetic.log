@@ -1,0 +1,4 @@
+All 51 grid points: archived computation of sup |w_N| bounds the rational series upper bound
+All 51 grid points: electric intervals absorb normal y*y rounding; charged A4 ceilings bound (S2_hi)^2
+Gap and strong-coupling decimal inequalities: verified with rational bounds
+All 18 + 40 replayed CELL rows match the archive; all 33 inherited cells pass their thresholds. Coverage is continuous on (0, 1.80].

@@ -1,0 +1,5 @@
+beta = 3/2: r_1 in [0.344144007068761, 0.344144007068761]
+trial coefficient c = 1029/12500 ; Rayleigh quotient lower bound q = 1.107373075227
+=> log Z444 >= 4 log q = 0.407962446 (float log of a rigorous rational)
+   project binding value (rayleigh4.log/2): 0.437930527740; MC (review-cff2): log(1.5511(33)) = 0.4390
+   vacuum alone: 4 log W00 = 1.548e-07

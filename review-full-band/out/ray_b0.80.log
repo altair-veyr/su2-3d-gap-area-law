@@ -1,0 +1,3 @@
+b0.80 m=0: mu(anchor) >= 1.003524799676   fourbyfour.py: 1.003524799676
+b0.80 m=1: mu(anchor) >= 1.003524799667   fourbyfour.py: 1.003524799667
+ray44_b0.80.json: all JSON fields except time_s identical

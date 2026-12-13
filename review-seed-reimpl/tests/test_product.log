@@ -1,0 +1,5 @@
+1x1: 521 pairs ok
+2x1: 1180 pairs ok
+2x2: 630 pairs ok
+total 2331
+elapsed=5.41 s max_rss=44708 KiB

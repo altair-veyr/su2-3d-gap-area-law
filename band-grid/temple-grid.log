@@ -1,0 +1,168 @@
+prepared 77/50 0 rayleigh ('1.050605910503', '1.050605910505') W leakage cap 3.033496637522
+prepared 77/50 1 rayleigh ('1.014086010052', '1.014086010053') W leakage cap 2.144435809119
+prepared 153/100 0 rayleigh ('1.049075878995', '1.049075878998') W leakage cap 2.930113707564
+prepared 39/25 0 rayleigh ('1.053776631516', '1.053776631518') W leakage cap 3.250253825407
+prepared 38/25 0 rayleigh ('1.047581958360', '1.047581958362') W leakage cap 2.829932448673
+prepared 3/2 1 rayleigh ('1.011736195661', '1.011736195662') W leakage cap 1.889259526814
+prepared 151/100 0 rayleigh ('1.046123571164', '1.046123571166') W leakage cap 2.732859683912
+prepared 3/2 0 rayleigh ('1.044700143217', '1.044700143219') W leakage cap 2.638804868307
+prepared 38/25 1 rayleigh ('1.012874958752', '1.012874958753') W leakage cap 2.013318671304
+prepared 153/100 1 rayleigh ('1.013471285798', '1.013471285799') W leakage cap 2.077972528768
+prepared 151/100 1 rayleigh ('1.012296703507', '1.012296703508') W leakage cap 1.950429033799
+prepared 31/20 1 rayleigh ('1.014719457860', '1.014719457861') W leakage cap 2.212754858335
+prepared 31/20 0 rayleigh ('1.052172633465', '1.052172633466') W leakage cap 3.140177122526
+prepared 157/100 0 rayleigh ('1.055418491256', '1.055418491257') W leakage cap 3.363828266340
+prepared 157/100 1 rayleigh ('1.016043833827', '1.016043833828') W leakage cap 2.355151531681
+prepared 79/50 0 rayleigh ('1.057098802145', '1.057098802146') W leakage cap 3.481004900748
+prepared 39/25 1 rayleigh ('1.015371956442', '1.015371956443') W leakage cap 2.282977193103
+prepared 159/100 1 rayleigh ('1.017447040783', '1.017447040784') W leakage cap 2.505557284314
+prepared 159/100 0 rayleigh ('1.058818156411', '1.058818156412') W leakage cap 3.601891199485
+prepared 8/5 0 rayleigh ('1.060577148947', '1.060577148949') W leakage cap 3.726597730870
+prepared 79/50 1 rayleigh ('1.016735418789', '1.016735418790') W leakage cap 2.429327824270
+prepared 8/5 1 rayleigh ('1.018179029885', '1.018179029887') W leakage cap 2.583892420516
+neutral by energy {0: 1, 2: 0, 4: 10, 6: 24, 8: 134, 10: 336} trial terms 53
+baseline 3/2 0 1.193560200607
+baseline 3/2 1 1.049391204474
+baseline 151/100 0 1.200278795080
+baseline 151/100 1 1.051849366516
+baseline 38/25 0 1.207202680155
+baseline 38/25 1 1.054395615478
+baseline 153/100 0 1.214338052835
+baseline 153/100 1 1.057032463623
+baseline 77/50 0 1.221691349678
+baseline 77/50 1 1.059762507675
+baseline 31/20 0 1.229269260572
+baseline 31/20 1 1.062588434067
+baseline 39/25 0 1.237078743524
+baseline 39/25 1 1.065513024636
+baseline 157/100 0 1.245127040670
+baseline 157/100 1 1.068539162839
+baseline 79/50 0 1.253421695534
+baseline 79/50 1 1.071669840528
+baseline 159/100 0 1.261970571719
+baseline 159/100 1 1.074908165340
+baseline 8/5 0 1.270781873133
+baseline 8/5 1 1.078257368793
+neutral E12 configurations 508
+electric tails 3/2 ['0.00002330247826', '0.00000858343240', '0.00000275983129', '0.00000064297470']
+electric tails 151/100 ['0.00002464259524', '0.00000908782506', '0.00000295137051', '0.00000068893404']
+electric tails 38/25 ['0.00002604712906', '0.00000961722737', '0.00000315436420', '0.00000073775333']
+electric tails 153/100 ['0.00002751851670', '0.00001017263351', '0.00000336938025', '0.00000078958273']
+electric tails 77/50 ['0.00002905925840', '0.00001075506613', '0.00000359700824', '0.00000084457868']
+electric tails 31/20 ['0.00003067191824', '0.00001136557674', '0.00000383785998', '0.00000090290410']
+electric tails 39/25 ['0.00003235912471', '0.00001200524609', '0.00000409257003', '0.00000096472859']
+electric tails 157/100 ['0.00003412357131', '0.00001267518461', '0.00000436179623', '0.00000103022861']
+electric tails 79/50 ['0.00003596801700', '0.00001337653275', '0.00000464622026', '0.00000109958766']
+electric tails 159/100 ['0.00003789528677', '0.00001411046138', '0.00000494654812', '0.00000117299653']
+electric tails 8/5 ['0.00003990827203', '0.00001487817215', '0.00000526351069', '0.00000125065342']
+projected 20 / 466
+projected 40 / 466
+projected 60 / 466
+projected 80 / 466
+projected 100 / 466
+projected 120 / 466
+beta 3/2 magnetic 0 e8-r10 variance upper 0.000215964777 upper fourth 1.192158537193
+beta 3/2 magnetic 0 e8-refined variance upper 0.000197348393 upper fourth 1.192072523806
+beta 3/2 magnetic 1 e8-r10 variance upper 0.000156323404 upper fourth 1.048460381549
+beta 3/2 magnetic 1 e8-refined variance upper 0.000142838376 upper fourth 1.048402126844
+beta 151/100 magnetic 0 e8-r10 variance upper 0.000232961938 upper fourth 1.198749030983
+beta 151/100 magnetic 0 e8-refined variance upper 0.000212423275 upper fourth 1.198653677462
+beta 151/100 magnetic 1 e8-r10 variance upper 0.000168103350 upper fourth 1.050838444608
+beta 151/100 magnetic 1 e8-refined variance upper 0.000153269982 upper fourth 1.050774168283
+beta 38/25 magnetic 0 e8-r10 variance upper 0.000251180878 upper fourth 1.205533793764
+beta 38/25 magnetic 0 e8-refined variance upper 0.000228537604 upper fourth 1.205428146067
+beta 38/25 magnetic 1 e8-r10 variance upper 0.000180684698 upper fourth 1.053298198105
+beta 38/25 magnetic 1 e8-refined variance upper 0.000164380044 upper fourth 1.053227321406
+beta 153/100 magnetic 0 e8-r10 variance upper 0.000270701905 upper fourth 1.212518118563
+beta 153/100 magnetic 0 e8-refined variance upper 0.000245755928 upper fourth 1.212401130439
+beta 153/100 magnetic 1 e8-r10 variance upper 0.000194116617 upper fourth 1.055841674875
+beta 153/100 magnetic 1 e8-refined variance upper 0.000176207611 upper fourth 1.055763567112
+beta 77/50 magnetic 0 e8-r10 variance upper 0.000291610192 upper fourth 1.219707465602
+beta 77/50 magnetic 0 e8-refined variance upper 0.000264146431 upper fourth 1.219577990056
+beta 77/50 magnetic 1 e8-r10 variance upper 0.000208451018 upper fourth 1.058470957526
+beta 77/50 magnetic 1 e8-refined variance upper 0.000188793739 upper fourth 1.058384931665
+beta 31/20 magnetic 0 e8-r10 variance upper 0.000313996053 upper fourth 1.227107470211
+beta 31/20 magnetic 0 e8-refined variance upper 0.000283781124 upper fourth 1.226964250194
+beta 31/20 magnetic 1 e8-r10 variance upper 0.000223742699 upper fourth 1.061188181132
+beta 31/20 magnetic 1 e8-refined variance upper 0.000202181579 upper fourth 1.061093489028
+beta 39/25 magnetic 0 e8-r10 variance upper 0.000337955236 upper fourth 1.234723951253
+beta 39/25 magnetic 0 e8-refined variance upper 0.000304736051 upper fourth 1.234565609509
+beta 39/25 magnetic 1 e8-r10 variance upper 0.000240049496 upper fourth 1.063995536171
+beta 39/25 magnetic 1 e8-refined variance upper 0.000216416482 upper fourth 1.063891363399
+beta 157/100 magnetic 0 e8-r10 variance upper 0.000363589227 upper fourth 1.242562920215
+beta 157/100 magnetic 0 e8-refined variance upper 0.000327091495 upper fourth 1.242387948207
+beta 157/100 magnetic 1 e8-r10 variance upper 0.000257432440 upper fourth 1.066895271756
+beta 157/100 magnetic 1 e8-refined variance upper 0.000231546106 upper fourth 1.066780732019
+beta 79/50 magnetic 0 e8-r10 variance upper 0.000391005582 upper fourth 1.250630590947
+beta 79/50 magnetic 0 e8-refined variance upper 0.000350932207 upper fourth 1.250437336781
+beta 79/50 magnetic 1 e8-r10 variance upper 0.000275955920 upper fourth 1.069889699176
+beta 79/50 magnetic 1 e8-refined variance upper 0.000247620521 upper fourth 1.069763828250
+beta 159/100 magnetic 0 e8-r10 variance upper 0.000420318259 upper fourth 1.258933390171
+beta 159/100 magnetic 0 e8-refined variance upper 0.000376347640 upper fourth 1.258720045413
+beta 159/100 magnetic 1 e8-r10 variance upper 0.000295687865 upper fourth 1.072981195794
+beta 159/100 magnetic 1 e8-refined variance upper 0.000264692335 upper fourth 1.072842944964
+beta 8/5 magnetic 0 e8-r10 variance upper 0.000451647991 upper fourth 1.267477968805
+beta 8/5 magnetic 0 e8-refined variance upper 0.000403432197 upper fourth 1.267242554106
+beta 8/5 magnetic 1 e8-r10 variance upper 0.000316699921 upper fourth 1.076172209345
+beta 8/5 magnetic 1 e8-refined variance upper 0.000282816809 upper fourth 1.076020438295
+projected 140 / 466
+projected 160 / 466
+projected 180 / 466
+projected 200 / 466
+projected 220 / 466
+projected 240 / 466
+projected 260 / 466
+projected 280 / 466
+projected 300 / 466
+projected 320 / 466
+projected 340 / 466
+projected 360 / 466
+projected 380 / 466
+projected 400 / 466
+projected 420 / 466
+projected 440 / 466
+projected 460 / 466
+beta 3/2 magnetic 0 e10-r12 variance upper 0.000191307497 upper fourth 1.192044614017
+beta 3/2 magnetic 0 e10-refined variance upper 0.000189402358 upper fourth 1.192035812108
+beta 3/2 magnetic 1 e10-r12 variance upper 0.000138698306 upper fourth 1.048384242418
+beta 3/2 magnetic 1 e10-refined variance upper 0.000137450866 upper fourth 1.048378853727
+beta 151/100 magnetic 0 e10-r12 variance upper 0.000205768134 upper fourth 1.198622781288
+beta 151/100 magnetic 0 e10-refined variance upper 0.000203638884 upper fourth 1.198612896473
+beta 151/100 magnetic 1 e10-r12 variance upper 0.000148722315 upper fourth 1.050754462810
+beta 151/100 magnetic 1 e10-refined variance upper 0.000147332480 upper fourth 1.050748440578
+beta 38/25 magnetic 0 e10-r12 variance upper 0.000221211168 upper fourth 1.205393964284
+beta 38/25 magnetic 0 e10-refined variance upper 0.000218833418 upper fourth 1.205382870953
+beta 38/25 magnetic 1 e10-r12 variance upper 0.000159388402 upper fourth 1.053205623343
+beta 38/25 magnetic 1 e10-refined variance upper 0.000157841227 upper fourth 1.053198898028
+beta 153/100 magnetic 0 e10-r12 variance upper 0.000237696360 upper fourth 1.212363335622
+beta 153/100 magnetic 0 e10-refined variance upper 0.000235043285 upper fourth 1.212350894397
+beta 153/100 magnetic 1 e10-r12 variance upper 0.000170732715 upper fourth 1.055739689938
+beta 153/100 magnetic 1 e10-refined variance upper 0.000169011828 upper fourth 1.055732184871
+beta 77/50 magnetic 0 e10-r12 variance upper 0.000255286750 upper fourth 1.219536224053
+beta 77/50 magnetic 0 e10-refined variance upper 0.000252328871 upper fourth 1.219522280356
+beta 77/50 magnetic 1 e10-r12 variance upper 0.000182793204 upper fourth 1.058358672657
+beta 77/50 magnetic 1 e10-refined variance upper 0.000180880684 upper fourth 1.058350303358
+beta 31/20 magnetic 0 e10-r12 variance upper 0.000274048829 upper fourth 1.226918121377
+beta 31/20 magnetic 0 e10-refined variance upper 0.000270753768 upper fourth 1.226902503853
+beta 31/20 magnetic 1 e10-r12 variance upper 0.000195609705 upper fourth 1.061064627936
+beta 31/20 magnetic 1 e10-refined variance upper 0.000193485951 upper fourth 1.061055301371
+beta 39/25 magnetic 0 e10-r12 variance upper 0.000294052709 upper fourth 1.234514689791
+beta 39/25 magnetic 0 e10-refined variance upper 0.000290384941 upper fourth 1.234497208576
+beta 39/25 magnetic 1 e10-r12 variance upper 0.000209224023 upper fourth 1.063859661028
+beta 39/25 magnetic 1 e10-refined variance upper 0.000206867615 upper fourth 1.063849274789
+beta 157/100 magnetic 0 e10-r12 variance upper 0.000315372320 upper fourth 1.242331769796
+beta 157/100 magnetic 0 e10-refined variance upper 0.000311292889 upper fourth 1.242312214608
+beta 157/100 magnetic 1 e10-r12 variance upper 0.000223680032 upper fourth 1.066745928688
+beta 157/100 magnetic 1 e10-refined variance upper 0.000221067579 upper fourth 1.066734370112
+beta 79/50 magnetic 0 e10-r12 variance upper 0.000338085598 upper fourth 1.250375388650
+beta 79/50 magnetic 0 e10-refined variance upper 0.000333551822 upper fourth 1.250353526700
+beta 79/50 magnetic 1 e10-r12 variance upper 0.000239023769 upper fourth 1.069725642134
+beta 79/50 magnetic 1 e10-refined variance upper 0.000236129746 upper fourth 1.069712787331
+beta 159/100 magnetic 0 e10-r12 variance upper 0.000362274702 upper fourth 1.258651769469
+beta 159/100 magnetic 0 e10-refined variance upper 0.000357239846 upper fourth 1.258627343149
+beta 159/100 magnetic 1 e10-r12 variance upper 0.000255303538 upper fourth 1.072801070308
+beta 159/100 magnetic 1 e10-refined variance upper 0.000252100115 upper fourth 1.072786783109
+beta 8/5 magnetic 0 e10-r12 variance upper 0.000388026225 upper fourth 1.267167341014
+beta 8/5 magnetic 0 e10-refined variance upper 0.000382439159 upper fourth 1.267140065375
+beta 8/5 magnetic 1 e10-r12 variance upper 0.000272570018 upper fourth 1.075974543481
+beta 8/5 magnetic 1 e10-refined variance upper 0.000269026877 upper fourth 1.075958674290

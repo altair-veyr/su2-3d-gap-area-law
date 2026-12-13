@@ -1,0 +1,4 @@
+T1 lem:seq  instances=166529  violations=0
+T2 eq:hold  violations=0   T3 eq:hold2 violations=0
+T4 hinge (L^8 model) instances=20000  violations=0
+T5 Casimir bound on the product datum  violations=0

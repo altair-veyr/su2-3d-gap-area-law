@@ -1,0 +1,4 @@
+(1, 1): {'single': 18, 'large': 6, 'components': 36, 'nonzero': 21, 'odd': 4, 'width': '7.771561e-16', 'products': 8, 'terms': 32, 'error': '1.332268e-15'}; discrepancies=0
+(2, 1): {'single': 48, 'large': 12, 'components': 96, 'nonzero': 54, 'odd': 18, 'width': '4.163336e-16', 'products': 8, 'terms': 64, 'error': '2.664535e-15'}; discrepancies=0
+(2, 2): {'single': 48, 'large': 12, 'components': 96, 'nonzero': 58, 'odd': 0, 'width': '2.081668e-16', 'products': 8, 'terms': 1132, 'error': '3.127741e-15'}; discrepancies=0
+elapsed=1.89 s max_rss=51704 KiB

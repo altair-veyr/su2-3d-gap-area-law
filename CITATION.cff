@@ -17,8 +17,11 @@ identifiers:
     value: "10.5281/zenodo.25188408"
     description: "Zenodo concept DOI (all versions)"
   - type: doi
+    value: "10.5281/zenodo.25200759"
+    description: "Zenodo DOI of release v1.1.0"
+  - type: doi
     value: "10.5281/zenodo.25188409"
-    description: "Zenodo DOI of release v1.0.0 (the DOI of v1.1.0 is assigned by Zenodo at release)"
+    description: "Zenodo DOI of release v1.0.0"
   - type: url
     value: "https://hexagonmath.org/2612.00919"
     description: "Hexagon preprint of the paper, version 2 (hexagon:2612.00919v2)"

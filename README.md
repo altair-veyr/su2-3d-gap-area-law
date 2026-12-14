@@ -1,7 +1,7 @@
 # Transfer-matrix gap and area law for 3D SU(2) Wilson lattice gauge theory at 0 ≤ β ≤ 1.80
 
 **Author:** Alberto Francescato, independent researcher (ORCID [0009-0002-5126-9256](https://orcid.org/0009-0002-5126-9256); contact altair_veyr@proton.me).
-**Published paper (version 1, range [1.50, 1.80]):** hexagon:2612.00919 (https://hexagonmath.org/2612.00919). `paper/` holds the extended version (0 ≤ β ≤ 1.80).
+**Paper:** hexagon:2612.00919v2 (https://hexagonmath.org/2612.00919), published 14 Dec 2026; version 2 covers 0 ≤ β ≤ 1.80 and is the text in `paper/` (byte-identical source). Version 1 (9 Dec 2026) covered [1.50, 1.80].
 **Working archive** (full history, including closed lines of work): https://github.com/altair-veyr/su2-3d-lattice-gap
 
 This repository contains only material that is stable, reviewed by models and reproducible from the files it contains: the paper, the certificates, the code, the Lean files and the referee reports behind two results.

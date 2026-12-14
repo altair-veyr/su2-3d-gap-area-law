@@ -1,0 +1,15 @@
+{
+  "title": "Transfer-matrix gap and area law for 3D SU(2) Wilson lattice gauge theory at 0 ≤ β ≤ 1.80: certificates, code, Lean files and reviews",
+  "upload_type": "software",
+  "description": "Companion repository of hexagon:2612.00919v2. Computer certificates (interval/rational arithmetic, stated hypotheses), code, Lean 4 formalisation of the abstract lemmas, and model-referee reports for two results on pure SU(2) Wilson lattice gauge theory on periodic 3D tori at every 0 ≤ β ≤ 1.80: a volume-uniform transfer-matrix gap with a unique periodic limit and Osterwalder–Schrader vacuum (Theorem FB, certified with hypotheses) and an area law with string tension σ > 0.0170 (Theorem AL, proved given the seed). One command (reproduce.sh) re-runs the level-1 checks. Produced with substantial assistance from language models; checked by model referees only; no human expert review yet.",
+  "creators": [
+    {"name": "Francescato, Alberto", "affiliation": "Independent researcher", "orcid": "0009-0002-5126-9256"}
+  ],
+  "license": "MIT",
+  "keywords": ["lattice gauge theory", "SU(2)", "mass gap", "transfer matrix", "area law", "confinement", "computer-assisted proof", "Lean 4"],
+  "related_identifiers": [
+    {"identifier": "https://hexagonmath.org/2612.00919", "relation": "isSupplementTo", "resource_type": "publication-preprint"},
+    {"identifier": "https://github.com/altair-veyr/su2-3d-lattice-gap", "relation": "isDerivedFrom", "resource_type": "software"}
+  ],
+  "notes": "Text and data are under CC BY 4.0 (LICENSE-CC-BY-4.0); code under MIT (LICENSE)."
+}

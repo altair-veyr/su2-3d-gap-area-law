@@ -1,7 +1,8 @@
-6d61b1b91d764c18bfea4715e1f2ed0012ce0fe5c1fdd7c0b9e957fbb62edd9a  ./CITATION.cff
+ffdb8de941aca4059dccb6adf2c3ff6dad00e74324f93bc3ec0d9588cc30752e  ./.zenodo.json
+7d5135aa9c54163051bfd66e5b70d3852a49f08bef79c1d87af5d0d6fd406de0  ./CITATION.cff
 1913bdb9b9975bdb6da6cf7dab5d7c546ebaa302db6e1c561c38b7761b8b4f27  ./LICENSE
 9ec101b8dbad31b391b7ca9ab77e95d9d4f6752b2a7415cbf987ca163dcad74d  ./LICENSE-CC-BY-4.0
-7c318e7ed71542d182fb4bf5ee9f58b5829d00df35fc44c88944b128b6c06ca0  ./README.md
+5706b8e801fa9964dafd81f36027016f524ae54c9e2ec6d45d4cb2b4e7839706  ./README.md
 4246430c5daeb856bcb2df04490a1b440e221c49d03086772a2eb49754b07ac6  ./area-law-band-opus/README.md
 35c568e52ee0428c5c86ed458cbbf5e94ca0e043cf9b37578dacf75c047f874a  ./area-law-band-opus/bh_chain.out
 af99c7a1ae749ef5db404766d0d6a77ff3947e6e91f83ad726aad79b9402f4b7  ./area-law-band-opus/bh_chain.py

@@ -1,5 +1,10 @@
 # OSA7 · Due taglie a t = 30/17
 
+> **Nota del referee (Claude Opus, 14 dic, `review-seed-certified/`): n = 2 corretto; n = 3 corretto con correzioni di esposizione. L'oscillazione del tetto a n = 3 è un artefatto degli ingressi (minorante interpolato di Z₄₄₄), non un errore.**
+
+> **Referee note (Claude Opus, 14 Dec, `review-seed-certified/`): n = 2 correct; n = 3 correct with expository corrections. The oscillation of the n = 3 ceiling is an input artefact, not an error.**
+
+
 **[cert] Certificato con ipotesi, non rivisto.** SU(2) Wilson periodico 3D, Haar di massa uno. Come in OSA6 e referee §7, il lato base è $l=n$. Scrivo $Z_{abc}$ per la partizione ordinaria divisa per $c_0^{3abc}$, $c_0=2I_1(β)/β$, $F=\log Z$, $D(s;a,b)=2F_{sab}-F_{2s,a,b}$, $e(n)=D(n;2n,2n)$. La normalizzazione si cancella. Ogni riga è puntuale. Margini inferiori sulla soglia indicata.
 
 |n|β|t|e ≤ [cert]|soglia|margine ≥|

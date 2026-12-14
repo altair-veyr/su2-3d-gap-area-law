@@ -1,5 +1,10 @@
 # OSA9 · La semiretta t = 5/2
 
+> **Nota del referee (Claude Opus, 14 dic, `review-tail-t25/`): (1) ponte in β corretto [cert]; (2) cambio di taglia corretto [D]; (3) K ≤ 1183,68 corretto e inutile. Nessun punto certificato nuovo sulla semiretta t = 5/2 oltre (4; 1,6).**
+
+> **Referee note (Claude Opus, 14 Dec, `review-tail-t25/`): (1) β-bridge correct [cert]; (2) size change correct [D]; (3) K ≤ 1183.68 correct and useless. No new certified point on the ray t = 5/2 beyond (4; 1.6).**
+
+
 **Non rivisto.** [D] dimostrato, [cert] certificato con ipotesi, [N] numerico, [S] scenario. Risultato parziale. Per SU(2) Wilson periodico 3D dimostro, dati gli ingressi, **e(5;β) ≤ 0.049740 su [1.6,1.80725]**. Il limite viene da una disuguaglianza uniforme applicata a certificati puntuali e alla banda precedente. Il nodo β = 2 resta fuori di 0.19275. Restano 1.19275 unità di β fino a 3 e l'intero salto diadico fra i nodi 4 e 8.
 
 ## 1. Ponte in β [D, cert]

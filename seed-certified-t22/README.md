@@ -1,5 +1,10 @@
 # OSA8 · Semi sulla semiretta t* = 5/2
 
+> **Nota del referee (Claude Opus, 14 dic, `review-seed-certified-t22/`): n = 2, 3 corretti; n = 4 corretto CON CORREZIONE: il termine carico va diviso per L − 2o⁸, non per L. Valori corretti: e(4) ≤ 0,001038289587 (β = 8/5) ed e(4) ≤ 0,012309597711 (β = 9/5); `certificate.txt` riporta ancora i valori pre-correzione (0,001038288543 e 0,012307357429), più bassi di 10⁻⁹ e 2·10⁻⁶. I valori corretti sono ricalcolati da `review-seed-certified-t22/indep_check.py`. Il fattore 8837 «verso il continuo» del §3 è un artefatto del fit: vedi il referee.**
+
+> **Referee note (Claude Opus, 14 Dec, `review-seed-certified-t22/`): n = 2, 3 correct; n = 4 correct WITH A CORRECTION (charged term over L − 2o⁸, not L). Corrected values: e(4) ≤ 0.001038289587 (β = 8/5), e(4) ≤ 0.012309597711 (β = 9/5); `certificate.txt` still shows the pre-correction values. The factor 8837 of §3 is a fit artefact (see the referee).**
+
+
 **[cert] Certificato con ipotesi, non rivisto.** Scelgo 5/2 per il margine maggiore. Anche 20/9 passa. SU(2) Wilson periodico 3D, Haar unitaria, β=n/t. Z è divisa per $c_0^{3V}$, $c_0=2I_1(β)/β$. Con $F=\log Z$, $D(s;a,b)=2F_{sab}-F_{2s,a,b}$, $e(n)=D(n;2n,2n)$. Solo punti singoli. Margini inferiori rispetto a 0.05. Il criterio n=3 è in revisione, la riduzione n=4 è nuova e da sottoporre a referee di altro modello.
 
 |t|n|β|e ≤ [cert]|margine ≥|

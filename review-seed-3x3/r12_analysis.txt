@@ -1,0 +1,3 @@
+m=0: inner(E<=10) 0.003382  inner(E<=12) 0.004810  E=12 shell 0.001427  tail R=12 0.004186  V(R=12) 0.008995  residual tail at R=16 <= r1^4*tail_R12 = 0.000147
+m=1: inner(E<=10) 0.003261  inner(E<=12) 0.004638  E=12 shell 0.001377  tail R=12 0.003926  V(R=12) 0.008564  residual tail at R=16 <= r1^4*tail_R12 = 0.000138
+certified e(3) at beta=2 with R=12 variance <= 0.1373103122

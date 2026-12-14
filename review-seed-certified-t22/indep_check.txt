@@ -1,0 +1,16 @@
+# n=2,3: exact check of the claimed e+ and tightness (claimed - 1e-9 must FAIL)
+t=20/9 n=2 beta=9/10: A-1=7.592347035631e-04  claimed 758946631/1000000000000 holds=True  claimed-1e-9 holds=False
+t=20/9 n=3 beta=27/20: A-1=1.516390264777e-02  claimed 287324771/62500000000 holds=True  claimed-1e-9 holds=False
+t=5/2 n=2 beta=4/5: A-1=3.122859992982e-04  claimed 312237249/1000000000000 holds=True  claimed-1e-9 holds=False
+t=5/2 n=3 beta=6/5: A-1=6.405193668182e-03  claimed 309867497/250000000000 holds=True  claimed-1e-9 holds=False
+# n=4: own FF map, corrected charged term 4o^8/(L-2o^8); also the README form 4o^8/L
+t=20/9 beta=9/5: FF total=0.040429913693 (archived 20214956847/500000000000) C1=0.133138093163 rc=3.038e-19 A0=1.142407746138 logW<=0.010191742902 o=0.667867290820 L=74.841906874
+   charged README 4o^8/L=2.115614526866e-03  corrected 4o^8/(L-2o^8)=2.117854809066e-03  diff=2.240e-06
+   claimed e+=12307357429/1000000000000: holds with README term=True, holds with corrected term=False
+   corrected certified value: e(4) <= 0.012309597711  (margin to 0.05 >= 0.037690402289); value - 1e-9 fails
+t=5/2 beta=8/5: FF total=0.004530632430 (archived 453063243/100000000000) C1=0.043580654455 rc=1.188e-22 A0=1.044544238061 logW<=0.000992587024 o=0.326659861447 L=11.347378771
+   charged README 4o^8/L=4.570151823069e-05  corrected 4o^8/(L-2o^8)=4.570256256894e-05  diff=1.044e-09
+   claimed e+=1038288543/1000000000000: holds with README term=True, holds with corrected term=False
+   corrected certified value: e(4) <= 0.001038289587  (margin to 0.05 >= 0.048961710413); value - 1e-9 fails
+# rank-two purity lemma W: random test on probability vectors (numerical sanity, not a proof)
+min over samples of [sum q^2 - (1-(A-1)^2/2)] = -8.882e-16  (must be >= 0)

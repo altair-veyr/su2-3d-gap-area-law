@@ -1,7 +1,9 @@
 {
   "title": "Transfer-matrix gap and area law for 3D SU(2) Wilson lattice gauge theory at 0 ≤ β ≤ 1.80: certificates, code, Lean files and reviews",
   "upload_type": "software",
-  "description": "Companion repository of hexagon:2612.00919v2. Computer certificates (interval/rational arithmetic, stated hypotheses), code, Lean 4 formalisation of the abstract lemmas, and model-referee reports for two results on pure SU(2) Wilson lattice gauge theory on periodic 3D tori at every 0 ≤ β ≤ 1.80: a volume-uniform transfer-matrix gap with a unique periodic limit and Osterwalder–Schrader vacuum (Theorem FB, certified with hypotheses) and an area law with string tension σ > 0.0170 (Theorem AL, proved given the seed). One command (reproduce.sh) re-runs the level-1 checks. Produced with substantial assistance from language models; checked by model referees only; no human expert review yet.",
+  "version": "1.1.0",
+  "publication_date": "2026-12-14",
+  "description": "Companion repository of hexagon:2612.00919v2. Computer certificates (interval/rational arithmetic, stated hypotheses), code, Lean 4 formalisation of the abstract lemmas, and model-referee reports for two results on pure SU(2) Wilson lattice gauge theory on periodic 3D tori at every 0 ≤ β ≤ 1.80: a volume-uniform transfer-matrix gap with a unique periodic limit and Osterwalder–Schrader vacuum (Theorem FB, certified with hypotheses) and an area law with string tension σ > 0.0170 (Theorem AL, proved given the seed). Version 1.1 adds certified seeds at fixed physical size (n = 2, 3, 4 at t = 30/17 and 5/2, the odd 3×3 slice, the beta-bridge to 1.80725), each with a model-referee report, and the Lean bridge towards the continuum statement CP′; these are finitely many points and do not prove the continuum gap (the certified region still ends at beta ≈ 1.81). One command (reproduce.sh) re-runs the level-1 checks. Produced with substantial assistance from language models; checked by model referees only; no human expert review yet.",
   "creators": [
     {"name": "Francescato, Alberto", "affiliation": "Independent researcher", "orcid": "0009-0002-5126-9256"}
   ],

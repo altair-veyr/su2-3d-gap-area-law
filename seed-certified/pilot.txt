@@ -1,0 +1,5 @@
+beta 34/15 k 15 eps and log K error upper in 1e-12 267751 822530799
+aligned False Taylor integral floor,ceil in 1e-12 6999373257691 6999373257692
+aligned True Taylor integral floor,ceil in 1e-12 242273528367481 242273528367482
+T 2 bits 108300 peak slots log10 floor 846 two buffers bytes log10 floor 850 updates log10 floor 873 core h log10 floor at 1e9/s 860
+T 8 bits 432676 peak slots log10 floor 866 two buffers bytes log10 floor 871 updates log10 floor 892 core h log10 floor at 1e9/s 880

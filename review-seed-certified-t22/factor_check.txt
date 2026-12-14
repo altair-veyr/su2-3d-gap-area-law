@@ -1,0 +1,115 @@
+== B1. Reproduction of the author refit (M1, kappa_1, n>=4, delta>3 sigma) and model variants [N/S]
+   M1 kappa_1: N=10 coeff=[ 5.28037 -5.0594  -0.07344] chi2=69.83 x range [1.465,2.237]
+   variant                         chi2   M(t=20/9)  M(t=5/2)   x0(20/9) x0(5/2)
+   M1 kappa_1 quadratic (author)      69.8        739   8.84e+03    3.429   4.138
+   M1 kappa_1 linear                  70.0        598   5.89e+03    3.429   4.138
+   M1 kappa_1 cubic                   69.5       15.8      0.139    3.429   4.138
+   M1 kappa=0.425 (M1+c/n^2 best)    804.6        337   4.93e+03    2.909   3.404
+   M1 kappa=0.30                    1884.2       61.1        385    2.667   3.077
+   M2 kappa=0.985                     43.2   1.02e+03   9.37e+03    3.438   4.039
+   M1 kappa=0 (no shift)            5741.2          1          1    2.222   2.500
+
+== B2. Out-of-sample test of the shift form at strong coupling: measured delta_G2 at n=2,3 vs Phi(x), x=n/(beta-kappa_1) [N]
+    n  beta    x      measured +- err          Phi(x) (M1)    measured/Phi
+    2 1.0526  4.771    3.285e-02 +-  1.7e-04     1.215e-09      2.7e+07
+    2 1.1709  3.721    4.951e-02 +-  4.7e-04     4.743e-07     1.04e+05
+    2 1.2445  3.273    6.069e-02 +-  6.2e-04     5.763e-06     1.05e+04
+    2 1.3315  2.865    7.979e-02 +-  9.2e-04     5.453e-05     1.46e+03
+    2 1.4360  2.492    1.034e-01 +-  1.3e-03     4.168e-04          248
+    3 1.2718  4.699   -5.087e-04 +-  5.4e-04     1.835e-09    -2.77e+05
+    3 1.3315  4.297    6.630e-04 +-  5.4e-04     1.828e-08     3.63e+04
+    3 1.3988  3.919    1.009e-03 +-  5.6e-04     1.553e-07      6.5e+03
+    3 1.4757  3.562    1.161e-03 +-  5.7e-04     1.156e-06        1e+03
+    3 1.5644  3.222    1.486e-03 +-  3.7e-04     7.618e-06          195
+    3 1.6679  2.900    2.505e-03 +-  3.9e-04     4.499e-05         55.7
+    3 1.7906  2.592    4.793e-03 +-  4.0e-04     2.413e-04         19.9
+    4 2.0719  2.781    6.546e-04 +-  7.0e-04     8.646e-05         7.57
+    4 2.2301  2.505   -2.188e-04 +-  8.0e-04     3.878e-04       -0.564
+
+== B3. Leading strong coupling for delta_G2 on n x 2n x n: delta ~ 2*(2n)*u^(n^2) (wrapping n x n planes through the twist) [S]
+    n  beta    measured +- err      SC lead     ratio
+    2 0.6129    4.209e-03 +-  1.1e-04   4.146e-03     1.02
+    2 0.6382    4.773e-03 +-  1.1e-04   4.849e-03     0.98
+    2 0.6667    5.788e-03 +-  1.1e-04   5.741e-03     1.01
+    2 0.6990    6.962e-03 +-  1.2e-04   6.888e-03     1.01
+    2 0.7359    8.408e-03 +-  1.2e-04   8.390e-03     1.00
+    2 0.7786    1.041e-02 +-  1.3e-04   1.041e-02     1.00
+    2 0.8287    1.341e-02 +-  1.4e-04   1.319e-02     1.02
+    2 0.8885    1.772e-02 +-  1.5e-04   1.715e-02     1.03
+    2 0.9614    2.360e-02 +-  1.6e-04   2.302e-02     1.03
+    2 1.0526    3.285e-02 +-  1.7e-04   3.215e-02     1.02
+    2 1.1709    4.951e-02 +-  4.7e-04   4.731e-02     1.05
+    2 1.2445    6.069e-02 +-  6.2e-04   5.881e-02     1.03
+    2 1.3315    7.979e-02 +-  9.2e-04   7.457e-02     1.07
+    2 1.4360    1.034e-01 +-  1.3e-03   9.679e-02     1.07
+    2 1.5644    1.419e-01 +-  2.4e-03   1.292e-01     1.10
+    2 1.7265    1.970e-01 +-  2.6e-03   1.782e-01     1.11
+    2 1.9387    2.920e-01 +-  3.1e-03   2.562e-01     1.14
+    3 1.2718   -5.087e-04 +-  5.4e-04   2.256e-04    -2.25
+    3 1.3315    6.630e-04 +-  5.4e-04   3.240e-04     2.05
+    3 1.3988    1.009e-03 +-  5.6e-04   4.758e-04     2.12
+    3 1.4757    1.161e-03 +-  5.7e-04   7.177e-04     1.62
+    3 1.5644    1.486e-03 +-  3.7e-04   1.115e-03     1.33
+    3 1.6679    2.505e-03 +-  3.9e-04   1.791e-03     1.40
+    3 1.7906    4.793e-03 +-  4.0e-04   2.988e-03     1.60
+    3 1.9387    1.024e-02 +-  4.2e-04   5.207e-03     1.97
+    3 2.1215    2.078e-02 +-  5.2e-04   9.536e-03     2.18
+    4 2.0719    6.546e-04 +-  7.0e-04   3.739e-05    17.51
+    4 2.2301   -2.188e-04 +-  8.0e-04   8.766e-05    -2.50
+    4 2.4216    1.742e-03 +-  2.4e-04   2.183e-04     7.98
+   seed n=4 beta0=1.800: SC delta_G2 ~ 6.70e-06 (x1..3) vs M1 Phi(x0)=2.42e-06: M1 low by 3x..8x;  delta_G2 factor Phi(t)/SC = 89..267 (vs author 739)
+   seed n=4 beta0=1.600: SC delta_G2 ~ 1.46e-06 (x1..3) vs M1 Phi(x0)=4.51e-08: M1 low by 32x..97x;  delta_G2 factor Phi(t)/SC = 91..272 (vs author 8837)
+
+== B4. Lattice glueball energy a*m(beta): strong coupling -4 ln u, bare fit 6.3/beta(1+0.9/beta), measured (G channel) [N/S]
+   beta 1.6000: SC  4.05  fit  6.15  measured 
+   beta 1.8000: SC  3.67  fit  5.25  measured 
+   beta 2.0719: SC  3.24  fit  4.36  measured 4x4:3.49
+   beta 2.2301: SC  3.03  fit  3.97  measured 4x4:3.30
+   beta 2.4216: SC  2.80  fit  3.57  measured 4x4:3.17 8x4:3.09 8x8:3.09
+   beta 2.6585: SC  2.56  fit  3.17  measured 4x4:2.92 8x4:2.91 8x8:2.90
+   beta 2.8507: SC  2.38  fit  2.91  measured 6x6:2.78 12x6:2.80
+   beta 2.9600: SC  2.29  fit  2.78  measured 4x4:2.62 8x4:2.74 8x8:2.73
+   beta 3.0798: SC  2.20  fit  2.64  measured 6x6:2.67 12x6:2.67 12x12:2.62
+   beta 3.3579: SC  2.01  fit  2.38  measured 4x4:2.50 8x4:2.56 8x8:2.59 6x6:2.38 12x6:2.40 12x12:2.57
+   (measured values are mostly 2-3 point effective masses, biased high; they lie between SC and the bare fit at beta<=2.7,
+    and the gap measured-SC shrinks with beta: 0.25 at 2.07, 0.27 at 2.23, 0.29-0.37 at 2.42, 0.34-0.36 at 2.66)
+
+== B5. The factor that CP-prime bookkeeping would need, for e itself: M_e = e_inf(t)/e(4; 4/t) [S]
+   t=2.2222: continuum m L = 14.10; e_inf ~ 1.48e-05  (m/g^2 +-10%: 4.2e-06 .. 5.4e-05)
+      pessimistic spectrum (m/g^2 and sqrt(sigma)/g^2 both x0.7): e_inf ~ 2.8e-03
+      a m(beta0=1.80) =  3.37 [SC-0.3            ]: e(4) ~ 1.10e-04 (flat disp. 1.78e-04);  M_e =   0.0834 ..    0.135
+      a m(beta0=1.80) =  3.67 [SC                ]: e(4) ~ 3.72e-05 (flat disp. 5.36e-05);  M_e =    0.277 ..    0.399
+      a m(beta0=1.80) =  3.87 [SC+0.2 (trend)    ]: e(4) ~ 1.78e-05 (flat disp. 2.41e-05);  M_e =    0.616 ..    0.836
+      a m(beta0=1.80) =  4.17 [SC+0.5            ]: e(4) ~ 5.76e-06 (flat disp. 7.26e-06);  M_e =     2.05 ..     2.58
+      a m(beta0=1.80) =  5.25 [bare fit (extreme)]: e(4) ~ 8.94e-08 (flat disp. 9.71e-08);  M_e =      153 ..      166
+      certified E = 0.012310; additive (one_cutoff) E + e_inf = 0.012364;  M_e*E with M_e<=5: 0.0615; with M=author: 9.09
+   t=2.5000: continuum m L = 15.86; e_inf ~ 2.78e-06  (m/g^2 +-10%: 6.3e-07 .. 1.2e-05)
+      pessimistic spectrum (m/g^2 and sqrt(sigma)/g^2 both x0.7): e_inf ~ 4.7e-04
+      a m(beta0=1.60) =  3.75 [SC-0.3            ]: e(4) ~ 2.77e-05 (flat disp. 3.89e-05);  M_e =   0.0715 ..    0.101
+      a m(beta0=1.60) =  4.05 [SC                ]: e(4) ~ 9.05e-06 (flat disp. 1.17e-05);  M_e =    0.237 ..    0.307
+      a m(beta0=1.60) =  4.25 [SC+0.2 (trend)    ]: e(4) ~ 4.25e-06 (flat disp. 5.27e-06);  M_e =    0.528 ..    0.655
+      a m(beta0=1.60) =  4.55 [SC+0.5            ]: e(4) ~ 1.35e-06 (flat disp. 1.59e-06);  M_e =     1.75 ..     2.06
+      a m(beta0=1.60) =  6.15 [bare fit (extreme)]: e(4) ~ 2.54e-09 (flat disp. 2.63e-09);  M_e = 1.06e+03 ..  1.1e+03
+      certified E = 0.001038; additive (one_cutoff) E + e_inf = 0.001051;  M_e*E with M_e<=5: 0.0052; with M=author: 9.18
+
+== B6. Where would a seed be needed under the author M1 model (only meaningful where x0 <= 2.237, i.e. inside the data)
+    n0  beta0   t      x0     M1 factor  seed needed h/M (h=.05)   glueball-only e(n0) [fit .. SC+0.2]   e_inf(t) glueball+torelon
+     4  1.600  2.500  4.138   8.84e+03    5.66e-06 (extrapolated)   2.5e-09 .. 4.2e-06   2.8e-06
+     4  1.800  2.222  3.429        739    6.77e-05 (extrapolated)   8.9e-08 .. 1.8e-05   1.5e-05
+     4  2.000  2.000  2.927        152    3.29e-04 (extrapolated)   1.3e-06 .. 5.9e-05   6.3e-05
+     4  2.200  1.818  2.553       52.2    9.58e-04 (extrapolated)   9.6e-06 .. 1.6e-04   2.6e-04
+     4  2.420  1.653  2.239       22.9    2.18e-03 (extrapolated)   5.4e-05 .. 4.0e-04   1.1e-03
+     4  2.660  1.504  1.974       12.2    4.11e-03                  2.3e-04 .. 9.4e-04   4.6e-03
+     4  3.000  1.333  1.690       6.58    7.59e-03 (extrapolated)   1.0e-03 .. 2.5e-03   2.1e-02
+     4  3.360  1.190  1.467       4.28    1.17e-02 (extrapolated)   3.2e-03 .. 5.5e-03   6.5e-02
+     6  2.400  2.500  3.396        137    3.64e-04 (extrapolated)   6.4e-08 .. 1.5e-06   2.8e-06
+     6  2.700  2.222  2.903       40.5    1.23e-03 (extrapolated)   9.5e-07 .. 7.4e-06   1.5e-05
+     6  3.080  1.948  2.452       15.1    3.31e-03 (extrapolated)   1.1e-05 .. 3.6e-05   9.2e-05
+     6  3.310  1.813  2.242       9.95    5.02e-03 (extrapolated)   3.3e-05 .. 8.0e-05   2.7e-04
+     6  3.700  1.622  1.957       5.95    8.41e-03                  1.5e-04 .. 2.4e-04   1.5e-03
+     6  4.140  1.449  1.711          4    1.25e-02 (extrapolated)   5.4e-04 .. 6.5e-04   7.5e-03
+
+== B7. Model sequence e(N; N/t) along the two rays, glueball channel only [S]: a m = SC+0.2 at N=4 (beta<2), bare fit for N>=8 (beta>=3.2)
+   t=2.2222: N=4 (beta 1.80, N*am 15.5): 1.8e-05;  N=8 (beta 3.60, N*am 17.5): 1.6e-06;  N=16 (beta 7.20, N*am 15.8): 3.8e-06;  N=32 (beta 14.40, N*am 14.9): 7.3e-06;  continuum 1.5e-05
+   t=2.5000: N=4 (beta 1.60, N*am 17.0): 4.2e-06;  N=8 (beta 3.20, N*am 20.2): 1.6e-07;  N=16 (beta 6.40, N*am 18.0): 4.9e-07;  N=32 (beta 12.80, N*am 16.9): 1.1e-06;  continuum 2.8e-06
+   -> non-monotone: first increment negative (strong coupling), then rising to e_inf from below; sum of positive parts <= e_inf

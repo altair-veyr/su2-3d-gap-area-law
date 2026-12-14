@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Re-run the checks of this repository.
-#   bash reproduce.sh          level 1: integrity + inequality checks from the archived data (about 8 min, 1-2 threads)
+#   bash reproduce.sh          level 1: integrity + inequality checks from the archived data (about 8 min, 1-2 threads; step 6 of v1.1 adds < 10 s)
 #   bash reproduce.sh --full   level 1, then the level-2 commands are PRINTED (they take hours and a workstation; not run here)
 # Every level-1 step prints OK or DIFF; the script exits non-zero if any step prints DIFF.
 # Needs: python3 with numpy 2.5.5 and scipy 1.18.1 (see requirements.txt) in ./.venv (or set PY=...), and optionally g++ (step 1.8).
@@ -68,6 +68,26 @@ same "4.8 bh-foundation/z2_sanity.py (exact Z2 model, about 3 min; cases and vio
 
 step "5. seed code (2x2 slice)"
 inroot seed-reimpl $PY -B tests/test_torus44.py > "$S/t44.out" 2>&1 && echo "OK   5.1 seed-reimpl/tests/test_torus44.py" || { echo "DIFF 5.1 test_torus44"; tail -3 "$S/t44.out"; FAIL=1; }
+
+step "6. (v1.1) seeds at fixed physical size: certificates and the referees' independent checks"
+# 6.1-6.2 seed-certified (t = 30/17): n = 2, 3.  certify.py is exact-rational (about 0.1 s)
+inroot seed-certified $PY -B certify.py > "$S/sc.out" 2>&1;               same "6.1 seed-certified/certify.py (n=2 b=17/15, n=3 b=17/10)" seed-certified/certificate.txt "$S/sc.out"
+inroot review-seed-certified $PY -B indep_check.py > "$S/rsc.out" 2>&1;   same "6.2 review-seed-certified/indep_check.py (exact rationals, other method)" review-seed-certified/indep_check.txt "$S/rsc.out"
+inroot review-seed-certified $PY -B oscillation.py > "$S/osc.out" 2>&1;   same "6.2b review-seed-certified/oscillation.py" review-seed-certified/oscillation.txt "$S/osc.out"
+inroot review-seed-certified $PY -B toy_tests.py > "$S/toy.out" 2>&1;     same "6.2c review-seed-certified/toy_tests.py" review-seed-certified/toy_tests.txt "$S/toy.out"
+# 6.3-6.5 seed-certified-t22 (t = 5/2, 20/9): n = 2, 3, 4.  NOTE: certify.py prints the ORIGINAL n = 4 values; the referee's corrected
+#          n = 4 values (e(4) <= 0.001038289587 at 8/5, <= 0.012309597711 at 9/5) are the ones checked by review-seed-certified-t22/indep_check.py
+inroot seed-certified-t22 $PY -B certify.py > "$S/sc22.out" 2>&1;        same "6.3 seed-certified-t22/certify.py (as archived; original n=4 values, superseded by the referee's)" seed-certified-t22/certificate.txt "$S/sc22.out"
+inroot seed-certified-t22 $PY -B check.py > "$S/chk22.out" 2>&1;          same "6.4 seed-certified-t22/check.py (coarse cross-check)" seed-certified-t22/check.txt "$S/chk22.out"
+inroot review-seed-certified-t22 $PY -B indep_check.py > "$S/ri22.out" 2>&1; same "6.5 review-seed-certified-t22/indep_check.py (n=2,3,4; corrected n=4 values)" review-seed-certified-t22/indep_check.txt "$S/ri22.out"
+has "6.5" review-seed-certified-t22/indep_check.txt "0.001038289587"; has "6.5" review-seed-certified-t22/indep_check.txt "0.012309597711"
+# 6.6 tail-t25: bridge in beta to 1.80725 and odd-size change of size (exact rationals)
+inroot tail-t25 $PY -B bounds.py > "$S/tail.out" 2>&1;                    same "6.6 tail-t25/bounds.py (bridge to 1.80725; change of size)" tail-t25/bounds.txt "$S/tail.out"
+inroot review-tail-t25 $PY -B indep_check.py > "$S/rtail.out" 2>&1;       same "6.7 review-tail-t25/indep_check.py" review-tail-t25/indep_check.txt "$S/rtail.out"
+# 6.8 seed-3x3: e(3), e(5) at beta = 1.8 and 1.81 recombined from the archived JSON; beta = 2 is OPEN (not certified)
+inroot seed-3x3 bash report.sh > "$S/r33.out" 2>&1;                       same "6.8 seed-3x3/report.sh (finish.py + audit.py + transfer.py; e(5) at 1.8 and 1.81)" seed-3x3/results.txt "$S/r33.out"
+inroot review-seed-3x3 $PY -B indep_chain.py ../seed-3x3 > "$S/ic.out" 2>&1; same "6.9 review-seed-3x3/indep_chain.py (exact rationals, other method)" review-seed-3x3/indep_chain_original.txt "$S/ic.out"
+inroot review-seed-3x3 $PY -B chain181_table.py ../seed-3x3 > "$S/c181.out" 2>&1; same "6.10 review-seed-3x3/chain181_table.py" review-seed-3x3/chain181_table.txt "$S/c181.out"
 
 T1=$(date +%s); echo; echo "level 1 finished in $((T1-T0)) s"
 if [ "${1:-}" = "--full" ]; then cat <<'EOT'

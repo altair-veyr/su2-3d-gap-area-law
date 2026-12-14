@@ -1,0 +1,9 @@
+ref181.json ray181.json H [6.860978134122, 6.860978134123] e3 [0.071305016514, 0.071305016515] passes False e3_floor_for_this_mu [-0.017758476457, -0.017758476456]
+ref181.json ray181.json independent sufficient test False ratio ceil 1e-10 10362956798
+plus181.json ray181.json H [6.790498064455, 6.790498064456] e3 [0.050653566118, 0.050653566119] passes True e3_floor_for_this_mu [-0.017758476457, -0.017758476456]
+plus181.json ray181.json independent sufficient test True ratio ceil 1e-10 10256502309
+beta=2 if both V <= 1/250 e3 ceiling [0.032760487251, 0.032760487252]
+beta=2 if both V <= 1/200 e3 ceiling [0.054666517163, 0.054666517164]
+beta=2 if both V <= 3/500 e3 ceiling [0.076552836662, 0.076552836663]
+9/5 e5 upper [0.023793927917, 0.023793927918]
+181/100 e5 upper [0.028904251136, 0.028904251137]

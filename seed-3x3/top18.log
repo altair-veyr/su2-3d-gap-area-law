@@ -1,0 +1,22 @@
+progress 0 False 0 CacheInfo(hits=0, misses=1, maxsize=120000, currsize=1) 0.5
+progress 0 False 20 CacheInfo(hits=3019, misses=5060, maxsize=120000, currsize=5060) 4.4
+progress 0 False 40 CacheInfo(hits=19488, misses=24264, maxsize=120000, currsize=24264) 19.8
+progress 0 False 60 CacheInfo(hits=49793, misses=44289, maxsize=120000, currsize=44289) 36.0
+progress 0 False 80 CacheInfo(hits=97346, misses=61515, maxsize=120000, currsize=61515) 53.7
+progress 0 False 100 CacheInfo(hits=145221, misses=79674, maxsize=120000, currsize=79674) 71.7
+progress 0 False 120 CacheInfo(hits=199537, misses=95222, maxsize=120000, currsize=95222) 88.3
+progress 0 False 140 CacheInfo(hits=250261, misses=109610, maxsize=120000, currsize=109610) 102.3
+progress 0 True 0 CacheInfo(hits=0, misses=1, maxsize=120000, currsize=1) 113.0
+progress 0 True 20 CacheInfo(hits=3019, misses=5060, maxsize=120000, currsize=5060) 117.5
+{'mu': '[1.16542670835930, 1.16542670835934]', 'tail_hi': 0.0031642318930272164, 'var_hi': 0.003954697925213192, 'nu_hi': 0.30320366947349664, 'lambdaN_hi': 1.1700133382066706, 'Z_lo': 2.5055816294481934, 'Z_hi': 2.5661239914383085, 'excitedN_hi': 0.000776974414420877}
+progress 1 False 0 CacheInfo(hits=0, misses=1, maxsize=120000, currsize=1) 128.5
+progress 1 False 20 CacheInfo(hits=3019, misses=5060, maxsize=120000, currsize=5060) 131.9
+progress 1 False 40 CacheInfo(hits=19488, misses=24264, maxsize=120000, currsize=24264) 144.1
+progress 1 False 60 CacheInfo(hits=49793, misses=44289, maxsize=120000, currsize=44289) 158.0
+progress 1 False 80 CacheInfo(hits=97346, misses=61515, maxsize=120000, currsize=61515) 173.4
+progress 1 False 100 CacheInfo(hits=145221, misses=79674, maxsize=120000, currsize=79674) 189.6
+progress 1 False 120 CacheInfo(hits=199537, misses=95222, maxsize=120000, currsize=95222) 205.0
+progress 1 False 140 CacheInfo(hits=250261, misses=109610, maxsize=120000, currsize=109610) 221.3
+progress 1 True 0 CacheInfo(hits=0, misses=1, maxsize=120000, currsize=1) 231.5
+progress 1 True 20 CacheInfo(hits=3019, misses=5060, maxsize=120000, currsize=5060) 235.4
+{'mu': '[1.16444310998931, 1.16444310998935]', 'tail_hi': 0.0030424628960353884, 'var_hi': 0.0038131161534904483, 'nu_hi': 0.30695947833193327, 'lambdaN_hi': 1.1688899775594224, 'Z_lo': 2.4929203858722397, 'Z_hi': 2.5514406399496887, 'excitedN_hi': 0.0008365391846459202}

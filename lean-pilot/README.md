@@ -311,6 +311,134 @@ ad `AreaLaw.lean` stampano solo `[propext, Classical.choice, Quot.sound]`; nessu
 Tempi (portatile, `lake env lean`, 4 thread): AreaLawScalar 2,8 s (2,9 GB RSS, 497 righe), AreaLawModel 2,3 s (2,9 GB,
 514 righe), AreaLaw 8,4 s (3,4 GB, 610 righe); `lake build` completo (ricompilando i tre file) 14 s, picco 3,4 GB.
 
+### 11. `LeanPilot/ContinuumCP.lean`, `ContinuumGap.lean` — Teoremi CP e CP′ verso il continuo, parte logica (14 dic 2026)
+Fonti: `continuum-push/README.md` §4.2 (Teorema CP), `monotonicity-M/README.md` §2.1–§2.3 (Teorema CP′, forma minima),
+con le correzioni del referee `review-monotonicity-M/README.md` §1–§2 («CP′ confermato con correzioni»).
+**Senza `sorry`**, assiomi solo `propext`, `Classical.choice`, `Quot.sound` (`#print axioms` su 32 enunciati in fondo ai due
+file). Etichetta: **[D, verificato da Lean]** per le implicazioni; tutto ciò che è fisico resta **ipotesi** (sotto).
+I file esistenti non sono toccati.
+
+**Enunciato in parole.** Semiretta N/β = t\*: lati N₀ < N₁ < … con N_{k+1} ≤ ρN_k, nodi β_k = N_k/t\*. Se δ(N_k³; β_k) ≤ η
+dal nodo k₀ in poi (P3\*) e vale (B_K) — β·N³·(e_N − e_∞) ≤ K, K ≥ 0, su ogni finestra [β_k, β_{k+1}] — allora per **ogni**
+β ≥ β_{k₀} c'è un cubo N con t\* ≤ N/β ≤ ρt\* e δ(N³; β) ≤ η + 3K·log(N_{k+1}/N_k) ≤ η′ := η + 3K·log ρ. L'errore è di un
+solo passo (un cubo, una finestra: non si somma). Se η′ < 1/160: Δ(N; β) ≤ 8η′ < 1/20, gap su ogni fetta quadrata M ≥ N
+con **m/g² > 0,018/(4ρt\*)** (costante dimostrata in Lean, riga 0,055 di §7), oppure m/g² > 0,70/(4ρt\*) se η′ ≤ 0,003875
+(riga 0,031 di §6); con la riga dell'articolo Δ ≤ 1/20 ⇒ n₀m > 0,306, **presa come ipotesi**, la costante è 0,306/(4ρt\*)
+come in CP. Legge dell'area sullo **stesso** cubo, sotto S4: ν ≤ (103,2η′)^{RT/(2N²)} e σ/g⁴ ≥ log(1/(103,2η′))/(32ρ²t\*²)
+≥ 0,0137/(ρt\*)².
+
+| Lean | Enunciato |
+|---|---|
+| `step_bound` | passo d'integrazione di CP′: f continua su [a,b], derivata destra f′, −x f′(x) ≤ 3K ⇒ f(x) ≤ f(b) + 3K log(b/x) (senza integrale di Lebesgue: `image_le_of_deriv_right_le_deriv_boundary`) |
+| `Ray`, `Ray.cover`, `Ray.window_phys`, `Ray.ray_cover` | semiretta; ogni β ≥ β_{k₀} è il nodo β_{k₀} o sta in una sola finestra (β_k, β_{k+1}], e lì t\* ≤ N_{k+1}/β ≤ ρt\*; ρ > 1 è dedotto |
+| `Ray.window_of_err` | CP con errore per finestra err_k e margine η + err_k ≤ η′ (forma generale del referee: basta che max(δ_k(β) − δ_k(β_k)) stia nel margine) |
+| `Ray.CP_monotone` | Teorema CP con (M_δ) (δ(N_{k+1}³; ·) non decrescente sulla finestra) |
+| `Ray.CP_minimal`, `S_of_sublevel`, `Ray.CP_sublevel` | forma minima (S_η); segue se il sottolivello {β : δ ≤ η} è un intervallo (`OrdConnected`) che contiene 0 |
+| `Ray.BK`, `Ray.BK.step` | (B_K) in forma di derivata destra; errore per passo δ(β) ≤ δ(β_{k+1}) + 3K log(N_{k+1}/N_k) |
+| `Ray.CPprime`, `Ray.CPprime_ρ`, `Ray.CPprime_tail` | Teorema CP′; margine uniforme η + 3K log ρ; margine solo da un indice k₁ in poi (coda) |
+| `Casimir`, `Casimir.toBK` | (B_K) in forma fisica: δ = F_N − N³P, F_N′ = 3N³(1 − e_N), P′₊ = 3(1 − e_∞), β N³(e_N − e_∞) ≤ K ⇒ `BK` |
+| `Ray.consecutive`, `consecutive_err_le`, `err_tendsto_zero` | tutti gli interi N_k = n₀ + k, ρ = (n₀+1)/n₀: 3K log((N+1)/N) ≤ 3K/N → 0 |
+| `CPprime_consecutive` | indice di coda esplicito: N_{k₁} > 3K/(η′ − η) (stretto) ⇒ conclusione per ogni β ≥ β_{k₁} |
+| `one_cutoff` | variante «un cutoff decide»: y_{k+1} ≤ y_k + ε_k, Σε_k < ∞, y_{k₁} + Σ_{k≥k₁} ε_k < c ⇒ y_k < c per k ≥ k₁ |
+| `GaugeFamily`, `GaugeFamily.δ`, `GaugeFamily.Δc_le` | per ogni β un `TransferModel` + minorante lineare; δ è l'eccesso dell'`AreaModel` di §8 (pressione definita come limite); Δ(N) ≤ 8δ(N³) |
+| `GapRow`, `gapRow055`, `gapRow031` | riga della tabella del gap: Δ(n₀) ≤ s ⇒ n₀m > c; dimostrate (0,055; 0,018) e (0,031; 0,70) |
+| `phys_gap` | N m > c, N/β ≤ ρt\* ⇒ m/g² = βm/4 > c/(4ρt\*) (g² = 4/β) |
+| `CP_gap`, `CP_minimal_gap`, `CPprime_gap` | CP / forma minima / CP′ ⇒ cubo nella finestra, Δ ≤ 8η′, gap uniforme in M ≥ N (riga (s,c) come parametro) |
+| `CPprime_gap_018`, `CPprime_gap_070`, `CPprime_gap_paper` | istanze: 0,018/(4ρt\*) (completa), 0,70/(4ρt\*) (η′ ≤ 0,003875), 0,306/(4ρt\*) (ipotesi `GapRow (1/20) 0.306`) |
+| `P_eq`, `δ_eq` | la pressione del `TwistModel` (inf F/\|box\|) coincide con quella dell'`AreaModel` (limite iterato) se le F coincidono |
+| `e_le_X`, `X_le_eight_δ`, `TwistFamily.e_le` | e(l) ≤ X(l) = Δ(l) ≤ 8δ(l³) (identità del telescopio con D2) |
+| `area_of_window`, `CPprime_area` | seme di AL con x₀ = 8η′ ≤ 0,069, θ = 103,2η′ ⇒ 0 ≤ ν ≤ (103,2η′)^{RT/(2N²)} sotto S4 |
+| `tension_bound` | (β²/16)·log(1/(103,2η′))/(2N²) ≥ log(1/(103,2η′))/(32ρ²t\*²) ≥ 0,0137/(ρt\*)² per 0 < η′ < 1/160 |
+| `CPprime_gap_area` | **enunciato finale**: per ogni β ≥ β_{k₀}, sullo stesso cubo N: finestra, Δ ≤ 8η′, m/g² > 0,018/(4ρt\*), legge dell'area (S4), σ/g⁴ ≥ 0,0137/(ρt\*)² |
+
+**Correzioni del referee recepite.** (B_K) con K ≥ 0 finito e uniforme sulle finestre (campo `K_nonneg`); integrazione a
+lato fisso N_{k+1} su una sola finestra, nessun telescopio fra nodi; β ∈ (β_k, β_{k+1}] dà t\* ≤ N/β ≤ ρt\*; margine
+esplicito η′ = η + 3K log ρ < 1/160, oppure margine solo in coda (`CPprime_tail`), indice di coda con disuguaglianza
+stretta; l'unico telescopio è quello dei raddoppi a β fisso (Δ ≤ 8δ da δ((2N)³) ≥ 0); forma minima tramite sottolivelli
+connessi contenenti 0 (non serve la proprietà globale).
+**Differenza dalla fonte (onesta).** (a) La costante del gap dimostrata in Lean è 0,018/(4ρt\*), non 0,306/(4ρt\*): la riga
+0,050 → 0,306 del Lemma 3.3 (orbite dei vertici) non è formalizzata (§5–§7) ed entra come ipotesi `GapRow (1/20) 0.306`.
+(b) (B_K) è richiesta **ovunque** sulla finestra con la derivata **destra** di P (non quasi ovunque con P′): per P convessa,
+continua, con P′₊ continua a destra ed e_N continua, le due forme coincidono [D a mano, non in Lean].
+
+**Che cosa resta ipotesi.** (i) (P3\*) stessa (il valore δ(N_k³; β_k) ≤ η sulla semiretta: è l'enunciato (C) lungo una
+semiretta, aperto). (ii) (B_K) / (M_δ) / (S_η): congetture (`monotonicity-M` §3–§4). (iii) Campi di `Casimir`: F_N derivabile
+con F_N′ = 3N³(1 − e_N), P continua con derivata destra 3(1 − e_∞), e δ = F_N − N³P coerente con il δ del modello.
+(iv) Campi di `TransferModel` / `AreaModel` (dimensione finita, positività per riflessione, simmetria, monotonia ℓᵖ,
+minorante lineare) e di `TwistModel` (S1–S3), come in §5, §8, §10; S4 e il punto limite come in §10. (v) La scala g² = 4/β
+(convenzione di SU(2) 3D in unità reticolari) è una definizione, non dedotta. Nessuna misura di Haar né limite di Gibbs è
+formalizzato.
+**Verifica:** `cd lean-pilot && export PATH=$HOME/.elan/bin:$PATH && LEAN_NUM_THREADS=4 lake build`; `grep -c sorry` dà 0.
+Tempi (portatile, 4 thread): `lake env lean` ContinuumCP 2,1 s (2,8 GB RSS, 493 righe), ContinuumGap 2,2 s
+(3,2 GB, 380 righe); `lake build` dopo aver cancellato i due moduli: «Built LeanPilot.ContinuumCP (1.7s)», «Built
+LeanPilot.ContinuumGap (1.8s)», totale 5,3 s, picco 3,3 GB. Restano solo avvisi di stile (righe lunghe, copyright, moduli).
+
+### 12. `LeanPilot/SeedSpectral.lean`, `SeedCriteria.lean`, `SeedToCP.lean` — dai semi certificati al Teorema CP′, lemmi spettrali (14 dic 2026)
+Fonti: `osare-astra-6/README.md` §1–§2 (criterio 1,79 e tetto «2s»), `review-continuum-dic14/README.md` §7 e
+`review-seed-v2/README.md` §2 (validità di U(L) per L < log 8/4 ≈ 0,52), `seed-certified/README.md` («n=3, deduzione nuova»)
+con `review-seed-certified/README.md` §2.1–§2.2, `tail-t25/README.md` §2 con `review-tail-t25/README.md` §4,
+`osare-astra-5/README.md` §1 (da e(l) ≤ 0,05 a δ((4l)³)). **Senza `sorry`**, assiomi solo `propext`, `Classical.choice`,
+`Quot.sound` (`#print axioms` su 42 enunciati in fondo ai tre file). Etichetta: **[D, verificato da Lean]** per le
+implicazioni e per le costanti numeriche indicate; i valori certificati restano **ipotesi**. I file esistenti non sono toccati.
+
+**Enunciato in parole.** Su una fetta finita (matrice reale simmetrica semidefinita positiva, λ₀ > 0) con
+a_t = Σ_{i≠0}(λ_i/λ₀)^t: (1) K = Z(m)⁴/Z(4m) ≤ 1,79 ⇒ e(2m) < 0,05, e più in generale e ≤ 2s ≤ U(h) per ogni h ≥ L con
+e^{4h} < 8; (2) purezza a rango due: e^{d(T,s)} ≤ A < 2 ⇒ a_s = 1/p₀ − 1 ≤ r(A) = 2/(1+√(2/A−1)) − 1, e
+d(T,n) ≤ 2 log(1 + r^{n/s}) per s ≤ n (esponente reale); (3) in un `TransferModel` (stesso β): cambio di taglia
+e(s) ≤ x ⇒ e(n) ≤ 2 log(1 + r(A₂)^{n/s}) e il passo 2m → 3m con H = (A³⁶W(A)¹⁸W(B)⁹)^{1/16}; (4) e(l) ≤ 0,05 ⇒
+δ((4l)³) ≤ 1/560 (< 0,022/7 di OSA5, < 1/160): è l'ingresso (P3\*) di CP′ al nodo N = 4l, e con (B_K) a tutti i nodi
+k ≥ k₀ dà le conclusioni di `CPprime_gap_018` / `CPprime_gap_area` con η = 1/560.
+
+| Lean | Enunciato | Fonte |
+|---|---|---|
+| `sum_rpow_le_rpow_sum` | Σy_i^q ≤ (Σy_i)^q, y_i ≥ 0, q ≥ 1 reale | review-tail-t25 §4 (ℓ^q ≤ ℓ¹) |
+| `trace_pow_mono` | a·log Tr T^{a′} ≤ a′·log Tr T^a (0 < a ≤ a′): monotonia delle norme | seed-certified, review §2.2 p. 3; review-tail-t25 §4 |
+| `transferModelOfTrace` | costruisce un `TransferModel` senza il campo `mono`, che diventa un teorema | §5, punto (iii) di «che cosa resta fuori» |
+| `s_le_defect`, `defect_le_two_s`, `two_s_sub_defect_le` | s ≤ e ≤ 2s, 2s − e ≤ (e^s − 1)² | OSA6 §1 |
+| `capSet`, `cap`, `U`, `capSet_cube`, `capSet_step`, `cap_le` | R ≤ K^{1/3} − 1; passo a ← (K(1+a⁴))^{1/4} − 1 (forma polinomiale); U(h) = 2 log(1 + cap(e^{4h})²) | OSA6 §2; review-continuum-dic14 §7.2 |
+| `a_mem_capSet`, `defect_le_U` | Z(m)⁴ ≤ K′Z(4m), K′ < 8 ⇒ R ≤ 1 e (1+R)⁴ ≤ K′(1+R⁴); e(2m) ≤ 2s ≤ U(h) per ogni h ≥ L, h < log 8/4 | review-seed-v2 §2 |
+| `capSet_179`, `U_lt_of_179`, `defect_lt_of_ratio_179` | K ≤ 1,79 ⇒ R < 0,22 ⇒ R < 0,158 ⇒ e(2m) ≤ 2R² < 0,05; U(h) < 0,05 se e^{4h} ≤ 1,79 | OSA6 §2 |
+| `rr`, `purity_scalar`, `slice_purity` | A ≥ e^D, A < 2 ⇒ 1/p₀ ≤ 1 + r(A) | tail-t25 §2; seed-certified passo 5 |
+| `defect_le_of_a` | a_s ≤ ρ, 0 < s ≤ n ⇒ d(T,n) ≤ 2 log(1 + ρ^{n/s}) | tail-t25 §2; seed-certified passo 6 |
+| `TM.size_step` | e^{D(s;2s,v)} ≤ A < 2 ⇒ D(s;2n,v) ≤ 2q log(1 + r(A)), q = n/s | tail-t25 §2 |
+| `TM.size_change` | e(s) ≤ x, A₁ ≥ (1+r(eˣ))^{2q}, A₂ ≥ (1+r(A₁))^{2q}, tutti < 2 ⇒ e(n) ≤ 2 log(1 + r(A₂)^q) | tail-t25 §2; review-tail-t25 §4 |
+| `TM.D266_le` | D(2m;6m,6m) ≤ (9/4)e(2m) + (9/8)D(4m;4m,4m) + (9/16)D(4m;4m,8m) (monotonia + F₄₈₈ = 4F₄₄₄ − 2D − D′) | review-seed-certified §2.2 pp. 3–4 |
+| `TM.Wf`, `TM.F_log_eq`, `TM.Hn3`, `TM.Hn3_pow` | W(A) = [1−(A−1)²/2]⁻¹ = e^{F(log A)}; H¹⁶ = A³⁶W(A)¹⁸W(B)⁹ | seed-certified; OSA5 §1 |
+| `TM.step_three_halves` | A ≥ e^{e(2m)}, A, B < 1+√2, H < 2 ⇒ e^{D(4m;4m,4m)} ≤ W(A), e^{D(2m;4m,8m)} ≤ B, e^{D(4m;4m,8m)} ≤ W(B), e^{D(2m;6m,6m)} ≤ H, e(3m) ≤ 2 log(1 + r(H)^{3/2}) | seed-certified; review §2.1–§2.2 |
+| `step_of_bounds`, `step_005`, `step_0028`, `iterate_0028` | mappa stretta a tre passi con limiti razionali di F: e ≤ 0,05 ⇒ e(2l) ≤ 0,0271906; e ≤ 0,028 invariante con Δ(2m) ≤ 0,0125 | OSA5 §1 (tramite `three_step_map`, §5) |
+| `δ_le_of_Δc` | Δ(2^j N) ≤ D per ogni j ⇒ δ(N³) ≤ D/7 (telescopio Δ = 8δ(N) − δ(2N) e Lemma A per il resto) | OSA5 §1; tail-t25 §3 |
+| `δ_le_of_e` | e(l) ≤ 0,05 ⇒ δ((4l)³) ≤ 1/560 | OSA5 §1 (q = 4) |
+| `Kratio`, `Kratio_eq`, `e_lt_of_Kratio`, `e_le_U` | K = exp(4B(m,4m,4m) − B(4m,4m,4m)) = Z(m)⁴/Z(4m); K ≤ 1,79 ⇒ e(2m) < 0,05; versione U(h) | OSA6 §2 |
+| `P3_of_e`, `P3_of_Kratio`, `P3_node` | e(l;β) ≤ 0,05 ⇒ δ((4l)³;β) ≤ 1/560; K ≤ 1,79 ⇒ δ((8m)³;β) ≤ 1/560; stesso al nodo N_k = 4l | ingresso di CP′ (§11) |
+| `P3_of_size_change`, `P3_of_three_halves` | le due vie con il numero finale come ipotesi `hnum` | tail-t25 §2; seed-certified |
+| `e5_of_e4`, `P3_of_e4_tail` | **istanza certificata**: e(4) ≤ 0,0615 ⇒ e(5) ≤ 0,04974 ⇒ δ(20³) ≤ 1/560 (tutte le costanti in Lean) | tail-t25 §2, riga 2 |
+| `e3_of_A`, `P3_of_A_seed` | **istanza certificata**: A⁺ = 1,062663749055 ≥ e^{e(2)} ⇒ e(3) ≤ 0,042955 ⇒ δ(12³) ≤ 1/560 | seed-certified, riga n = 3, β = 17/10 |
+| `CPprime_gap_of_seeds`, `CPprime_gap_of_Kratio`, `CPprime_gap_area_of_seeds` | semi a ogni nodo k ≥ k₀ (N_k = 4l_k, risp. 8m_k), (B_K), 1/560 + 3K log ρ < 1/160 ⇒ CP′: gap m/g² > 0,018/(4ρt\*) e, sotto S4, legge dell'area sullo stesso cubo | §11 |
+
+**Osservazioni.** (a) Il passo di OSA5 è ricavato dalla mappa stretta a tre passi già formalizzata (§5): con
+z = e(l), B = A²W(A) ↔ 2z + F(z), C = B²W(B) ↔ 4z + 2a + b, i pesi 4, 2, 1 sono quelli di W(A)⁴W(B)²W(C). Il
+maggiorante 1/560 ≈ 0,00179 è più stretto di 0,022/7 ≈ 0,00314 perché l'invariante usato è e ≤ 0,028, Δ ≤ 0,0125
+[D, verificato da Lean]. (b) Le due istanze riproducono i numeri delle fonti: 0,04974 (tabella di tail-t25,
+0,049738911041 esatto in review-tail-t25) e 0,042955 ≥ 0,042954394972 (`certificate.txt`). (c) In CP′ il parametro
+è t\* = N_k/β_k = 4l_k/β_k, cioè **t\* = 4t** rispetto alla semiretta del seme (review-seed-v2 §3). (d) La
+normalizzazione c₀ si cancella in K (volumi 4·16m³ = 64m³) e in e; resta l'ipotesi che log Ẑ sia il `B` di un
+`TransferModel` (come in §9 (iii)).
+
+**Che cosa resta ipotesi.** (i) Il modello: fette di dimensione finita, Z(t,a,b) = Tr T_{a,b}^t con T simmetrica PSD
+in **ogni** direzione (positività per riflessione), simmetria per permutazione dei lati, minorante lineare (per δ):
+i campi di `TransferModel` / `GaugeFamily` (§5, §8, §11). Nessuna misura di Haar, nessuna dimensione infinita.
+(ii) I valori certificati, come ipotesi numeriche: K ≤ 1,79 (o L ≤ h) al β del nodo; e(4) ≤ 0,0615 sulla banda
+[1,6; 1,80725] (ponte in β di tail-t25 §1, punti FB, OSA8); A⁺ = 1,062663749055 ≥ e^{e(2)} a β = 17/10 (intervalli FB
+H2–H5, Lemma M, binary64); e(s) ≤ x e i numeri A₁, A₂, `hnum` nelle forme generali. (iii) Il rafforzamento del
+numeratore Z₄₄₂ ≤ P₄₄₂ + 2O² + Q² (argomento dei twist) e la catena n = 2 (Z₄₄₂ ≤ (U₀²+U₁²)/2, Z₄₄₄ ≥ μ⁴) non sono in
+Lean: entrano solo tramite A⁺. (iv) Per CP′ servono (P3\*) a **tutti** i nodi k ≥ k₀ (infiniti) e (B_K); i punti
+certificati sono finiti e puntuali: Lean dà l'ingresso nodo per nodo, non la semiretta. S4 per la legge dell'area.
+**Verifica:** `cd lean-pilot && export PATH=$HOME/.elan/bin:$PATH && LEAN_NUM_THREADS=4 lake build`; `grep -c sorry` dà 0
+sui tre file. Tempi (portatile, 4 thread, con un altro agente attivo): `lake env lean` SeedSpectral 2,2–3,9 s (3,3 GB RSS,
+433 righe), SeedCriteria 2,2–3,5 s (3,3 GB, 463 righe), SeedToCP 1,5–4,7 s (3,3 GB, 349 righe); `lake build` dopo aver
+cancellato i tre moduli: «Built LeanPilot.SeedSpectral (3.8s)», «SeedCriteria (3.0s)», «SeedToCP (4.2s)», totale 13 s,
+picco 3,3 GB. Restano solo avvisi di stile.
+
 ## Che cosa resta fuori
 - Pezzo 1: il caso complesso hermitiano (qui solo reale simmetrico, che è il caso del nucleo di trasferimento reale);
   la versione in dimensione infinita (operatori di classe traccia su L² della fetta);
@@ -634,6 +762,134 @@ of `area-law-band*/`, `full-band/`) is the hypothesis `Seed.he`; the table of β
 of `AreaLaw.lean` print only `[propext, Classical.choice, Quot.sound]`; no `sorry`.
 Times (laptop, `lake env lean`, 4 threads): AreaLawScalar 2.8 s (2.9 GB RSS, 497 lines), AreaLawModel 2.3 s (2.9 GB, 514 lines),
 AreaLaw 8.4 s (3.4 GB, 610 lines); full `lake build` (recompiling the three files) 14 s, peak 3.4 GB.
+
+### 11. `LeanPilot/ContinuumCP.lean`, `ContinuumGap.lean` — Theorems CP and CP′ towards the continuum, logical part (14 Dec 2026)
+Sources: `continuum-push/README.md` §4.2 (Theorem CP), `monotonicity-M/README.md` §2.1–§2.3 (Theorem CP′, minimal form),
+with the corrections of the referee `review-monotonicity-M/README.md` §1–§2 ("CP′ confirmed with corrections").
+**No `sorry`**, axioms only `propext`, `Classical.choice`, `Quot.sound` (`#print axioms` on 32 statements at the end of the
+two files). Label: **[D, verified by Lean]** for the implications; everything physical remains a **hypothesis** (below).
+Existing files are untouched.
+
+**Statement in words.** Ray N/β = t\*: sides N₀ < N₁ < … with N_{k+1} ≤ ρN_k, nodes β_k = N_k/t\*. If δ(N_k³; β_k) ≤ η
+from node k₀ on (P3\*) and (B_K) holds — β·N³·(e_N − e_∞) ≤ K, K ≥ 0, on every window [β_k, β_{k+1}] — then for **every**
+β ≥ β_{k₀} there is a cube N with t\* ≤ N/β ≤ ρt\* and δ(N³; β) ≤ η + 3K·log(N_{k+1}/N_k) ≤ η′ := η + 3K·log ρ. The error
+is that of one step (one cube, one window: it is not summed). If η′ < 1/160: Δ(N; β) ≤ 8η′ < 1/20, gap on every square
+slice M ≥ N with **m/g² > 0.018/(4ρt\*)** (constant proved in Lean, row 0.055 of §7), or m/g² > 0.70/(4ρt\*) if
+η′ ≤ 0.003875 (row 0.031 of §6); with the article's row Δ ≤ 1/20 ⇒ n₀m > 0.306, **taken as a hypothesis**, the constant
+is 0.306/(4ρt\*) as in CP. Area law on the **same** cube, under S4: ν ≤ (103.2η′)^{RT/(2N²)} and
+σ/g⁴ ≥ log(1/(103.2η′))/(32ρ²t\*²) ≥ 0.0137/(ρt\*)².
+
+| Lean | Statement |
+|---|---|
+| `step_bound` | integration step of CP′: f continuous on [a,b], right derivative f′, −x f′(x) ≤ 3K ⇒ f(x) ≤ f(b) + 3K log(b/x) (no Lebesgue integral: `image_le_of_deriv_right_le_deriv_boundary`) |
+| `Ray`, `Ray.cover`, `Ray.window_phys`, `Ray.ray_cover` | the ray; every β ≥ β_{k₀} is the node β_{k₀} or lies in exactly one window (β_k, β_{k+1}], where t\* ≤ N_{k+1}/β ≤ ρt\*; ρ > 1 is derived |
+| `Ray.window_of_err` | CP with per-window error err_k and margin η + err_k ≤ η′ (referee's general form: it suffices that max(δ_k(β) − δ_k(β_k)) fits the margin) |
+| `Ray.CP_monotone` | Theorem CP with (M_δ) (δ(N_{k+1}³; ·) non-decreasing on the window) |
+| `Ray.CP_minimal`, `S_of_sublevel`, `Ray.CP_sublevel` | minimal form (S_η); follows if the sublevel set {β : δ ≤ η} is an interval (`OrdConnected`) containing 0 |
+| `Ray.BK`, `Ray.BK.step` | (B_K) in right-derivative form; per-step error δ(β) ≤ δ(β_{k+1}) + 3K log(N_{k+1}/N_k) |
+| `Ray.CPprime`, `Ray.CPprime_ρ`, `Ray.CPprime_tail` | Theorem CP′; uniform margin η + 3K log ρ; margin only from an index k₁ on (tail) |
+| `Casimir`, `Casimir.toBK` | (B_K) in physical form: δ = F_N − N³P, F_N′ = 3N³(1 − e_N), P′₊ = 3(1 − e_∞), β N³(e_N − e_∞) ≤ K ⇒ `BK` |
+| `Ray.consecutive`, `consecutive_err_le`, `err_tendsto_zero` | all integers N_k = n₀ + k, ρ = (n₀+1)/n₀: 3K log((N+1)/N) ≤ 3K/N → 0 |
+| `CPprime_consecutive` | explicit tail index: N_{k₁} > 3K/(η′ − η) (strict) ⇒ conclusion for every β ≥ β_{k₁} |
+| `one_cutoff` | variant "one cutoff decides": y_{k+1} ≤ y_k + ε_k, Σε_k < ∞, y_{k₁} + Σ_{k≥k₁} ε_k < c ⇒ y_k < c for k ≥ k₁ |
+| `GaugeFamily`, `GaugeFamily.δ`, `GaugeFamily.Δc_le` | for each β a `TransferModel` + linear lower bound; δ is the excess of the `AreaModel` of §8 (pressure defined as a limit); Δ(N) ≤ 8δ(N³) |
+| `GapRow`, `gapRow055`, `gapRow031` | row of the gap table: Δ(n₀) ≤ s ⇒ n₀m > c; proved (0.055; 0.018) and (0.031; 0.70) |
+| `phys_gap` | N m > c, N/β ≤ ρt\* ⇒ m/g² = βm/4 > c/(4ρt\*) (g² = 4/β) |
+| `CP_gap`, `CP_minimal_gap`, `CPprime_gap` | CP / minimal form / CP′ ⇒ cube in the window, Δ ≤ 8η′, gap uniform in M ≥ N (row (s,c) as a parameter) |
+| `CPprime_gap_018`, `CPprime_gap_070`, `CPprime_gap_paper` | instances: 0.018/(4ρt\*) (complete), 0.70/(4ρt\*) (η′ ≤ 0.003875), 0.306/(4ρt\*) (hypothesis `GapRow (1/20) 0.306`) |
+| `P_eq`, `δ_eq` | the pressure of the `TwistModel` (inf F/\|box\|) equals that of the `AreaModel` (iterated limit) when the F coincide |
+| `e_le_X`, `X_le_eight_δ`, `TwistFamily.e_le` | e(l) ≤ X(l) = Δ(l) ≤ 8δ(l³) (telescope identity with D2) |
+| `area_of_window`, `CPprime_area` | AL seed with x₀ = 8η′ ≤ 0.069, θ = 103.2η′ ⇒ 0 ≤ ν ≤ (103.2η′)^{RT/(2N²)} under S4 |
+| `tension_bound` | (β²/16)·log(1/(103.2η′))/(2N²) ≥ log(1/(103.2η′))/(32ρ²t\*²) ≥ 0.0137/(ρt\*)² for 0 < η′ < 1/160 |
+| `CPprime_gap_area` | **final statement**: for every β ≥ β_{k₀}, on the same cube N: window, Δ ≤ 8η′, m/g² > 0.018/(4ρt\*), area law (S4), σ/g⁴ ≥ 0.0137/(ρt\*)² |
+
+**Referee corrections incorporated.** (B_K) with K ≥ 0 finite and uniform over the windows (field `K_nonneg`);
+integration at fixed side N_{k+1} over a single window, no telescope across nodes; β ∈ (β_k, β_{k+1}] gives
+t\* ≤ N/β ≤ ρt\*; explicit margin η′ = η + 3K log ρ < 1/160, or margin only on a tail (`CPprime_tail`), tail index with
+strict inequality; the only telescope is the doubling one at fixed β (Δ ≤ 8δ from δ((2N)³) ≥ 0); minimal form via
+connected sublevel sets containing 0 (the global property is not needed).
+**Difference from the source (honest).** (a) The gap constant proved in Lean is 0.018/(4ρt\*), not 0.306/(4ρt\*): the
+row 0.050 → 0.306 of Lemma 3.3 (vertex orbits) is not formalized (§5–§7) and enters as the hypothesis
+`GapRow (1/20) 0.306`. (b) (B_K) is required **everywhere** on the window with the **right** derivative of P (not almost
+everywhere with P′): for P convex, continuous, with P′₊ right-continuous and e_N continuous, the two forms coincide
+[D by hand, not in Lean].
+
+**What remains a hypothesis.** (i) (P3\*) itself (the value δ(N_k³; β_k) ≤ η on the ray: it is statement (C) along a ray,
+open). (ii) (B_K) / (M_δ) / (S_η): conjectures (`monotonicity-M` §3–§4). (iii) Fields of `Casimir`: F_N differentiable
+with F_N′ = 3N³(1 − e_N), P continuous with right derivative 3(1 − e_∞), and δ = F_N − N³P consistent with the model's δ.
+(iv) Fields of `TransferModel` / `AreaModel` (finite dimension, reflection positivity, symmetry, ℓᵖ monotonicity, linear
+lower bound) and of `TwistModel` (S1–S3), as in §5, §8, §10; S4 and the limit point as in §10. (v) The scale g² = 4/β
+(3D SU(2) convention in lattice units) is a definition, not derived. No Haar measure or Gibbs limit is formalized.
+**Check:** `cd lean-pilot && export PATH=$HOME/.elan/bin:$PATH && LEAN_NUM_THREADS=4 lake build`; `grep -c sorry` gives 0.
+Times (laptop, 4 threads): `lake env lean` ContinuumCP 2.1 s (2.8 GB RSS, 493 lines), ContinuumGap 2.2 s
+(3.2 GB, 380 lines); `lake build` after deleting the two modules: "Built LeanPilot.ContinuumCP (1.7s)", "Built
+LeanPilot.ContinuumGap (1.8s)", total 5.3 s, peak 3.3 GB. Only style warnings remain (long lines, copyright, modules).
+
+### 12. `LeanPilot/SeedSpectral.lean`, `SeedCriteria.lean`, `SeedToCP.lean` — from certified seeds to Theorem CP′, spectral lemmas (14 Dec 2026)
+Sources: `osare-astra-6/README.md` §1–§2 (1.79 criterion and the "2s" ceiling), `review-continuum-dic14/README.md` §7 and
+`review-seed-v2/README.md` §2 (validity of U(L) for L < log 8/4 ≈ 0.52), `seed-certified/README.md` ("n=3, new deduction")
+with `review-seed-certified/README.md` §2.1–§2.2, `tail-t25/README.md` §2 with `review-tail-t25/README.md` §4,
+`osare-astra-5/README.md` §1 (from e(l) ≤ 0.05 to δ((4l)³)). **No `sorry`**, axioms only `propext`, `Classical.choice`,
+`Quot.sound` (`#print axioms` on 42 statements at the end of the three files). Label: **[D, verified by Lean]** for the
+implications and for the numerical constants listed; the certified values remain **hypotheses**. Existing files untouched.
+
+**Statement in words.** On a finite slice (real symmetric positive semidefinite matrix, λ₀ > 0) with
+a_t = Σ_{i≠0}(λ_i/λ₀)^t: (1) K = Z(m)⁴/Z(4m) ≤ 1.79 ⇒ e(2m) < 0.05, and more generally e ≤ 2s ≤ U(h) for every h ≥ L
+with e^{4h} < 8; (2) rank-two purity: e^{d(T,s)} ≤ A < 2 ⇒ a_s = 1/p₀ − 1 ≤ r(A) = 2/(1+√(2/A−1)) − 1, and
+d(T,n) ≤ 2 log(1 + r^{n/s}) for s ≤ n (real exponent); (3) in a `TransferModel` (same β): size change
+e(s) ≤ x ⇒ e(n) ≤ 2 log(1 + r(A₂)^{n/s}) and the step 2m → 3m with H = (A³⁶W(A)¹⁸W(B)⁹)^{1/16}; (4) e(l) ≤ 0.05 ⇒
+δ((4l)³) ≤ 1/560 (< 0.022/7 of OSA5, < 1/160): this is the entry (P3\*) of CP′ at the node N = 4l, and with (B_K) at all
+nodes k ≥ k₀ it gives the conclusions of `CPprime_gap_018` / `CPprime_gap_area` with η = 1/560.
+
+| Lean | Statement | Source |
+|---|---|---|
+| `sum_rpow_le_rpow_sum` | Σy_i^q ≤ (Σy_i)^q, y_i ≥ 0, real q ≥ 1 | review-tail-t25 §4 (ℓ^q ≤ ℓ¹) |
+| `trace_pow_mono` | a·log Tr T^{a′} ≤ a′·log Tr T^a (0 < a ≤ a′): monotonicity of the norms | seed-certified, review §2.2 item 3; review-tail-t25 §4 |
+| `transferModelOfTrace` | builds a `TransferModel` without the `mono` field, which becomes a theorem | §5, item (iii) of "what is left out" |
+| `s_le_defect`, `defect_le_two_s`, `two_s_sub_defect_le` | s ≤ e ≤ 2s, 2s − e ≤ (e^s − 1)² | OSA6 §1 |
+| `capSet`, `cap`, `U`, `capSet_cube`, `capSet_step`, `cap_le` | R ≤ K^{1/3} − 1; step a ← (K(1+a⁴))^{1/4} − 1 (polynomial form); U(h) = 2 log(1 + cap(e^{4h})²) | OSA6 §2; review-continuum-dic14 §7.2 |
+| `a_mem_capSet`, `defect_le_U` | Z(m)⁴ ≤ K′Z(4m), K′ < 8 ⇒ R ≤ 1 and (1+R)⁴ ≤ K′(1+R⁴); e(2m) ≤ 2s ≤ U(h) for every h ≥ L, h < log 8/4 | review-seed-v2 §2 |
+| `capSet_179`, `U_lt_of_179`, `defect_lt_of_ratio_179` | K ≤ 1.79 ⇒ R < 0.22 ⇒ R < 0.158 ⇒ e(2m) ≤ 2R² < 0.05; U(h) < 0.05 if e^{4h} ≤ 1.79 | OSA6 §2 |
+| `rr`, `purity_scalar`, `slice_purity` | A ≥ e^D, A < 2 ⇒ 1/p₀ ≤ 1 + r(A) | tail-t25 §2; seed-certified step 5 |
+| `defect_le_of_a` | a_s ≤ ρ, 0 < s ≤ n ⇒ d(T,n) ≤ 2 log(1 + ρ^{n/s}) | tail-t25 §2; seed-certified step 6 |
+| `TM.size_step` | e^{D(s;2s,v)} ≤ A < 2 ⇒ D(s;2n,v) ≤ 2q log(1 + r(A)), q = n/s | tail-t25 §2 |
+| `TM.size_change` | e(s) ≤ x, A₁ ≥ (1+r(eˣ))^{2q}, A₂ ≥ (1+r(A₁))^{2q}, all < 2 ⇒ e(n) ≤ 2 log(1 + r(A₂)^q) | tail-t25 §2; review-tail-t25 §4 |
+| `TM.D266_le` | D(2m;6m,6m) ≤ (9/4)e(2m) + (9/8)D(4m;4m,4m) + (9/16)D(4m;4m,8m) (monotonicity + F₄₈₈ = 4F₄₄₄ − 2D − D′) | review-seed-certified §2.2 items 3–4 |
+| `TM.Wf`, `TM.F_log_eq`, `TM.Hn3`, `TM.Hn3_pow` | W(A) = [1−(A−1)²/2]⁻¹ = e^{F(log A)}; H¹⁶ = A³⁶W(A)¹⁸W(B)⁹ | seed-certified; OSA5 §1 |
+| `TM.step_three_halves` | A ≥ e^{e(2m)}, A, B < 1+√2, H < 2 ⇒ e^{D(4m;4m,4m)} ≤ W(A), e^{D(2m;4m,8m)} ≤ B, e^{D(4m;4m,8m)} ≤ W(B), e^{D(2m;6m,6m)} ≤ H, e(3m) ≤ 2 log(1 + r(H)^{3/2}) | seed-certified; review §2.1–§2.2 |
+| `step_of_bounds`, `step_005`, `step_0028`, `iterate_0028` | tight three-step map with rational bounds on F: e ≤ 0.05 ⇒ e(2l) ≤ 0.0271906; e ≤ 0.028 invariant with Δ(2m) ≤ 0.0125 | OSA5 §1 (through `three_step_map`, §5) |
+| `δ_le_of_Δc` | Δ(2^j N) ≤ D for all j ⇒ δ(N³) ≤ D/7 (telescope Δ = 8δ(N) − δ(2N) and Lemma A for the remainder) | OSA5 §1; tail-t25 §3 |
+| `δ_le_of_e` | e(l) ≤ 0.05 ⇒ δ((4l)³) ≤ 1/560 | OSA5 §1 (q = 4) |
+| `Kratio`, `Kratio_eq`, `e_lt_of_Kratio`, `e_le_U` | K = exp(4B(m,4m,4m) − B(4m,4m,4m)) = Z(m)⁴/Z(4m); K ≤ 1.79 ⇒ e(2m) < 0.05; U(h) version | OSA6 §2 |
+| `P3_of_e`, `P3_of_Kratio`, `P3_node` | e(l;β) ≤ 0.05 ⇒ δ((4l)³;β) ≤ 1/560; K ≤ 1.79 ⇒ δ((8m)³;β) ≤ 1/560; same at the node N_k = 4l | entry of CP′ (§11) |
+| `P3_of_size_change`, `P3_of_three_halves` | the two routes with the final number as hypothesis `hnum` | tail-t25 §2; seed-certified |
+| `e5_of_e4`, `P3_of_e4_tail` | **certified instance**: e(4) ≤ 0.0615 ⇒ e(5) ≤ 0.04974 ⇒ δ(20³) ≤ 1/560 (all constants in Lean) | tail-t25 §2, row 2 |
+| `e3_of_A`, `P3_of_A_seed` | **certified instance**: A⁺ = 1.062663749055 ≥ e^{e(2)} ⇒ e(3) ≤ 0.042955 ⇒ δ(12³) ≤ 1/560 | seed-certified, row n = 3, β = 17/10 |
+| `CPprime_gap_of_seeds`, `CPprime_gap_of_Kratio`, `CPprime_gap_area_of_seeds` | seeds at every node k ≥ k₀ (N_k = 4l_k, resp. 8m_k), (B_K), 1/560 + 3K log ρ < 1/160 ⇒ CP′: gap m/g² > 0.018/(4ρt\*) and, under S4, area law on the same cube | §11 |
+
+**Remarks.** (a) The OSA5 step is derived from the tight three-step map already formalized (§5): with z = e(l),
+B = A²W(A) ↔ 2z + F(z), C = B²W(B) ↔ 4z + 2a + b, the weights 4, 2, 1 are those of W(A)⁴W(B)²W(C). The bound
+1/560 ≈ 0.00179 is tighter than 0.022/7 ≈ 0.00314 because the invariant used is e ≤ 0.028, Δ ≤ 0.0125 [D, verified by
+Lean]. (b) The two instances reproduce the numbers of the sources: 0.04974 (tail-t25 table, 0.049738911041 exact in
+review-tail-t25) and 0.042955 ≥ 0.042954394972 (`certificate.txt`). (c) In CP′ the parameter is
+t\* = N_k/β_k = 4l_k/β_k, i.e. **t\* = 4t** relative to the seed ray (review-seed-v2 §3). (d) The normalization c₀ cancels
+in K (volumes 4·16m³ = 64m³) and in e; what remains is the hypothesis that log Ẑ is the `B` of a `TransferModel`
+(as in §9 (iii)).
+
+**What remains a hypothesis.** (i) The model: finite-dimensional slices, Z(t,a,b) = Tr T_{a,b}^t with T symmetric PSD in
+**every** direction (reflection positivity), permutation symmetry of the sides, linear lower bound (for δ): the fields of
+`TransferModel` / `GaugeFamily` (§5, §8, §11). No Haar measure, no infinite dimension. (ii) The certified values, as
+numerical hypotheses: K ≤ 1.79 (or L ≤ h) at the β of the node; e(4) ≤ 0.0615 on the band [1.6, 1.80725] (β bridge of
+tail-t25 §1, FB points, OSA8); A⁺ = 1.062663749055 ≥ e^{e(2)} at β = 17/10 (FB intervals H2–H5, Lemma M, binary64);
+e(s) ≤ x and the numbers A₁, A₂, `hnum` in the general forms. (iii) The strengthened numerator Z₄₄₂ ≤ P₄₄₂ + 2O² + Q²
+(twist argument) and the n = 2 chain (Z₄₄₂ ≤ (U₀²+U₁²)/2, Z₄₄₄ ≥ μ⁴) are not in Lean: they enter only through A⁺.
+(iv) CP′ needs (P3\*) at **all** nodes k ≥ k₀ (infinitely many) and (B_K); the certified points are finitely many and
+pointwise: Lean gives the entry node by node, not the ray. S4 for the area law.
+**Check:** `cd lean-pilot && export PATH=$HOME/.elan/bin:$PATH && LEAN_NUM_THREADS=4 lake build`; `grep -c sorry` gives 0
+on the three files. Times (laptop, 4 threads, with another agent running): `lake env lean` SeedSpectral 2.2–3.9 s (3.3 GB
+RSS, 433 lines), SeedCriteria 2.2–3.5 s (3.3 GB, 463 lines), SeedToCP 1.5–4.7 s (3.3 GB, 349 lines); `lake build` after
+deleting the three modules: "Built LeanPilot.SeedSpectral (3.8s)", "SeedCriteria (3.0s)", "SeedToCP (4.2s)", total 13 s,
+peak 3.3 GB. Only style warnings remain.
 
 ## What is left out
 - Piece 1: the complex Hermitian case (here only real symmetric, the case of a real transfer kernel); the

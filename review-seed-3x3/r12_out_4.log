@@ -1,0 +1,13 @@
+progress 1 False 40 CacheInfo(hits=852, misses=4617, maxsize=120000, currsize=4617) 4.2
+progress 1 False 100 CacheInfo(hits=30742, misses=38484, maxsize=120000, currsize=38484) 30.1
+progress 1 False 160 CacheInfo(hits=68632, misses=64670, maxsize=120000, currsize=64670) 56.7
+progress 1 False 220 CacheInfo(hits=102446, misses=89976, maxsize=120000, currsize=89976) 86.2
+progress 1 False 280 CacheInfo(hits=152940, misses=117949, maxsize=120000, currsize=117949) 124.9
+progress 1 False 340 CacheInfo(hits=201500, misses=144540, maxsize=120000, currsize=120000) 161.7
+progress 1 False 400 CacheInfo(hits=250893, misses=183170, maxsize=120000, currsize=120000) 213.7
+progress 1 False 460 CacheInfo(hits=331479, misses=218344, maxsize=120000, currsize=120000) 267.1
+progress 1 False 520 CacheInfo(hits=390867, misses=251926, maxsize=120000, currsize=120000) 316.8
+progress 1 False 580 CacheInfo(hits=448871, misses=290688, maxsize=120000, currsize=120000) 367.1
+progress 1 False 640 CacheInfo(hits=505886, misses=330230, maxsize=120000, currsize=120000) 420.4
+progress 1 False 700 CacheInfo(hits=566141, misses=370162, maxsize=120000, currsize=120000) 473.0
+progress 1 False 760 CacheInfo(hits=627762, misses=408704, maxsize=120000, currsize=120000) 524.8

@@ -1,0 +1,2 @@
+progress 0 False 20 CacheInfo(hits=18, misses=201, maxsize=120000, currsize=201) 0.2
+progress 1 False 20 CacheInfo(hits=18, misses=201, maxsize=120000, currsize=201) 0.2

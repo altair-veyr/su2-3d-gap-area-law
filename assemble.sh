@@ -29,6 +29,17 @@ copy lemma-M lemma-M --exclude 'out/*.log' --exclude 'out/*.txt' --exclude 'out/
 copy full-band-corrected full-band-corrected
 # Area law
 for d in bh-foundation area-law-band area-law-band-opus review-bh-foundation review-area-law-band; do copy $d $d; done
+# Version 1.1: certified seeds at fixed physical size (each with its referee folder). Symlinks (.venv, full-band-corrected) are not copied.
+for d in seed-certified review-seed-certified seed-certified-t22 review-seed-certified-t22 tail-t25 review-tail-t25; do
+    copy $d $d --exclude rerun/cache
+done
+# Small data inputs read by scenarios.py / factor_check.py / cost.py (only these files of coverage-map, osare-astra-6, ff-budget, seed-up)
+copy coverage-map coverage-map --include=map7_deltas.json --include=out4_flux_energies_n4.csv --include=out4_flux_energies_n6.csv --exclude='*'
+copy osare-astra-6 osare-astra-6 --include=plaquettes.json --exclude='*'
+copy ff-budget/out ff-budget/out
+copy seed-up/out seed-up/out --include=ffc_summary.json --exclude='*'
+copy seed-3x3 seed-3x3 --exclude '*.partial' --exclude '*.pkl'
+copy review-seed-3x3 review-seed-3x3 --exclude .venv --exclude full-band-corrected --exclude '*.partial'
 # Lean (sources only)
 copy lean-pilot lean-pilot --exclude .github --exclude build
 # Reviews of the new components

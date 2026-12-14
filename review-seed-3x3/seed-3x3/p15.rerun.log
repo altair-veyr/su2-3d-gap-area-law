@@ -1,0 +1,20 @@
+progress 0 False 0 CacheInfo(hits=0, misses=1, maxsize=120000, currsize=1) 0.2
+progress 0 False 20 CacheInfo(hits=713, misses=1856, maxsize=120000, currsize=1856) 1.0
+progress 0 False 40 CacheInfo(hits=2091, misses=4186, maxsize=120000, currsize=4186) 2.1
+progress 0 False 60 CacheInfo(hits=4018, misses=6404, maxsize=120000, currsize=6404) 3.2
+progress 0 False 80 CacheInfo(hits=6717, misses=8834, maxsize=120000, currsize=8834) 4.5
+progress 0 False 100 CacheInfo(hits=9520, misses=11238, maxsize=120000, currsize=11238) 5.8
+progress 0 False 120 CacheInfo(hits=12577, misses=13615, maxsize=120000, currsize=13615) 7.0
+progress 0 False 140 CacheInfo(hits=15413, misses=15916, maxsize=120000, currsize=15916) 8.2
+progress 0 True 0 CacheInfo(hits=0, misses=1, maxsize=120000, currsize=1) 9.0
+{'mu': '[1.06228408159931, 1.06228408159935]', 'tail_hi': 0.00010079732775294073, 'var_hi': 0.0016045031308908888, 'nu_hi': 0.16436134762204888, 'lambdaN_hi': 1.0640709871650191, 'Z_lo': 1.4369575590898787, 'Z_hi': 1.4515420132497232, 'excitedN_hi': 1.9715062612722255e-05}
+progress 1 False 0 CacheInfo(hits=0, misses=1, maxsize=120000, currsize=1) 9.2
+progress 1 False 20 CacheInfo(hits=713, misses=1856, maxsize=120000, currsize=1856) 10.0
+progress 1 False 40 CacheInfo(hits=2091, misses=4186, maxsize=120000, currsize=4186) 11.0
+progress 1 False 60 CacheInfo(hits=4018, misses=6404, maxsize=120000, currsize=6404) 12.1
+progress 1 False 80 CacheInfo(hits=6717, misses=8834, maxsize=120000, currsize=8834) 13.3
+progress 1 False 100 CacheInfo(hits=9520, misses=11238, maxsize=120000, currsize=11238) 14.6
+progress 1 False 120 CacheInfo(hits=12577, misses=13615, maxsize=120000, currsize=13615) 15.9
+progress 1 False 140 CacheInfo(hits=15413, misses=15916, maxsize=120000, currsize=15916) 17.1
+progress 1 True 0 CacheInfo(hits=0, misses=1, maxsize=120000, currsize=1) 18.0
+{'mu': '[1.06210087015203, 1.06210087015206]', 'tail_hi': 9.901440824179323e-05, 'var_hi': 0.0015944795184188456, 'nu_hi': 0.16554112550582237, 'lambdaN_hi': 1.0638793121665924, 'Z_lo': 1.4354712132564582, 'Z_hi': 1.4499747759136963, 'excitedN_hi': 2.0579528563848334e-05}

@@ -1,0 +1,11 @@
+progress 0 False 0 CacheInfo(hits=0, misses=1, maxsize=120000, currsize=1) 1.2
+progress 0 False 20 CacheInfo(hits=3019, misses=5060, maxsize=120000, currsize=5060) 4.5
+progress 0 True 0 CacheInfo(hits=0, misses=1, maxsize=120000, currsize=1) 11.7
+progress 0 True 20 CacheInfo(hits=3019, misses=5060, maxsize=120000, currsize=5060) 15.6
+{'mu': '[1.28519200514144, 1.28519200514148]', 'tail_hi': 0.004185992869980658, 'var_hi': 0.008995498016684646, 'nu_hi': 0.5980852882806755, 'lambdaN_hi': 1.298283855062234, 'Z_lo': 4.506118315156061, 'Z_hi': 4.834534400632678, 'excitedN_hi': 0.04576976878735994}
+progress 1 False 0 CacheInfo(hits=0, misses=1, maxsize=120000, currsize=1) 25.2
+progress 1 False 20 CacheInfo(hits=3019, misses=5060, maxsize=120000, currsize=5060) 28.2
+progress 1 True 0 CacheInfo(hits=0, misses=1, maxsize=120000, currsize=1) 35.3
+progress 1 True 20 CacheInfo(hits=3019, misses=5060, maxsize=120000, currsize=5060) 39.1
+{'mu': '[1.28256379180462, 1.28256379180466]', 'tail_hi': 0.003926207061399037, 'var_hi': 0.0085638669502508, 'nu_hi': 0.6037007719798029, 'lambdaN_hi': 1.2951788064691179, 'Z_lo': 4.451110234177257, 'Z_hi': 4.768865248776768, 'excitedN_hi': 0.048409476614796436}
+{'beta': '2', 'N': 11, 'P': 8, 'R': 12, 'orbits': 817, 'states': 7213, 'S2N_hi': 2.009424502137264, 'eta_hi': 2.34560325922508e-07, '0': {'mu': '[1.28519200514144, 1.28519200514148]', 'tail_hi': 0.004185992869980658, 'var_hi': 0.008995498016684646, 'nu_hi': 0.5980852882806755, 'lambdaN_hi': 1.298283855062234, 'Z_lo': 4.506118315156061, 'Z_hi': 4.834534400632678, 'excitedN_hi': 0.04576976878735994}, '1': {'mu': '[1.28256379180462, 1.28256379180466]', 'tail_hi': 0.003926207061399037, 'var_hi': 0.0085638669502508, 'nu_hi': 0.6037007719798029, 'lambdaN_hi': 1.2951788064691179, 'Z_lo': 4.451110234177257, 'Z_hi': 4.768865248776768, 'excitedN_hi': 0.048409476614796436}, 'seconds': 48.588857056999586, 'rss': 58440}

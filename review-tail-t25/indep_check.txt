@@ -1,0 +1,73 @@
+== 0. inputs
+23 cells contiguous on [8/5, 9/5] : 23 cells, max FF_upper = 561105097/12500000000 (<= 0.04489: True)
+FF_upper(9/5) = 20214956847/500000000000  <= 0.04043: True
+  beta=7/4 source: Lemma M traces / Rayleigh / purity; Z444 mask0 = ['2.576216980300221', '2.643052326790580']
+  beta=9/5 source: Lemma M traces / Rayleigh / purity; Z444 mask0 = ['2.956334078781296', '3.059422925838841']
+  beta=37/20 source: archived CFB/E10; Z444 mask0 = ['3.437756707720485', '3.607677687559315']
+== 1. bridge in beta
+B_444 <= sqrt(1.186540456843) = 1.089284378;  B_444 <= 1.09: True
+B_488 <= 1.4366281249315  ; claimed 1.436628124932 is an upper bound: True
+e(4; 1.8 +- 0.00725) <= 0.061339620728781; <= 0.061339620729: True; <= 0.0615: True
+[numerical] largest h with bound <= 0.0615: 0.007266
+toy test of F(b+h)+F(b-h)-2F(b) <= 2(h/a)^2(B-1) on random discrete laws (numerical): max(lhs - rhs) = -2.331e-11 (must be <= 0)
+== 2. size change (s -> n), exact certificate chain
+beta 1.6-1.80     s=4 n=5 x=0.04489: e(n) <= 0.032623723888  (claimed 0.032624: True; A0,A1,A2 = 1.045913, 1.058414, 1.074690); [numerical] sup x for e(n)<0.05: 0.061738
+beta 1.6-1.80725  s=4 n=5 x=0.0615 : e(n) <= 0.049738911041  (claimed 0.049740: True; A0,A1,A2 = 1.063430, 1.081268, 1.104880); [numerical] sup x for e(n)<0.05: 0.061738
+beta 2            s=3 n=5 x=0.067  : e(n) <= 0.049330471062  (claimed 0.049331: True; A0,A1,A2 = 1.069295, 1.120384, 1.215947); [numerical] sup x for e(n)<0.05: 0.067463
+beta 2.4          s=3 n=6 x=0.064  : e(n) <= 0.049917742817  (claimed 0.049918: True; A0,A1,A2 = 1.066092, 1.139042, 1.310112); [numerical] sup x for e(n)<0.05: 0.064042
+beta 2.8          s=3 n=7 x=0.058  : e(n) <= 0.049657167028  (claimed 0.049658: True; A0,A1,A2 = 1.059715, 1.147306, 1.395705); [numerical] sup x for e(n)<0.05: 0.058128
+beta 3.2          s=3 n=8 x=0.051  : e(n) <= 0.047447849546  (claimed 0.047449: True; A0,A1,A2 = 1.052323, 1.147777, 1.465532); [numerical] sup x for e(n)<0.05: 0.051706
+beta 3.2          s=4 n=8 x=0.064  : e(n) <= 0.049917742817  (claimed 0.049918: True; A0,A1,A2 = 1.066092, 1.139042, 1.310112); [numerical] sup x for e(n)<0.05: 0.064042
+spectral lemmas of Sec. 2, random probability vectors (numerical): max(1/p0-(1+r)) = 4.44e-15, max(e_n - 2log(1+r^q)) = 3.75e-16 (both must be <= 0)
+== 3. purity step, tail and K
+e(8) <= W(C)-1 = 0.045668689257; claimed 0.045668689257 >= : True
+invariance at 1+1e-20: W(C)-1 = 8.000e-40 (<=1e-20: True), Delta <= 1.400e-39 (<=2e-39: True)
+L = 512: delta_L <= 3.169412e-26 (claimed 3.17e-26: True)
+N = 640: delta <= 6.190258e-26 (claimed 6.20e-26: True); K = 0.000167 valid: True
+delta_4 <= 0.013961907 (claimed 0.013962: True); K at N=5: 52.779 valid: True
+[cert, from inputs] node (4, 1.6): Delta_4 <= 453063243/100000000000, delta_4(1.6) <= 0.000566566; delta_5(1.6) <= (5/4)^3 delta_4 = 0.001106574  (1/160 = 0.00625)
+-- global bound on [1.6,3]
+log c0(1.6) >= 0.304548993 >= 0.3: True
+(log c0)'(12) <= 0.877849129 < 0.88: True
+N=5: K_N = 195.0000
+N=6: K_N = 402.1920
+N=7: K_N = 742.2520
+N=8: K_N = 1183.6800
+threshold K < 1/(480 log 5/4) in [0.009336292, 0.009336292]; with eta = 0.022/7 (OSA5): K < 0.004641
+ratio K_5/thr = 2.089e+04, K_8/thr = 1.268e+05
+== 4. which rays (t = n/beta for e-seeds; t' = q n/beta for P3* via OSA5, q=4 if x<=0.05, 16 if x<=0.069)
+e(4) cells     n=4 beta in [1.6,1.8]: t in [2.2222, 2.5000];  P3* size 16: t' in [8.889, 10.000]
+e(4) bridge    n=4 beta in [1.6,1.80725]: t in [2.2133, 2.5000];  P3* size 64: t' in [35.413, 40.000]
+e(5) transfer  n=5 beta in [1.6,1.80725]: t in [2.7666, 3.1250];  P3* size 20: t' in [11.067, 12.500]
+e(8) purity    n=8 beta in [1.6,1.80725]: t in [4.4266, 5.0000];  P3* size 32: t' in [17.706, 20.000]
+ray t*=5/2: nodes (N=3, beta=1.2000), (N=4, beta=1.6000 *), (N=5, beta=2.0000), (N=6, beta=2.4000), (N=7, beta=2.8000), (N=8, beta=3.2000)   (* = inside the certified band)
+ray t*=20/9: nodes (N=3, beta=1.3500), (N=4, beta=1.8000 *), (N=5, beta=2.2500), (N=6, beta=2.7000), (N=7, beta=3.1500), (N=8, beta=3.6000)   (* = inside the certified band)
+== 5. exploratory: corrected OSA8 e(4) bound at the archive points 1.85 and 1.90
+beta=1.80: FF=0.040430 e(4) <= 0.012309598 -> e(5) <= 0.006141656
+beta=1.85: FF=0.103901 e(4) <= 0.036940101 -> e(5) <= 0.025235633
+beta=1.90: FF=0.236666 e(4) <= 0.098366717
+== 6. CP' conclusion in delta form on the cells: delta(5^3) <= (125/64) delta_4 < 1/160 ?
+cell     8/5-161/100 Delta_4 <= 0.007738  delta_5 <= 0.001916  < 1/160: True
+cell 161/100-81/50   Delta_4 <= 0.008608  delta_5 <= 0.002134  < 1/160: True
+cell   81/50-163/100 Delta_4 <= 0.009517  delta_5 <= 0.002364  < 1/160: True
+cell 163/100-41/25   Delta_4 <= 0.010586  delta_5 <= 0.002634  < 1/160: True
+cell   41/25-33/20   Delta_4 <= 0.011014  delta_5 <= 0.002743  < 1/160: True
+cell   33/20-83/50   Delta_4 <= 0.012707  delta_5 <= 0.003175  < 1/160: True
+cell   83/50-167/100 Delta_4 <= 0.014224  delta_5 <= 0.003565  < 1/160: True
+cell 167/100-42/25   Delta_4 <= 0.015900  delta_5 <= 0.003998  < 1/160: True
+cell   42/25-169/100 Delta_4 <= 0.017634  delta_5 <= 0.004449  < 1/160: True
+cell 169/100-17/10   Delta_4 <= 0.018273  delta_5 <= 0.004616  < 1/160: True
+cell   17/10-171/100 Delta_4 <= 0.021241  delta_5 <= 0.005398  < 1/160: True
+cell 171/100-43/25   Delta_4 <= 0.023939  delta_5 <= 0.006118  < 1/160: True
+cell   43/25-173/100 Delta_4 <= 0.026881  delta_5 <= 0.006913  < 1/160: False
+cell 173/100-87/50   Delta_4 <= 0.029857  delta_5 <= 0.007729  < 1/160: False
+cell   87/50-7/4     Delta_4 <= 0.030952  delta_5 <= 0.008032  < 1/160: False
+cell     7/4-44/25   Delta_4 <= 0.030244  delta_5 <= 0.007836  < 1/160: False
+cell   44/25-177/100 Delta_4 <= 0.034084  delta_5 <= 0.008909  < 1/160: False
+cell 177/100-71/40   Delta_4 <= 0.035782  delta_5 <= 0.009391  < 1/160: False
+cell   71/40-89/50   Delta_4 <= 0.037857  delta_5 <= 0.009985  < 1/160: False
+cell   89/50-357/200 Delta_4 <= 0.040027  delta_5 <= 0.010614  < 1/160: False
+cell 357/200-179/100 Delta_4 <= 0.042367  delta_5 <= 0.011302  < 1/160: False
+cell 179/100-359/200 Delta_4 <= 0.044888  delta_5 <= 0.012055  < 1/160: False
+cell 359/200-9/5     Delta_4 <= 0.044549  delta_5 <= 0.011953  < 1/160: False
+delta_5 < 1/160 contiguously on [8/5, 43/25]

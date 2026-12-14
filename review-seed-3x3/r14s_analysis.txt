@@ -1,0 +1,6 @@
+m=0 E=10: sampled 12/120 orbits, shell content estimate 0.005114 +- 0.002923 (1 sigma, sampling only)
+m=0 E=12: sampled 66/663 orbits, shell content estimate 0.002199 +- 0.001069 (1 sigma, sampling only)
+m=0 E=14: sampled 286/2858 orbits, shell content estimate 0.000172 +- 0.000052 (1 sigma, sampling only)
+m=1 E=10: sampled 6/120 orbits, shell content estimate 0.008365 +- 0.005391 (1 sigma, sampling only)
+m=1 E=12: sampled 33/663 orbits, shell content estimate 0.000825 +- 0.000405 (1 sigma, sampling only)
+m=1 E=14: sampled 143/2858 orbits, shell content estimate 0.000171 +- 0.000066 (1 sigma, sampling only)

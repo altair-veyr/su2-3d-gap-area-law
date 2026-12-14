@@ -1,0 +1,10 @@
+progress 0 False 20 CacheInfo(hits=18, misses=201, maxsize=120000, currsize=201) 0.2
+progress 1 False 20 CacheInfo(hits=18, misses=201, maxsize=120000, currsize=201) 0.2
+progress 0 False 0 CacheInfo(hits=0, misses=1, maxsize=120000, currsize=1) 0.1
+progress 0 True 0 CacheInfo(hits=0, misses=1, maxsize=120000, currsize=1) 0.1
+{'mu': '[1.24305315143387, 1.24305315143391]', 'tail_hi': 0.12265535316114856, 'var_hi': 0.17434934544000227, 'nu_hi': 0.6813540671688791, 'lambdaN_hi': 1.5534495012306053, 'Z_lo': 3.689204186088386, 'Z_hi': 14.153680231999806, 'excitedN_hi': 0.10005461289230014}
+progress 1 False 0 CacheInfo(hits=0, misses=1, maxsize=120000, currsize=1) 0.1
+progress 1 True 0 CacheInfo(hits=0, misses=1, maxsize=120000, currsize=1) 0.1
+{'mu': '[1.24124179453983, 1.24124179453987]', 'tail_hi': 0.11624878126752243, 'var_hi': 0.16691885774879991, 'nu_hi': 0.6846483109048062, 'lambdaN_hi': 1.5411354559939616, 'Z_lo': 3.6570663709475695, 'Z_hi': 13.501314568668674, 'excitedN_hi': 0.1029924160753891}
+<project root>/seed-3x3/smoke/ref.json ray6.json H [117.136893885182, 117.136893885183] e3 [3.463749136166, 3.463749136167] passes False e3_floor_for_this_mu [-0.858716769358, -0.858716769357]
+Shards, resume and merge reproduce direct P4 R8 for both signs

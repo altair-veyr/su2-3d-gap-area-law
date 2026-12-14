@@ -1,0 +1,8 @@
+progress 0 False 0 CacheInfo(hits=0, misses=1, maxsize=120000, currsize=1) 0.1
+progress 0 False 20 CacheInfo(hits=75, misses=344, maxsize=120000, currsize=344) 0.2
+progress 0 True 0 CacheInfo(hits=0, misses=1, maxsize=120000, currsize=1) 0.3
+{'mu': '[1.24305315143387, 1.24305315143391]', 'tail_hi': 0.12265535316114856, 'var_hi': 0.17434934544000227, 'nu_hi': 0.6813540671688791, 'lambdaN_hi': 1.5534495012306053, 'Z_lo': 3.689204186088386, 'Z_hi': 14.153680231999806, 'excitedN_hi': 0.10005461289230014}
+progress 1 False 0 CacheInfo(hits=0, misses=1, maxsize=120000, currsize=1) 0.3
+progress 1 False 20 CacheInfo(hits=75, misses=344, maxsize=120000, currsize=344) 0.4
+progress 1 True 0 CacheInfo(hits=0, misses=1, maxsize=120000, currsize=1) 0.5
+{'mu': '[1.24124179453983, 1.24124179453987]', 'tail_hi': 0.11624878126752243, 'var_hi': 0.16691885774879991, 'nu_hi': 0.6846483109048062, 'lambdaN_hi': 1.5411354559939616, 'Z_lo': 3.6570663709475695, 'Z_hi': 13.501314568668674, 'excitedN_hi': 0.1029924160753891}

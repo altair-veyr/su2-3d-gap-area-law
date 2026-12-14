@@ -1,0 +1,11 @@
+n=2 beta=17/15 archive inputs: U0,U1,Z442sup,mu = [1.048691926129797, 1.0030260555216803, 1.0529080119926022, 1.0250360651520782]; e<=0.004200552666 proved=True; claim tight to 2e-12=True; margin 0.05-e* = 0.045799447334 exact
+n=2 beta=17/15 RERUN inputs (review-seed-certified/rerun): [1.048691926129797, 1.0030260555216803, 1.0529080119926022, 1.0250360651520782]; e<=0.004200552666 proved=True
+n=2 beta=6/5 archive inputs: U0,U1,Z442sup,mu = [1.064212882157544, 1.0069267289831572, 1.0732252480453937, 1.034313571470361]; e<=0.006384767591 proved=True; claim tight to 2e-12=True; margin 0.05-e* = 0.043615232409 exact
+n=3 beta=17/10: x=1.554446213069 y=1.559171091139 Z444inf=2.273817123688 A=1.062663749055
+n=3 beta=17/10: e(3)<=0.042954394972 proved exactly=True (with r=0.077821532896)
+n=3 beta=17/10: e*-1e-9 also proved? False  (expect False: claim is tight)
+n=3 beta=17/10: my own grid-1e-6 bound e(3)<=0.042955
+n=3 beta=17/10 plain (no twist): A0=1.069133689828, e(3)<=0.050576
+n=3 beta=17/10 FF route (no twist, no W): Delta4<=0.013124620847, e(3)<=0.048028 (<0.05: True)
+n=3 beta=17/10 FF route with twist-tightened A: H^32 bound 1.150812 vs W-route H 1.154706
+twist ceiling x below the FB lower endpoint of Z442 at: no beta (consistent at all 36 points)

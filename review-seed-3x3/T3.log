@@ -1,0 +1,9 @@
+progress 0 False 0 CacheInfo(hits=0, misses=1, maxsize=120000, currsize=1) 0.0
+progress 0 True 0 CacheInfo(hits=0, misses=1, maxsize=120000, currsize=1) 0.1
+{'mu': '[1.06050944208376, 1.06050944208380]', 'tail_hi': 0.009559306846475454, 'var_hi': 0.011436723437663334, 'nu_hi': 0.17607596145353782, 'lambdaN_hi': 1.073440571092519, 'Z_lo': 1.4217985888781506, 'Z_hi': 1.5308253596893955, 'excitedN_hi': 2.9798912234124535e-05}
+progress 1 False 0 CacheInfo(hits=0, misses=1, maxsize=120000, currsize=1) 0.1
+progress 1 True 0 CacheInfo(hits=0, misses=1, maxsize=120000, currsize=1) 0.1
+{'mu': '[1.06033811897762, 1.06033811897765]', 'tail_hi': 0.009420034676331781, 'var_hi': 0.01128470728827602, 'nu_hi': 0.1771047554234833, 'lambdaN_hi': 1.0731147052728789, 'Z_lo': 1.4204210136223336, 'Z_hi': 1.52804030140452, 'excitedN_hi': 3.085896353739064e-05}
+T3 twist=0: full-basis top Ritz value 1.06050944208378 vs slice3 mu [1.06050944208376, 1.06050944208380]; variance (full basis) 1.143672343761e-02 vs slice3 var_hi 1.143672343766e-02; tail 9.559306846475e-03 vs 9.559306846475e-03
+T3 twist=1: full-basis top Ritz value 1.06033811897764 vs slice3 mu [1.06033811897762, 1.06033811897765]; variance (full basis) 1.128470728822e-02 vs slice3 var_hi 1.128470728828e-02; tail 9.420034676332e-03 vs 9.420034676332e-03
+done 1s

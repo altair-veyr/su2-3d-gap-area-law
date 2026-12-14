@@ -1,0 +1,3 @@
+T5a 6x6 numerator, faces<=3: orbit sum [1.89070642977629, 1.89070642977644] vs brute force [1.89070642977629, 1.89070642977644] (12019 label patterns)
+T5b 6x6 denominator (m<=40, own rationals, tail m>40 not added): [1.013565310444553, 1.013565310444553] vs ray.py [1.01356531044418, 1.01356531044492]
+done 29s

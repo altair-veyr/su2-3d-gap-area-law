@@ -1,17 +1,38 @@
 {
-  "title": "Transfer-matrix gap and area law for 3D SU(2) Wilson lattice gauge theory at 0 ≤ β ≤ 1.80: certificates, code, Lean files and reviews",
+  "title": "Transfer-matrix gap, spectral criterion and area law for 3D SU(2) Wilson lattice gauge theory at 0 ≤ β ≤ 2: certificates, code, Lean files and reviews",
   "upload_type": "software",
-  "version": "1.1.0",
-  "publication_date": "2026-12-14",
-  "description": "Companion repository of hexagon:2612.00919v2. Computer certificates (interval/rational arithmetic, stated hypotheses), code, Lean 4 formalisation of the abstract lemmas, and model-referee reports for two results on pure SU(2) Wilson lattice gauge theory on periodic 3D tori at every 0 ≤ β ≤ 1.80: a volume-uniform transfer-matrix gap with a unique periodic limit and Osterwalder–Schrader vacuum (Theorem FB, certified with hypotheses) and an area law with string tension σ > 0.0170 (Theorem AL, proved given the seed). Version 1.1 adds certified seeds at fixed physical size (n = 2, 3, 4 at t = 30/17 and 5/2, the odd 3×3 slice, the beta-bridge to 1.80725), each with a model-referee report, and the Lean bridge towards the continuum statement CP′; these are finitely many points and do not prove the continuum gap (the certified region still ends at beta ≈ 1.81). One command (reproduce.sh) re-runs the level-1 checks. Produced with substantial assistance from language models; checked by model referees only; no human expert review yet.",
+  "version": "1.2.0",
+  "publication_date": "2026-12-17",
+  "description": "Companion repository of hexagon:2612.00919v3 and of a new article (version 1, 17 Dec 2026). Computer certificates (interval/rational arithmetic, stated hypotheses), code, Lean 4 formalisation of abstract lemmas, and model-referee reports for pure SU(2) Wilson lattice gauge theory on periodic 3D tori: a volume-uniform transfer-matrix gap with a unique periodic limit and Osterwalder–Schrader vacuum on 0 ≤ β ≤ 1.80 (Theorem FB, certified with hypotheses) and an area law (Theorem AL). Version 1.2 adds the material of the new article: a spectral criterion from a directional seed (gap on every rectangular slice, limit along all periodic tori), string tension σ > 0.127823 on (0, 1.80] and σ > 0.228103 on (0, 0.70], and certified cells on (1.80, 2] (e(3) ≤ 0.061199, reviewed), giving a gap > 0.385981 on every slice with both sides ≥ 8 for every 0 < β ≤ 2 (proved given certified seeds). The continuum limit is not addressed. One command (reproduce.sh) re-runs the level-1 checks. Produced with substantial assistance from language models; checked by model referees only; no human expert review yet.",
   "creators": [
-    {"name": "Francescato, Alberto", "affiliation": "Independent researcher", "orcid": "0009-0002-5126-9256"}
+    {
+      "name": "Francescato, Alberto",
+      "affiliation": "Independent researcher",
+      "orcid": "0009-0002-5126-9256"
+    }
   ],
   "license": "MIT",
-  "keywords": ["lattice gauge theory", "SU(2)", "mass gap", "transfer matrix", "area law", "confinement", "computer-assisted proof", "Lean 4"],
+  "keywords": [
+    "lattice gauge theory",
+    "SU(2)",
+    "mass gap",
+    "transfer matrix",
+    "area law",
+    "confinement",
+    "computer-assisted proof",
+    "Lean 4"
+  ],
   "related_identifiers": [
-    {"identifier": "https://hexagonmath.org/2612.00919", "relation": "isSupplementTo", "resource_type": "publication-preprint"},
-    {"identifier": "https://github.com/altair-veyr/su2-3d-lattice-gap", "relation": "isDerivedFrom", "resource_type": "software"}
+    {
+      "identifier": "https://hexagonmath.org/2612.00919",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://github.com/altair-veyr/su2-3d-lattice-gap",
+      "relation": "isDerivedFrom",
+      "resource_type": "software"
+    }
   ],
   "notes": "Text and data are under CC BY 4.0 (LICENSE-CC-BY-4.0); code under MIT (LICENSE)."
 }

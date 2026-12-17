@@ -1,0 +1,44 @@
+\begin{thebibliography}{1}
+
+\bibitem{CaoNissimSheffield2025}
+Sky Cao, Ron Nissim, and Scott Sheffield.
+\newblock Dynamical approach to area law for lattice {Y}ang--{M}ills, 2025.
+\newblock arXiv:2509.04688.
+
+\bibitem{Francescato2026v2}
+Alberto Francescato.
+\newblock A volume-uniform transfer-matrix gap, a unique limit along periodic
+  tori in common dyadic windows and an area law for three-dimensional {W}ilson
+  {$SU(2)$} lattice gauge theory at every coupling $0\le\beta\le1.80$.
+\newblock Version 2, 13 December 2026, preprint hexagon:2612.00919v2;
+  \url{https://hexagonmath.org/2612.00919}; not peer reviewed, 2026.
+\newblock Hexagon is not arXiv; identifier as recorded in the project
+  repository.
+
+\bibitem{Luscher1977}
+Martin L{\"u}scher.
+\newblock Construction of a selfadjoint, strictly positive transfer matrix for
+  {E}uclidean lattice gauge theories.
+\newblock {\em Communications in Mathematical Physics}, 54(3):283--292, 1977.
+
+\bibitem{SussmanAlpoge2026}
+Ethan~W. Sussman and Levent Alpoge.
+\newblock {Y}ang--{M}ills-{LLM}-experiment (documents ym3\_i, ym3\_ii, ymm2).
+\newblock GitHub repository,
+  \url{https://github.com/ethanwsussman/Yang--Mills-LLM-experiment}; file
+  \texttt{YMM2} read in the project copy \texttt{sa-3d/src/}; work in progress,
+  declared largely written by LLMs and not vetted, 2026.
+
+\bibitem{TomboulisYaffe1985}
+Eduardo~T. Tomboulis and Laurence~G. Yaffe.
+\newblock Finite temperature {$SU(2)$} lattice gauge theory.
+\newblock {\em Communications in Mathematical Physics}, 100:313--341, 1985.
+\newblock Appendix~I was read at the source by the referee RAL of the project
+  (folder \texttt{review-bh-foundation/}); it was not reopened for this note.
+
+\bibitem{Wilson1974}
+Kenneth~G. Wilson.
+\newblock Confinement of quarks.
+\newblock {\em Physical Review D}, 10:2445--2459, 1974.
+
+\end{thebibliography}

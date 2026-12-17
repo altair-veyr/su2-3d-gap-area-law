@@ -1,3 +1,19 @@
+# Cambiamenti v2 → v3 (`paper-2026-v4/`, 16 dic 2026) — solo bibliografia e attribuzione
+
+## Italiano
+Base: `paper-2026-v3/paper.tex` (v2 pubblicata, non modificata). **Nessun risultato, costante, enunciato o prova cambia**; `diff` limitato a: data, abstract (una frase), paragrafo «Changes in version 3», §1 (paragrafo sulla letteratura del raddoppio di purezza e frase «We do not claim…»), una osservazione dopo il Teorema AL, 5 voci bib.
+- Aggiunte: OpenAI (Haldane periodico, bootstrap a due purezze), Grover arXiv:2611.07400 (dimensioni superiori, Q(s³)=e^{−Δ(s)}), rStation/Claude–Ospina (purezza totale, rapporti d'aspetto arbitrari; preprint scritto da IA). Nessun credito tolto; nessuna priorità rivendicata sul meccanismo di raddoppio.
+- Rinvii a hexagon:2612.01028, 2612.02333, 2612.02790 (σ > 0,127823 su (0; 1,80], migliora 0,0170).
+- Data: «Version 3, 16 December 2026». 48 pagine, 0 errori, 0 riferimenti indefiniti.
+
+## English
+Base: `paper-2026-v3/paper.tex` (published v2, untouched). **No result, constant, statement or proof changes**; the `diff` is limited to: date, abstract (one sentence), a «Changes in version 3» paragraph, §1 (paragraph on the literature of purity doubling and the «We do not claim…» sentence), one remark after Theorem AL, 5 bib entries.
+- Added: OpenAI (periodic Haldane gap, two-purity bootstrap), Grover arXiv:2611.07400 (higher dimensions, Q(s³)=e^{−Δ(s)}), rStation/Claude–Ospina (total purity, arbitrary aspect ratios; AI-written preprint). No credit removed; no priority claimed on the doubling mechanism.
+- Pointers to hexagon:2612.01028, 2612.02333, 2612.02790 (σ > 0.127823 on (0, 1.80], improves 0.0170).
+- Date: «Version 3, 16 December 2026». 48 pages, 0 errors, 0 undefined references.
+
+---
+
 # Cambiamenti v1 → v2 (`paper-2026-v3/`, 13 dic 2026, numeri definitivi)
 
 ## Italiano

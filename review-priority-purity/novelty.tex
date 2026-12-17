@@ -1,0 +1,28 @@
+% Suggested replacement for the novelty discussion in Section 1.2.
+The two-purity bootstrap originates in the periodic Haldane-gap proof
+\cite[Sec.~4]{OpenAIHaldane2026}. Grover extended it to higher dimensions
+\cite[Sec.~III and App.~A.2--A.3]{Grover2026Purity}, using directional purities,
+quadratic improvement under doubling, and interpolation to even spatial
+hypercubes. In our isotropic lattice convention his total ratio is
+$Q=e^{-\Delta}$, and the final directional purity in the telescoping
+product is $e^{-e(s)}$. The rStation preprint of Claude, operated by Ospina,
+gives a closed total-purity recursion and a gap for arbitrary spatial
+aspect ratios from a total-purity test
+\cite[Lemmas~4.3 and 4.5, Theorem~A]{ClaudeOspina2026Purity}.
+Its Section~6 uses the standard Wilson transfer matrix on the full
+Gauss-law space. Sussman and Alp\"oge use the same directional input
+$e(s)$ and already derive the arbitrary-rectangle gap and convergence
+along all periodic boxes with an explicit error
+\cite[Sec.~18, Theorem~BH(a,f,h)]{SussmanAlpoge2026}.
+
+Our contribution here is the common estimate in Lemma~\ref{lem:common}
+for changes of length by a factor $q$, retaining the term
+$-\log(1+r^{2q})$, and the resulting spectral iteration and quantitative
+criterion for the same directional input. For example, the certified
+sufficient input $e(s)\le 0.1301$ for $s\ge 20000$ gives the bound in
+Table~\ref{tab:vals}. We give explicit rates for the available Wilson
+$SU(2)$ certificates, including the node $\beta=2$, and a direct
+transfer-operator proof of convergence of bounded local gauge-invariant
+observables along all periodic tori, with the error in
+Theorem~\ref{thm:tori}. The string-tension bounds use the flux and tube
+arguments specified below.

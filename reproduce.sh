@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Re-run the checks of this repository.
-#   bash reproduce.sh          level 1: integrity + inequality checks from the archived data (about 8 min, 1-2 threads; step 6 of v1.1 adds < 10 s)
+#   bash reproduce.sh          level 1: integrity + inequality checks from the archived data (about 8 min, 1-2 threads; step 6 of v1.1 adds < 10 s, step 7 of v1.2 about 35 s)
 #   bash reproduce.sh --full   level 1, then the level-2 commands are PRINTED (they take hours and a workstation; not run here)
 # Every level-1 step prints OK or DIFF; the script exits non-zero if any step prints DIFF.
 # Needs: python3 with numpy 2.5.5 and scipy 1.18.1 (see requirements.txt) in ./.venv (or set PY=...), and optionally g++ (step 1.8).
@@ -88,6 +88,20 @@ inroot review-tail-t25 $PY -B indep_check.py > "$S/rtail.out" 2>&1;       same "
 inroot seed-3x3 bash report.sh > "$S/r33.out" 2>&1;                       same "6.8 seed-3x3/report.sh (finish.py + audit.py + transfer.py; e(5) at 1.8 and 1.81)" seed-3x3/results.txt "$S/r33.out"
 inroot review-seed-3x3 $PY -B indep_chain.py ../seed-3x3 > "$S/ic.out" 2>&1; same "6.9 review-seed-3x3/indep_chain.py (exact rationals, other method)" review-seed-3x3/indep_chain_original.txt "$S/ic.out"
 inroot review-seed-3x3 $PY -B chain181_table.py ../seed-3x3 > "$S/c181.out" 2>&1; same "6.10 review-seed-3x3/chain181_table.py" review-seed-3x3/chain181_table.txt "$S/c181.out"
+
+step "7. (v1.2) spectral criterion, flux note, cells up to beta = 2, new article: archived outputs recomputed (a few seconds each, step 7.4 about 25 s)"
+$PY -B osare-astra-13/check.py > "$S/o13.out" 2>&1;                       same "7.1 osare-astra-13/check.py (spectral criterion: thresholds, m > 0.427936 at beta = 2)" osare-astra-13/check.txt "$S/o13.out"
+$PY -B osare-astra-14/check.py > "$S/o14.out" 2>&1;                       same "7.2 osare-astra-14/check.py (rectangles, tori, constants 0.391332)" osare-astra-14/check.txt "$S/o14.out"
+$PY -B review-osare-astra-3/indep_flux.py > "$S/flux.out" 2>&1;           same "7.3 review-osare-astra-3/indep_flux.py (flux note constants, sigma > 0.127823; exact rationals)" review-osare-astra-3/out/indep_flux.out "$S/flux.out"
+$PY -B review-sigma-small-beta/check.py > "$S/sig.out" 2>&1;              same "7.4 review-sigma-small-beta/check.py (small beta: gap > 1.038376 / 0.918745 / 0.651140, sigma > 0.228103)" review-sigma-small-beta/check.txt "$S/sig.out"
+cp review-cells-to-2/indep_cells.json "$S/indep_cells.json.exp"           # the script rewrites its JSON next to itself: compared, then identical
+$PY -B review-cells-to-2/indep_cells.py > "$S/ic12.out" 2>&1
+grep -vE 'user .*system|inputs.*outputs' review-cells-to-2/indep_cells.txt > "$S/ic12.exp"
+same "7.5 review-cells-to-2/indep_cells.py (10 cells up to beta = 2, 20 endpoints, exact rationals: COVERED)" "$S/ic12.exp" "$S/ic12.out"
+same "7.5 review-cells-to-2/indep_cells.json" "$S/indep_cells.json.exp" review-cells-to-2/indep_cells.json
+$PY -B review-cells-to-2/gap_check.py > "$S/gc12.out" 2>&1;               same "7.6 review-cells-to-2/gap_check.py (gap > 0.385981 from e(3) <= 0.061199)" review-cells-to-2/gap_check.txt "$S/gc12.out"
+$PY -B review-paper-new-2/check.py > "$S/pn2.out" 2>&1;                  same "7.7 review-paper-new-2/check.py (constants of the new article; archived hashes)" review-paper-new-2/check.txt "$S/pn2.out"
+$PY -B review-priority-purity/check.py > "$S/pp.out" 2>&1;               same "7.8 review-priority-purity/check.py (priority: scalar checks)" review-priority-purity/check.txt "$S/pp.out"
 
 T1=$(date +%s); echo; echo "level 1 finished in $((T1-T0)) s"
 if [ "${1:-}" = "--full" ]; then cat <<'EOT'

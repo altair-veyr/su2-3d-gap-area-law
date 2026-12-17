@@ -1,0 +1,5 @@
+BKG queue <project root>/seed-3x3/jobs.txt — status at 2026-12-14 20:34:24  (host workstation)
+load1 = 2.81 ; own jobs running = 0 / max 30 ; MAXLOAD = 30
+jobs: total 48 ; launched in this run 48 ; skipped (already done) 0 ; done markers 48
+result lines saved: 31558 ; last result written: 2026-12-14 20:34:01.084527127 +0100 <project root>/seed-3x3/out/0de6b2d8a865969699fb_1_23.jsonl
+state: FINISHED at 2026-12-14 20:34:24; jobs without a done marker: 0

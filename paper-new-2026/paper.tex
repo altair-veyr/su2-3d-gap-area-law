@@ -1,0 +1,641 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hmargin=27mm,vmargin=25mm]{geometry}
+\usepackage{mathtools,amssymb,amsthm,booktabs,longtable,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\urlstyle{same}
+\Urlmuskip=0mu plus 2mu\relax
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+% status labels
+\newcommand{\proved}{{\normalfont\textsc{proved}}}
+\newcommand{\pseed}{{\normalfont\textsc{proved given the seed}}}
+\newcommand{\cert}{{\normalfont\textsc{certified under stated hypotheses}}}
+\newcommand{\numer}{{\normalfont\textsc{numerical}}}
+\newcommand{\conj}{{\normalfont\textsc{conjecture}}}
+\newcommand{\status}[2]{\par\nobreak\smallskip{\raggedright\noindent\textit{Status:} #1. \textit{Review:} #2.\par}\smallskip}
+
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\Hphys}{\mathcal H_{\mathrm{phys}}}
+\newcommand{\vv}{\ensuremath{\mathsf{v2}}}
+
+\title{A spectral criterion for the gap on every rectangular slice, a unique limit along all periodic tori, and the string tension for three-dimensional Wilson $SU(2)$ lattice gauge theory\\ \large A work complementing hexagon:2612.00919v2, with an extension towards $\beta\le2$}
+\author{Alberto Francescato\thanks{Independent researcher. Contact: \href{mailto:altair_veyr@proton.me}{\texttt{altair\_veyr@proton.me}}.}\\ \small Independent researcher; Vega project (\texttt{mass\_gap\_YM})\\ \small Prepared with AI assistance; see Section~\ref{sec:decl}}
+\date{Version 1, 17 December 2026 \quad --- \quad not peer reviewed}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+We consider pure $SU(2)$ lattice gauge theory with the Wilson action on periodic three-dimensional tori, at fixed bare coupling $\beta$ and in lattice units. This is new work that cites, and does not replace, version~2 of our earlier paper (hexagon:2612.00919v2, ``\vv''), where a gap, a periodic limit in common dyadic windows and an area law were established for $0<\beta\le1.80$ from certified seeds. Here we revisit the \emph{directional purity criterion}: for a fixed nonnegative Wilson coupling, assume the structural properties (M1)--(M2) of Section~\ref{sec:setting} and a seed $e(s)\le x$, a bound on one directional defect at one integer side $s$, for which a finite iteration and a tail test certify an admissible sequence $\rho_n\le e^{-\mu n}$, $\mu>0$. The gap bound then holds on every integer rectangular slice with both sides $\ge2s$, and under (M3) the same sequence gives, for bounded local gauge-invariant observables, an explicit exponential convergence estimate along all periodic tori. Sussman and Alp\"oge \cite{SussmanAlpoge2026}, Theorem~BH(a,f,h), give the directional criterion with the sufficient threshold $0.069$ for $l\ge3$, the rectangular gap, and quantitative convergence on periodic boxes of arbitrary shape; version~2 of our earlier paper used BH only conditionally. The purity bootstrap is due to OpenAI; Grover extends it to higher dimensions and proves the finite-size criterion for even spatial hypercubes; the rStation Theorem~A gives the arbitrary-rectangle gap from a total-purity test, and its Wilson application establishes clustering in limit points. Here we give (1) a complete proof of the rectangular criterion and of the limit along all periodic tori from a directional seed; the proof in Sections~\ref{sec:crit}--\ref{sec:tori} uses only (M1)--(M3) and the stated seed; (2) a common estimate that keeps the term $-\log(1+r^{2q})$ and raises the sufficient threshold on the seed from $0.069$ to about $0.13$ ($0.1301$ is certified as sufficient for $s\ge20000$); (3) explicit constants, compared with those of the other criteria in Section~\ref{sec:intro} (conditionally on their proofs, and without a claim of superiority for every shape or size); (4) the $SU(2)$ certificates, including the node $\beta=2$, and the string-tension bounds. Under the arithmetic and implementation hypotheses of the respective seed certificates, with the seeds certified in \vv\ we obtain, for every $\beta\in(0,1.80]$, a gap $>0.3913$ on every rectangular slice with both sides $\ge8$ (version~2 has $0.0765$ on squares of side $\ge4$ at the weakest coupling range; the comparison with the other criteria is in Section~\ref{sec:intro}), a unique limit along all tori, and, combining with a flux estimate, the area law with string tension $\sigma>0.127823$. On $(0,0.70]$ a tube induction with seeds at side $2$ improves this to a gap $>0.651140$ on slices with both sides $\ge4$ and a string tension $\sigma>0.228103$. At the single coupling $\beta=2$ a new $3\times3$-slice seed gives a gap $>0.427936$ on every rectangular slice with both sides $\ge6$. Cells covering $[1.80,2]$ give $e(3)\le0.061199$ there; the new band result concerns $(1.80,2]$: a gap $>0.385981$ on every rectangular slice with both sides $\ge6$ for every $\beta\in(1.80,2]$, and, with the first range a gap $>0.385981$ on every slice with both sides $\ge8$ for every $\beta\in(0,2]$. Part of the criterion is formalised in Lean~4 in a finite transfer model. We give status labels for the main results. The continuum limit $\beta\to\infty$ is not addressed. The work was carried out with substantial assistance from language models and has been checked by model referees only; no human has reviewed it.
+\end{abstract}
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+%======================================================================
+\section{Introduction}\label{sec:intro}
+
+\subsection{Main results}
+Let $G=SU(2)$ and consider the Wilson action \cite{Wilson1974} on periodic three-dimensional tori, plaquette weight $\exp(\tfrac\beta2\tr U_p)$. For a slice $S$ (a rectangle $a\times b$) and a time axis, let $T_S$ be the physical transfer matrix on the gauge-invariant Hilbert space \cite{Luscher1977}, which contains all four electric centre sectors, and let $m(S)=\log(\lambda_0/\lambda_1)$ be its gap, where $\lambda_0>\lambda_1$ are the two largest eigenvalues counted with multiplicity. Any of the three axes may be used as time. For integer sides write $Z(t,a,b)=\Tr T_{a\times b}^t$, $F=\log Z$, and
+\[
+ D(t;a,b)=2F(t,a,b)-F(2t,a,b),\qquad e(s)=D(s;2s,2s).
+\]
+In the definition of $D(t;a,b)$ both traces are read in the same time direction, with lengths $t$ and $2t$. The cubic defect of \vv\ is $\Delta(n)=8F(n,n,n)-F(2n,2n,2n)$; one has $e(n)\le\Delta(n)$ (Section~\ref{sec:setting}). The input to everything below is one bound $e(s)\le x$ at one integer $s$.
+
+\begin{theorem}[Main results, informal; precise versions in the sections cited]\label{thm:informal}
+Assume the certificate hypotheses of \vv\ (Sections~6.6, 7.4 there) for the seeds on $(0,1.80]$ and those of Section~\ref{sec:beta2} for the seed at $\beta=2$.
+\begin{enumerate}
+\item[(a)] \emph{Spectral criterion, improved threshold} (Theorems~\ref{thm:crit} and~\ref{thm:tori}; \pseed). Assume (M1)--(M2) and a seed $e(s)\le x$ for which the finite iteration and the tail test certify an admissible sequence with $\rho_n\le e^{-\mu n}$, $\mu>0$ (the tail test used here applies for $x$ up to about $0.13$ for large $s$; Table~\ref{tab:vals}). Then every integer slice $a\times b$ with $a,b\ge2s$, of any aspect ratio, has a gap $\ge\mu$; and, under (M3), the expectation of every bounded local gauge-invariant observable on periodic tori with all sides $\ge a$ is within an explicit exponentially small error of a limit $\nu(A)$ that does not depend on the shape of the torus or on the sequence. Sussman and Alp\"oge give these statements with the sufficient threshold $0.069$ \cite[Sec.~18, Theorem~BH(a,f,h)]{SussmanAlpoge2026} (the arbitrary-rectangle gap from a total-purity test is in \cite{ClaudeOspina2026}), and \vv\ used them only conditionally; here the proof uses only (M1)--(M3) and the seed, with the propagation estimate that gives the threshold $\approx0.13$ and with explicit constants (Section~\ref{sec:intro}).
+\item[(b)] \emph{The range $(0,1.80]$} (Theorem~\ref{thm:range}; \pseed\ with certified seeds). For every $\beta\in(0,1.80]$: $m(S)>0.391332$ for every slice with both sides $\ge8$; the unique limit $\nu$ of (a) exists and coincides with the limit of \vv.
+\item[(c)] \emph{String tension} (Theorem~\ref{thm:flux}, Corollary~\ref{cor:AL}; \pseed). On $(0,1.80]$, for every coordinate rectangle $C$ with sides $R,T$, $0\le\nu(W_C)\le e^{-sRT}$ with $s>0.127823$. This is the bound of a separate note \cite{Francescato2026flux}, taken here as a proof under its inputs F1--F7, which re-derives the chain of \cite[\S18]{SussmanAlpoge2026} as rewritten in \vv; the elementary tension in \vv\ is $>0.0170$. On $(0,0.70]$ it is improved to $\sigma>0.228103$, with a gap $>0.651140$ on all slices with both sides $\ge4$ (Theorem~\ref{thm:small}; \pseed).
+\item[(d)] \emph{The coupling $\beta=2$} (Theorem~\ref{thm:beta2}; \cert\ for the seed, reviewed; \pseed\ for the consequences). At $\beta=2$ alone: $m(S)>0.427936$ for every slice with both sides $\ge6$, the unique limit of (a) along all tori, and the string tension $\sigma>0.1013$ at the node, with thin margins.
+\item[(e)] \emph{The interval $(1.80,2]$} (Theorem~\ref{thm:cells}; \cert\ for the ceilings, \pseed\ for the consequences). For every $\beta\in(1.80,2]$: $e(3;\beta)\le0.061199$, hence $m(S)>0.385981$ for every slice with both sides $\ge6$, of any aspect ratio, and the unique limit $\nu$ of (a) along all tori. With (b), every $\beta\in(0,2]$ has $m(S)>0.385981$ on every slice with both sides $\ge8$. The string tension on $(1.80,2)$ is not obtained.
+\end{enumerate}
+\end{theorem}
+
+The interval certificates use the node, centre, and class-row hypotheses stated in Section~\ref{sec:cells}. The abstract criterion applies at fixed coupling whenever its model and seed hypotheses hold. The reported Wilson certificates cover $0<\beta\le2$. All of this is at fixed $\beta$ and says nothing about the continuum limit (Section~\ref{sec:limits}).
+
+\subsection{Relation to version 2, and what is new}
+This paper is a separate piece of work. It cites \vv\ \cite{Francescato2026v2} for the setting, the certified seeds on $(0,1.80]$, the volume and kernel lemmas, the structural facts on twists and the area-law chain; we do not repeat their proofs. Version~2 obtains a gap on squares of side $M\ge4$ from a doubling lemma on the cubic defect $\Delta$ along dyadic scales, and a limit along tori whose sides lie in a common dyadic window $[8\cdot2^k,16\cdot2^k]$. Information on slices of every shape and uniqueness for tori of every shape came there only from the full Theorem~BH of Sussman and Alp\"oge \cite{SussmanAlpoge2026}, which we did not reprove.
+
+The scheme ``a defect at one scale propagates to all scales, because $\Tr T^t$ is a power sum'' is not ours. The two-purity bootstrap originates in the periodic Haldane-gap proof of the OpenAI preprint \cite[Sec.~4]{OpenAIHaldane2026}. Grover \cite[Sec.~III and App.~A.2--A.3]{Grover2026} extended it to higher dimensions, using directional purities, quadratic improvement under doubling, and interpolation, and proves the finite-size criterion for even spatial hypercubes. In our isotropic lattice convention his total ratio is $Q=e^{-\Delta}$ (for the cube, $-\log Q$ is the cubic defect $\Delta$ of \vv), and the final directional purity in the telescoping product is $e^{-e(s)}$. The rStation preprint of Claude, operated by Ospina \cite[Lemmas~4.3 and 4.5, Theorem~A]{ClaudeOspina2026}, gives a closed total-purity recursion and a gap for arbitrary spatial aspect ratios from a total-purity test; its Theorem~A was checked by a model referee (\texttt{review-priority-purity/}), and we have not otherwise verified that preprint, which is not peer reviewed. Its Section~6 uses the standard Wilson transfer matrix on the full Gauss-law space, and its Wilson application establishes clustering in limit points, not the unique limit along all tori. Sussman and Alp\"oge use \emph{the same directional input} $e(l)=2F_0(l,2l,2l)-F_0(2l,2l,2l)$, with the sufficient threshold $e(l)\le0.069$ (and $e(2l)\le12.9\,e(l)^2$), and already derive from it the gap on arbitrary rectangular slices with sides $\ge2l$ and the convergence along all periodic boxes with an explicit error \cite[Sec.~18, Theorem~BH(a,f,h)]{SussmanAlpoge2026} (checked by us in the source, \texttt{sa-3d/src/YM3\_II.tex}); that manuscript is stated to be largely written by language models and has not been vetted, and \vv\ used its Theorem~BH only conditionally (``given their full Theorem~BH''). The scheme is also in \vv, and finite-size criteria of this kind are classical in other settings \cite{Dobrushin1970,Martinelli1999}. We therefore claim \emph{no priority for the statements} themselves: the criterion from a directional seed with the sufficient threshold $0.069$, the gap on arbitrary rectangles and the limit along all periodic boxes belong to \cite{SussmanAlpoge2026}; the gap on arbitrary rectangles from a total-purity test, and clustering in limit points for Wilson (not the unique limit along all tori), to \cite{ClaudeOspina2026}; the finite-size criterion for even spatial hypercubes to \cite{Grover2026}; the bootstrap to \cite{OpenAIHaldane2026}. What follows is what this paper adds.
+
+\textbf{What we claim as new} is limited to the following.
+\begin{enumerate}
+\item[(i)] \emph{A complete proof} of the rectangular criterion and of the limit of local gauge-invariant observables along all periodic tori (Theorems~\ref{thm:crit} and~\ref{thm:tori}, with the error and rate stated there) from a directional seed. The proof in Sections~\ref{sec:crit}--\ref{sec:tori} uses only (M1)--(M3) and the stated seed. Sussman and Alp\"oge \cite[Theorem~BH(a,f,h)]{SussmanAlpoge2026} give the directional criterion with the sufficient threshold $0.069$ for $l\ge3$, the rectangular gap, and quantitative convergence on periodic boxes of arbitrary shape; version~2 of our earlier paper used BH only conditionally.
+\item[(ii)] \emph{The common estimate.} Lemma~\ref{lem:common} propagates a single directional defect through a change of a side by a factor $q=1+1/n$ and retains the term $-\log(1+r^{2q})$. The sufficient threshold on the seed rises from $0.069$ to about $0.13$, almost double: $e(s)\le0.1301$ for $s\ge20000$ is certified as sufficient (Table~\ref{tab:vals}); $0.1301181$ is only the numerical limiting cap of the tail test (Remark~\ref{rem:thr}), not an optimal value. Remark~\ref{rem:common} compares numerically with the cruder map that keeps only the largest term (a finite experiment, not a proof).
+\item[(iii)] \emph{Explicit constants and certified seeds.} On $(0,1.80]$, the common cubic ceiling $\Delta(4)\le0.0449$ supplies $m>0.391332$ on sides $\ge8$ through our criterion. Applying the recursion of \cite{ClaudeOspina2026} with the refined tail gives a uniform lower bound $0.078883$ on sides $\ge4$ (a recomputation of the project referee, \texttt{review-priority-purity/}, not a constant printed by rStation). The uniform term in \cite[Theorem~BH(f)]{SussmanAlpoge2026} is at least $0.136522543216$ on sides $\ge8$, with an additional positive size-dependent term. The last two estimates are conditional on their respective proofs, which we have not re-derived, and on the same starting data, with different transformed inputs. The uniform comparison does not prove superiority for every shape or size. We also give seeds at side $2$ on $(0,0.70]$ and at the node $\beta=2$, the cells covering $(1.80,2]$ (Theorem~\ref{thm:cells}: $m>0.385981$ for sides $\ge6$ there, and for sides $\ge8$ on all of $(0,2]$), and the $SU(2)$ certificates behind them.
+\item[(iv)] \emph{The string-tension statements.} The bound of (c) on $(0,1.80]$ is that of the note \cite{Francescato2026flux}, already deposited, whose mechanism is the transfer-matrix and tube method of \cite[\S18]{SussmanAlpoge2026} with the twist inequality of Tomboulis and Yaffe \cite{TomboulisYaffe1985}. New here is the quadratic application of the tube estimate of Section~\ref{sec:AL} (a quadratic half-time bound together with the widening mechanism of \cite[Prop.~18.16(a,b)]{SussmanAlpoge2026}) at small $\beta$ and at the node $\beta=2$.
+\end{enumerate}
+Finite-size mixing conditions for classical spin systems have a separate history, for example Martinelli--Olivieri \cite{MartinelliOlivieri1994}.
+
+\subsection{Status labels and structure}
+We give status labels for the main results. Labels: \proved\ (a written proof, including finite rational inequalities); \pseed\ (proved from a stated seed inequality, with all constants verified in exact rational arithmetic); \cert\ (enclosures with directed rounding, under the arithmetic and implementation hypotheses stated); \numer\ (floating point or Monte Carlo); \conj. After each statement we record its review status; all reviews so far are by language-model referees, and no human has reviewed any of it.
+
+Section~\ref{sec:setting} fixes the setting and the facts used from \vv. Section~\ref{sec:crit} proves the criterion; Section~\ref{sec:tori} the limit along all tori. Section~\ref{sec:AL} treats the string tension. Section~\ref{sec:constants} collects the constants on $(0,1.80]$. Section~\ref{sec:beta2} describes the extension towards $\beta=2$. Section~\ref{sec:lean} reports the Lean formalisation. Section~\ref{sec:limits} states what the paper does not do. Section~\ref{sec:decl} gives the declaration on AI assistance and the availability of data and code.
+
+%======================================================================
+\section{Setting and facts recalled from version 2}\label{sec:setting}
+
+\subsection{Model, transfer matrix, defects}
+A periodic box $\mathbf n=(n_1,n_2,n_3)$, $Z(\mathbf n)=\int\prod_pw(U_p)\,dU$ with $w(g)=\exp(\frac\beta2\tr g)$ and Haar measure; $F(\mathbf n)=\log Z(\mathbf n)$ \cite[Section~2]{Francescato2026v2}. Multiplying each plaquette weight by a constant changes $F$ by a multiple of $|\mathbf n|=n_1n_2n_3$ and leaves all defects below unchanged. We use the following, all established in \vv\ (Section~2 and \cite{Luscher1977}); they are the only properties of the Wilson model used in Sections~\ref{sec:crit} and~\ref{sec:tori}.
+
+\begin{itemize}
+\item[\textbf{(M1)}] For every slice $\Sigma$ (a pair of sides) and either choice of time axis, the physical transfer matrix $T_\Sigma\ge0$ is trace class on $\Hphys$ (all four electric sectors included), its top eigenvalue $\lambda_0(\Sigma)$ is simple and positive, and $Z(t,\Sigma)=\sum_i\lambda_i(\Sigma)^t$ for every integer $t\ge1$, with eigenvalues $\lambda_0>\lambda_1\ge\dots\ge0$ that do not depend on $t$. (Simplicity of $\lambda_0$ is part of (M1). If the transfer matrix has rank one, we set $m=+\infty$ and $R_t=0$.)
+\item[\textbf{(M2)}] $Z(n_1,n_2,n_3)$ is symmetric under permutations of the three sides.
+\item[\textbf{(M3)}] (Kernel domination, \vv\ Lemma~4.1.) For a bounded local gauge-invariant observable $A$ of thickness $\tau$ in the time direction and a slice $S$, the insertion operator $K_A$ on $\Hphys$ satisfies $\|K_A\|\le\|A\|_\infty\lambda_0(S)^\tau$, and for $t>\tau$, $\langle A\rangle_{(t,S)}=\Tr(T_S^{t-\tau}K_A)/\Tr(T_S^t)$. For $\tau=0$, $K_A$ is multiplication by $A$; for $0<\tau<t$ the trace formula is obtained by inserting the $\tau$-step kernel in the cyclic contraction.
+\end{itemize}
+
+Write $R_t(\Sigma)=\sum_{i\ge1}(\lambda_i/\lambda_0)^t$; it is non-increasing in $t$ (the power series converge by comparison with the trace at $t$, and the sums over pairs below are absolutely convergent and controlled by the square of the sum), symmetric in the sides of $\Sigma$ by (M2), List the eigenvalues with multiplicity. For a rank-one transfer set $m=+\infty$ and $R_t=0$. Otherwise $(\lambda_1/\lambda_0)^t\le R_t$, hence $m(\Sigma)\ge-\log R_t(\Sigma)/t$ whenever $0<R_t<1$ (and the gap is $m(\Sigma)=\log(\lambda_0/\lambda_1)$). Put
+\[
+ D(t;a,b)=2F(t,a,b)-F(2t,a,b),\qquad e(s)=D(s;2s,2s)=2F(s,2s,2s)-F(2s,2s,2s).
+\]
+In both terms of $e(s)$ the time is read along the direction that doubles from $s$ to $2s$, with the two transverse dimensions held fixed at $2s$ and $2s$; the same holds for $D(t;\Sigma)$, with the transverse sides $\Sigma$ fixed and time $t$ against $2t$. Then $D(t;\Sigma)=\log\bigl[(1+R_t)^2/(1+S_{2,t})\bigr]$ with $S_{2,t}=\sum_{i\ge1}(\lambda_i/\lambda_0)^{2t}$: with $x_i=(\lambda_i/\lambda_0)^t$, $x_0=1$,
+\begin{equation}\label{eq:Dform}
+ e^{D(t;\Sigma)}=\frac{(1+R)^2}{1+S_2},\qquad R=\sum_{i\ge1}x_i,\quad S_p=\sum_{i\ge1}x_i^p.
+\end{equation}
+Here $D(t;a,b)$ is the defect of the slice $a\times b$ at time $t$. By \vv\ (Section~2, ``Defects'' there) $e(l)\le\Delta(l)$ for every $l$ (the maps between defects are Lemmas~3.2 and~5.2 there), where $\Delta(n)=8F(n,n,n)-F(2n,2n,2n)$; in particular a bound on $\Delta$ is a bound on $e$.
+
+\begin{lemma}[Power sums and norm monotonicity]\label{lem:D1}
+(a) For $\kappa_i\ge0$ summable and real $\mu\ge1$, $\sum_i\kappa_i^\mu\le(\sum_i\kappa_i)^\mu$. (b) $F(t,\Sigma)/t$ is non-increasing in $t$ for fixed $\Sigma$, hence $F(s,b,c)/b$ is non-increasing in $b$ and $R_{\mu t}(\Sigma)\le R_t(\Sigma)^\mu$ for real $\mu\ge1$ with $\mu t$ integer.
+\end{lemma}
+\begin{proof}
+(a) Put $K=\sum\kappa_i$; if $K=0$ there is nothing to prove, else $\sum(\kappa_i/K)^\mu\le\sum\kappa_i/K=1$ because $\kappa_i/K\le1$. (b) By (M1), $Z(t,\Sigma)^{1/t}=\|\lambda\|_{\ell^t}$ and $\ell^p$-norms are non-increasing in $p$. For $R$ apply (a) to $\kappa_i=(\lambda_i/\lambda_0)^t$, $i\ge1$.
+\end{proof}
+
+\subsection{\texorpdfstring{Seeds on $(0,1.80]$}{Seeds on (0,1.80]}}\label{sec:seeds}
+From \vv\ we use the certified bounds on $\Delta(4;\beta)$ (Theorem~8.2 there, with the cells of its Appendices~B and~C): for every $\beta\in(0,1.80]$ there is a cell bound $\Delta(4;\beta)\le\epsilon_0(\beta)$, and on $(0,0.50]$ a bound on $e(4)$ from the seed at side~2 by Lemma~5.2 there. On $(0,0.50]$, the side-2 certificates give $\Delta(2)\le0.024798784190$; the tight map in \vv, Lemmas~3.2 and~5.2, gives $\Delta(4)\le0.009561648992709$, as in the flux note \cite{Francescato2026flux}, and $e(4)\le0.005695761148$. The remaining rows bound $\Delta(4)$ directly. These bounds imply both seed requirements in the two theorems that use them: $e(4)\le x$ for the criterion (Theorem~\ref{thm:range}) and $\Delta(4)\le0.0449$ for the flux theorem (Theorem~\ref{thm:flux}). The values per range are in Table~\ref{tab:range} (Section~\ref{sec:constants}). They are \cert\ under the hypotheses (H2)--(H5) (for $\beta\ge1.50$) and (I1)--(I3), (N1) (for $\beta<1.50$) of \vv; these hypotheses are not discharged in this paper (Section~\ref{sec:limits}).
+
+\subsection{Twist weights and tube facts (for Section~\ref{sec:AL})}\label{sec:twist}
+For a periodic torus with all sides $\ge3$, let $Z^-$ be the partition function with the sign of $\tr U_p$ reversed on one column of plaquettes of the $(1,3)$-plane running along direction~2, $a_-=\frac12(Z-Z^-)$, $z_-=a_-/Z$. Let $P=\inf F/|\mathbf n|$ (pressure; by norm monotonicity the limit of $F/|\mathbf n|$ along any sequence of boxes with all sides $\to\infty$) and $\delta(\mathbf n)=F(\mathbf n)-|\mathbf n|P\ge0$ (excess). We use from \vv, Appendix~D (``Level~0--2''), the following structural facts (proved there):
+\begin{itemize}
+\item[\textbf{(S2)}] With the time along direction~1 (or~3), $a_-=\sum_i\mu_i^t$, $t=n_1$ (resp.\ $n_3$), where the $\mu_i\ge0$ are the eigenvalues of $T_\Sigma$ in the centre-odd sector, which are among the $\lambda_i$, $i\ge1$.
+\item[\textbf{(S3)}] With the time along the column (direction~2), $Z^-(L,m,L)=\sum_i\mu_i''(L,L)^m$ with $\mu_i''\ge0$ the eigenvalues of the transfer matrix with one reversed plaquette; $\lambda_-=\max\mu_i''\le\lambda_0$ because $0<Z^-\le Z$.
+\item[\textbf{(S4)}] (Twist implies area; \cite{TomboulisYaffe1985} in the form of \vv, Appendix~D; the arbitrary-period two-charge form is that of Lemma~18.11(d) of \cite{SussmanAlpoge2026}, following the twist-to-confinement implication of Tomboulis--Yaffe, Appendix~I B--C.) For a rectangle $R\times T$ in the $(1,3)$-plane with $R\le n_1/2$, $T\le n_3-1$: $0\le\langle W\rangle_{\mathbf n}\le8^{T/n_3}z_-(\mathbf n)^{RT/(n_1n_3)}$. Here $W=W_C=\tfrac12\tr\prod_{\ell\in C}U_\ell$ in the fundamental representation, with inverse links on reversed edges; the proof uses the normalized fundamental Polyakov traces $p_o,p_r$ at the two ends of the rectangle and $z_+=1-z_-$, and the trace representing $\langle W\rangle$ is nonnegative by positivity of the two operators involved.
+\item[\textbf{(V1)}] For $n_1'\ge n_1$, $n_3'\ge n_3$, $\kappa=n_1'n_3'/(n_1n_3)$: $z_-(n_1',n_2,n_3')\le[z_-(\mathbf n)e^{\delta(\mathbf n)}]^\kappa$.
+\end{itemize}
+(S2--S4, V1) are \proved\ in \vv\ (the chain was refereed by a GPT model, ``correct with corrections, proved given the seed''); their proofs do not use the seed. In \vv\ the convention is sides $\ge3$; Lemma~\ref{lem:short} below extends them to periods $\ge2$, which is needed for seeds at side $2$.
+
+%======================================================================
+\section{The spectral criterion}\label{sec:crit}
+
+The directional-seed criterion and the gap on all rectangular slices are given in \cite[Sec.~18]{SussmanAlpoge2026} with the sufficient threshold $0.069$; this section proves them using only (M1)--(M2) and the seed, with the propagation estimate of Lemma~\ref{lem:common} and the threshold $\approx0.13$ (Section~\ref{sec:intro}). Throughout this section $\beta$ is fixed, and $s\ge2$ is an integer. We write $d(r)=2\log(1+r)-\log(1+r^2)$ and, for $q\ge1$, $T_q(r)=2q\log(1+r)-\log(1+r^{2q})$; $T_1=d$. The function $d$ is increasing on $[0,1]$, since $d'(r)=2(1-r)/[(1+r)(1+r^2)]$ is positive for $r<1$ and vanishes at $1$, and $d(r)\le2\log(1+r)\le2r$. On $[0,1/4]$ it is a bijection onto $[0,\log(25/17)]$; $d^{-1}$ always denotes the inverse of this increasing branch. In closed form, $d^{-1}(\log A)=r$ with $r=w/(1+\sqrt{1-w^2})$, $w=A-1$.
+
+\subsection{Purity}
+\begin{lemma}[Purity]\label{lem:purity}
+Let $\Sigma$ be a slice, $t\ge1$, and suppose $D(t;\Sigma)\le d(r)$ for some $0<r\le1/4$. Then $R_t(\Sigma)\le r$.
+\end{lemma}
+\begin{proof}
+With the notation \eqref{eq:Dform}, the normalised weights $p_i=x_i/(1+R)$ satisfy $\sum p_i^2=e^{-D}\ge e^{-d(r)}\ge e^{-d(1/4)}=17/25$ and $\sum p_i^2\le\max p_i=p_0=1/(1+R)$. So $1+R\le25/17$ and $R<1$. Since $x_i\ge0$, $S_2\le R^2$, so $e^D=(1+R)^2/(1+S_2)\ge(1+R)^2/(1+R^2)=e^{d(R)}$. Thus $d(R)\le D\le d(r)$ with $R,r\in[0,1]$, and $d$ is increasing there: $R\le r$.
+\end{proof}
+\status{\proved}{Claude Opus 5.5 (\texttt{review-osare-astra-13/}, \S1.1); formalised in Lean (\texttt{purity\_d}, Section~\ref{sec:lean})}
+
+\subsection{The common estimate}
+\begin{lemma}[Common estimate]\label{lem:common}
+Let $q\ge1$, $0<r\le1/4$, and $x_i\in[0,r]$ with $\sum_ix_i\le r$. With $S_p=\sum x_i^p$ and $C=(1+r^2)/(1+r^{2q})$ (so $C=1$ and the statement is immediate for $q=1$),
+\[
+ \frac{1+S_2}{1+S_{2q}}\le C .
+\]
+\end{lemma}
+\begin{proof}
+Let $f(x)=x-Cx^{2q-1}$. Since $q\ge1$, $f'(x)=1-(2q-1)Cx^{2q-2}$ is non-increasing in $x$, so $f$ is non-decreasing on $[0,r]$ as soon as $f'(r)\ge0$, i.e.\ $\log(2q-1)+\log C+(2q-2)\log r\le0$. We bound the three terms. First $\log(2q-1)\le2(q-1)$. Second, $\log C=\int_{r^{2q}}^{r^2}dt/(1+t)\le r^2-r^{2q}=r^2(1-e^{-2(q-1)\log(1/r)})\le2(q-1)r^2\log(1/r)$. Hence the sum is at most $2(q-1)\bigl[1-(1-r^2)\log(1/r)\bigr]$. The function $(1-r^2)\log(1/r)$ is decreasing on $(0,1)$ (its derivative is $-2r\log(1/r)-(1-r^2)/r<0$) and at $r=1/4$ equals $\tfrac{15}{16}\log4>1$, because $\log4>16/15$. So $f'(r)\ge0$ and $0=f(0)\le f(x_i)\le f(r)$ for all $i$. Then
+\[
+ S_2-CS_{2q}=\sum_ix_if(x_i)\le f(r)\sum_ix_i\le rf(r)=r^2-Cr^{2q}=C-1,
+\]
+the last identity by direct computation. This is $1+S_2\le C(1+S_{2q})$.
+\end{proof}
+\status{\proved}{Claude Opus 5.5 (\texttt{review-osare-astra-13/}, \S1.2), with the editorial corrections applied above (the constant $\log4\ge16/15$; the monotonicity of $(1-r^2)\log(1/r)$ stated); formalised in Lean (\texttt{common\_estimate})}
+
+\begin{remark}[Effect of the common estimate; \numer]\label{rem:common}
+The cruder propagation, which keeps only the largest term, heuristically loses $O(r^2)$ per step, whereas with Lemma~\ref{lem:common} the loss per step is $O(r^2/n)$; we do not claim that the crude map has no finite threshold. In an iteration with the same small steps, the largest seed $e(s)$ that survives to $n=20000$ is, for the crude version and for ours respectively, about $0.0985$ and $0.1189$ at $s=3$, $0.0461$ and $0.1294$ at $s=30$, $0.0108$ and $0.1301$ at $s=300$ (referee measurement, \texttt{review-osare-astra-13/}, \S4). This is a numerical comparison, not a proof.
+\end{remark}
+
+\subsection{The transverse and the time step}
+\begin{lemma}[Transverse step]\label{lem:trans}
+Let $s\ge1$, $v\ge1$ be integers, $0<r\le1/4$, and suppose $D(s;2s,v)\le d(r)$. Then for every integer $a\ge2s$, with $q=a/2s$,
+\[
+ D(s;a,v)\le T_q(r).
+\]
+\end{lemma}
+\begin{proof}
+Let $\Sigma=2s\times v$, $x_i=(\lambda_i/\lambda_0)^s$ for its spectrum, so that $R=\sum_{i\ge1}x_i\le r$ by Lemma~\ref{lem:purity} and $x_i\le r$. Read the time along the side $a$: $F(s,a,v)=\log Z$ for the slice $s\times v$ at time $a$, and by Lemma~\ref{lem:D1}(b), $F(s,a,v)\le qF(s,2s,v)$. In the second term, $F(2s,a,v)$ is the slice $\Sigma=2s\times v$ at time $a=2qs$, so $F(2s,a,v)=2qs\log\lambda_0+\log(1+S_{2q})$. Using $F(s,2s,v)=s\log\lambda_0+\log(1+R)$,
+\[
+ D(s;a,v)\le2qF(s,2s,v)-F(2s,a,v)=2q\log(1+R)-\log(1+S_{2q}).
+\]
+Write $2\log(1+R)=D(s;2s,v)+\log(1+S_2)$ and use $D(s;2s,v)\le d(r)$, $S_2\le R^2\le r^2$ and Lemma~\ref{lem:common}:
+\begin{multline*}
+ 2q\log(1+R)-\log(1+S_{2q})\le q\,d(r)+(q-1)\log(1+r^2)+\log\frac{1+S_2}{1+S_{2q}}\\\le q\,d(r)+(q-1)\log(1+r^2)+\log C=T_q(r),
+\end{multline*}
+the last identity because $q\,d(r)+(q-1)\log(1+r^2)+\log(1+r^2)-\log(1+r^{2q})=2q\log(1+r)-\log(1+r^{2q})$.
+\end{proof}
+\status{\proved}{Claude Opus 5.5 (\texttt{review-osare-astra-13/}, \S1.3); Lean (\texttt{TM.transverse})}
+
+\begin{lemma}[Time step]\label{lem:time}
+Let $\Sigma$ be a slice, $n\ge1$, $n'\ge n$ integers, $q=n'/n$, $0<v\le1/4$, and suppose $D(n;\Sigma)\le d(v)$. Then $D(n';\Sigma)\le d(v^q)$ (the case $q=1$ is immediate).
+\end{lemma}
+\begin{proof}
+Let $x_i=(\lambda_i/\lambda_0)^n$, $x_0=1$; $R\le v$ by Lemma~\ref{lem:purity}. From \eqref{eq:Dform}, $e^{D}-1=\bigl[(1+R)^2-(1+S_2)\bigr]/(1+S_2)=2\sum_{0\le i<j}x_ix_j/(1+S_2)$. At time $n'$ the $x_i$ become $x_i^q$, so $e^{D(n')}-1=2\sum_{i<j}(x_ix_j)^q/(1+S_{2q})$. Every pair $i<j$ contains an index $\ge1$, so $x_ix_j\le R\le v$ and $(x_ix_j)^{q-1}\le v^{q-1}$. Hence, with Lemma~\ref{lem:common} (applicable since $x_i\le R\le v$, $\sum_{i\ge1}x_i\le v$),
+\begin{multline*}
+ e^{D(n')}-1\le v^{q-1}\frac{2\sum_{i<j}x_ix_j}{1+S_{2q}}=v^{q-1}\frac{1+S_2}{1+S_{2q}}(e^{D(n)}-1)\\\le v^{q-1}\frac{1+v^2}{1+v^{2q}}\cdot\frac{2v}{1+v^2}=\frac{2v^q}{1+v^{2q}}=e^{d(v^q)}-1 .
+\end{multline*}
+\end{proof}
+\status{\proved}{Claude Opus 5.5 (\texttt{review-osare-astra-13/}, \S1.4); equality at rank two; Lean (\texttt{time\_step})}
+
+\subsection{Iteration over the square of side pairs}
+For $q>1$ put $\Phi_q(r)=\bigl[d^{-1}T_q\bigl(d^{-1}T_q(r)\bigr)\bigr]^q$, defined when $T_q(r)\le d(1/4)$ and $T_q(d^{-1}T_q(r))\le d(1/4)$.
+
+\begin{definition}[Admissible sequence]\label{def:adm}
+A sequence $(\rho_n)_{n\ge s}$ in $(0,1/4]$ is \emph{admissible for $s$} if for every $n\ge s$, with $q_n=1+1/n$, $\Phi_{q_n}(\rho_n)$ is defined and $\Phi_{q_n}(\rho_n)\le\rho_{n+1}$. It is \emph{seeded by} $e(s)$ if $e(s)\le d(\rho_s)$.
+\end{definition}
+
+\begin{theorem}[Spectral criterion]\label{thm:crit}
+Assume (M1), (M2) and an admissible sequence $(\rho_n)_{n\ge s}$ seeded by $e(s)$. Then for every $n\ge s$ and all integers $a,b$ with $2s\le a,b\le2n$:
+\begin{enumerate}
+\item[(i)] $D(n;a,b)\le d(\rho_n)$;
+\item[(ii)] $R_n(a\times b)\le\rho_n$; in particular $\lambda_0$ is simple and $m(a\times b)\ge-\log(\rho_n)/n$;
+\item[(iii)] if $\rho_n\le e^{-\mu n}$ for all $n\ge s$, then every slice $a\times b$ with $a,b\ge2s$ (any aspect ratio) has $m(a\times b)\ge\mu$, and $R_t(a\times b)\le e^{-\mu t}$ for every $t\ge\lceil\max(a,b)/2\rceil$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Induction on $n$; $H(n)$ is the statement (i). $H(s)$ is $e(s)\le d(\rho_s)$ (the only pair is $a=b=2s$). Assume $H(n)$, put $q=q_n$, $r=\rho_n$, $u=d^{-1}T_q(r)$, $v=d^{-1}T_q(u)$, so $\Phi_q(r)=v^q\le\rho_{n+1}$. Note that $T_q\ge T_1=d$ (the map $q\mapsto T_q(r)$ is increasing: $\partial_qT_q=2\log(1+r)-2r^{2q}\log r/(1+r^{2q})>0$) and $T_q$ is increasing in $r$ (the derivative is $2q(1-r^{2q-1})/[(1+r)(1+r^{2q})]>0$); hence $r\le u\le v\le1/4$ and $v^q\ge r^q$. Let $2s\le a',b'\le2n+2$.
+
+\emph{Only sides $\le2n$.} By $H(n)$, $D(n;a',b')\le d(r)$; Lemma~\ref{lem:time} with $n'=n+1$ gives $D(n+1;a',b')\le d(r^q)\le d(v^q)\le d(\rho_{n+1})$.
+
+\emph{Some side in $\{2n+1,2n+2\}$.} By symmetry of $D(t;a,b)$ in $(a,b)$ (M2) let $a'$ be such a side. Put $b''=\min(b',2n)$. By $H(n)$, $D(n;2n,b'')\le d(r)$; Lemma~\ref{lem:trans} (with $s:=n$, $q'=a'/2n\le q$) and monotonicity of $T$ in $q$ give $D(n;a',b'')\le T_q(r)=d(u)$. If $b'\le2n$ then $D(n;a',b')\le d(u)\le d(v)$. If $b'\in\{2n+1,2n+2\}$, apply Lemma~\ref{lem:trans} again, now to the pair $(b';a')$ with the side $a'$ playing the role of $v$ and $D(n;2n,a')=D(n;a',2n)\le d(u)$: this needs the hypothesis $D(n;2n,v)\le d(u)$ with $u\le1/4$, which holds by the first application; the result is $D(n;b',a')\le T_q(u)=d(v)$. In all cases $D(n;a',b')\le d(v)$ and, by Lemma~\ref{lem:time}, $D(n+1;a',b')\le d(v^q)\le d(\rho_{n+1})$. This proves $H(n+1)$.
+
+(ii) From (i) and Lemma~\ref{lem:purity} (with $\rho_n\le1/4$), $R_n\le\rho_n<1$. By (M1), $\lambda_0$ is simple, so $\lambda_1<\lambda_0$; in the rank-one case $m=+\infty$ and $R_n=0$ by convention. Otherwise $(\lambda_1/\lambda_0)^n\le R_n$ gives the gap bound.
+
+(iii) For $a,b\ge2s$ put $n=\lceil\max(a,b)/2\rceil\ge s$; then $2s\le a,b\le2n$, and (ii) gives $m\ge-\log\rho_n/n\ge\mu$. For $t\ge n$, Lemma~\ref{lem:D1}(b) gives $R_t\le R_n^{t/n}\le\rho_n^{t/n}\le e^{-\mu t}$.
+\end{proof}
+\status{\pseed\ (the model facts (M1), (M2) and the seed are hypotheses)}{Claude Opus 5.5 (\texttt{review-osare-astra-13/}, \S1.5, for squares; \texttt{review-osare-astra-14/}, \S1.1, for the induction over the whole square of side pairs and unrestricted aspect ratio: ``correct''); formalised in Lean in a finite model (\texttt{TM.criterion}, \texttt{TM.criterion\_gap}, Section~\ref{sec:lean})}
+
+\begin{remark}[Odd sides]
+For a square $M\times M$ with $2n\le M\le2n+2$ the two transverse steps already give $m_M\ge-\log v/n$, which equals $-\log(\rho_{n+1})/(n+1)$ when $\rho_{n+1}=v^q$. This includes odd $M$; no dyadic or even restriction on the sides enters.
+\end{remark}
+
+\subsection{The infinite tail}
+The iteration of Theorem~\ref{thm:crit} is computed up to some $N$; the following proposition closes it for all $n\ge N$. For $0<r\le1/4$ put
+\[
+ b(r)=\frac{1+r}{1-r}\Bigl[(1+r^2)\frac{\log(1+r)}{r}-r\log r\Bigr].
+\]
+
+\begin{lemma}[Tail map]\label{lem:tail}
+(a) $T_q(r)\le d(r)+(q-1)B(r)$ with $B(r)=2\log(1+r)-2r^2\log r/(1+r^2)$, for $q\ge1$. (b) $b$ is increasing on $(0,1/4]$. (c) If $q\ge1$ and $r\exp((q-1)b(r))\le1/4$, then $d^{-1}T_q(r)\le r\exp((q-1)b(r))$.
+\end{lemma}
+\begin{proof}
+(a) For fixed $r$ the map $q\mapsto-\log(1+e^{2q\log r})$ is concave and $q\mapsto2q\log(1+r)$ is linear, so $q\mapsto T_q(r)$ is concave and lies below its tangent at $q=1$, whose slope is $\partial_qT_q|_{q=1}=B(r)$.
+(b) Write $b=\bigl[(1+r)\frac{\log(1+r)}{r}\bigr]\frac{1+r^2}{1-r}+[-r\log r]\frac{1+r}{1-r}$. The factors $(1+r)\log(1+r)/r$ (derivative $[r-\log(1+r)]/r^2>0$), $(1+r^2)/(1-r)$, $(1+r)/(1-r)$ and $-r\log r$ (increasing on $(0,1/e)$) are positive and increasing, so $b$ is a sum of products of positive increasing functions.
+(c) Let $g(t)=d(e^t)$; then $g'(t)=rd'(r)=2r(1-r)/[(1+r)(1+r^2)]$ at $r=e^t$. This is increasing on $(0,1/4]$: the numerator of its derivative, divided by $2$, is $N(r)=1-2r-2r^2-2r^3+r^4$, which is decreasing on $(0,1/4]$ with $N(1/4)=89/256>0$. So $g$ is convex there and $d(re^{t})\ge d(r)+t\,rd'(r)$. With $t=(q-1)b(r)$ and $b=B/(rd')$ we get $d(re^{(q-1)b})\ge d(r)+(q-1)B(r)\ge T_q(r)$ by (a). Since $d$ is increasing and $re^{(q-1)b}\le1/4$, $d^{-1}T_q(r)\le re^{(q-1)b}$.
+\end{proof}
+
+\begin{proposition}[Tail]\label{prop:tail}
+Assume a finite sequence satisfying Definition~\ref{def:adm} for $s\le n<N$ ($N\ge2$), and $\rho_N\le a\le1/4$. Continue it by the exact recursion $\rho_{n+1}=\Phi_{q_n}(\rho_n)$ for $n\ge N$. Put $U=a\exp(b(a)/N)$, $c=b(a)+b(U)$, and suppose $U\le1/4$, $a\exp(c/N)\le1/4$ and
+\[
+ G=-\log a-\frac{cN}{N-1}>0 .
+\]
+Then the recursion $\rho_{n+1}=\Phi_{q_n}(\rho_n)$ stays admissible for all $n\ge N$, $\rho_n\le a$ for $n\ge N$, and $-\log(\rho_n)/n>G/N$ for all $n\ge N$. Consequently the sequence is admissible for $s$, and for all $n\ge s$ one may use the minimum of the finite bounds $-\log\rho_n/n$, $s\le n<N$, and the tail bound $G/N$. In particular every slice with both sides $\ge2N$ (any aspect ratio) has $m>G/N$, by Theorem~\ref{thm:crit}(ii) with $n=\lceil\max(a,b)/2\rceil\ge N$, and every slice with both sides $\ge2s$ has $m$ at least that minimum.
+\end{proposition}
+\begin{proof}
+Let $n\ge N$ with $\rho_n\le a$. Then by Lemma~\ref{lem:tail}(b),(c), with $q-1=1/n$, $u=d^{-1}T_q(\rho_n)\le\rho_n\exp(b(\rho_n)/n)\le a\exp(b(a)/N)=U\le1/4$, and $v=d^{-1}T_q(u)\le u\exp(b(u)/n)\le\rho_n\exp(c/n)\le a\exp(c/N)\le1/4$ (the use of (c) is legitimate because the right-hand sides are $\le1/4$). So the step is admissible and $\log\rho_{n+1}=(1+\tfrac1n)\log v\le(1+\tfrac1n)(\log\rho_n+c/n)$. Since $-\log\rho_n\ge-\log a>cN/(N-1)\ge c(n+1)/n$, this is $\le\log\rho_n$: $\rho_{n+1}\le\rho_n\le a$. The induction closes. Dividing, $\ell_n=-\log\rho_n/n$ satisfies $\ell_{n+1}\ge\ell_n-c/n^2$. Summing over $k\ge N$ and using $\sum_{k\ge N}k^{-2}<1/(N-1)$, $\ell_n>\ell_N-c/(N-1)\ge(-\log a)/N-c/(N-1)=G/N$.
+\end{proof}
+\status{\proved}{Claude Opus 5.5 (\texttt{review-osare-astra-13/}, \S1.5 and \S1.6: the monotonicity argument for $b$ stated above is the referee's correction of the original); Lean (\texttt{TM.tail\_gap}, with the majorant $\hat b\ge b$ and $\sum_{n\ge N}n^{-2}<1/(N-1/2)$)}
+
+\subsection{Values}
+Table~\ref{tab:vals} gives, for several seeds, the lower bound on the gap obtained by iterating Theorem~\ref{thm:crit} to $N$ with outward-rounded exact rational arithmetic and closing with Proposition~\ref{prop:tail} (script \texttt{osare-astra-13/check.py}; exact rationals on an upper grid of $10^{-22}$, powers enclosed by integer bisection, the inverse $d^{-1}$ verified by substitution, $\exp$ and $\log$ by series with a proved remainder). Each row assumes $e(s)\le x$, and holds for slices with both sides $\ge2s$. For the last row we take $N=s$ and the same cap $a$ for every $s\ge20000$; the domain bounds and $cN/(N-1)$ decrease with $N$, so the check at $s=20000$ suffices.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$x\ge e(s)$ & $s$ & $N$ & gap $m>$ & $s\cdot m>$\\
+\midrule
+$0.055112$ & 3 & 50 & $0.427936$ & $1.283810$\\
+$0.07583$ & 3 & 50 & $0.294939$ & $0.884817$\\
+$0.11$ & 3 & 50 & $0.092415$ & $0.277247$\\
+$0.12$ & 4 & 50 & $0.025031$ & $0.100127$\\
+$0.125$ & 6 & 50 & $0.002523$ & $0.015141$\\
+$0.05$ & 100 & 100 & $0.013607$ & $1.360774$\\
+$0.12$ & 100 & 100 & $0.001059$ & $0.105942$\\
+$0.1301$ & $\ge20000$ & $s$ & -- & $0.000084$\\
+\bottomrule
+\end{tabular}
+\caption{Gap bounds from one seed $e(s)\le x$ (\pseed; the implications are \proved\ and the numbers are exact-rational; the seeds themselves are hypotheses). Source: \texttt{osare-astra-13/check.txt} and \texttt{README.md}, \S3; rounded down. The last row means: $e(s)\le0.1301$ with $s\ge20000$ implies $s\,m>0.000084$ on every slice with both sides $\ge2s$; this uniform row is certified for $s\ge20000$ only.}\label{tab:vals}
+\end{table}
+\status{implications \proved; the constants are exact rational (\pseed)}{reproduced byte for byte and recomputed with independent code by Claude Opus 5.5 (\texttt{review-osare-astra-13/indep.py}, all ten rows of the producer's table agree to six digits; \texttt{review-osare-astra-13/README.md}, \S2). The values in the table are those of \texttt{check.txt}; they are lower bounds. With the unrounded seed $0.055111183994$ the referee obtains $0.427942$}
+
+\begin{remark}[Threshold, and what a stronger seed buys; \numer]\label{rem:thr}
+The limit of the tail argument as $N\to\infty$ is $-\log a^*=2b(a^*)$, with $a^*\approx0.0698201$ and threshold $x^*=d(a^*)\approx0.1301181$ (referee computation, \numer). The numerical root describes the limiting cap in this tail test; only the uniform row of Table~\ref{tab:vals} is certified, for $s\ge20000$. The value $0.1301$ lies just below it. Our propagation estimate gives the sufficient condition $e(s)\le0.1301$ for $s\ge20000$; the numerical value $0.1301181$ is the limiting cap in defect units for the tail test, and the test applies to the restart radius, which is reached after the finite prefix. These are statements about the method, not about the theory. For comparison, the criterion of \vv\ needs $\Delta\le0.05542$, a bound on the cubic defect, which is not the same quantity as $e$.
+\end{remark}
+
+%======================================================================
+\section{All periodic tori: a unique limit}\label{sec:tori}
+
+Convergence along all periodic boxes with an explicit error is given in \cite[Theorem~BH(a,f,h)]{SussmanAlpoge2026}; this section proves it directly from (M1)--(M3) and the seed, with the rate of our criterion. Assume the hypotheses of Theorem~\ref{thm:crit}(iii): an admissible sequence seeded by $e(s)$ with $\rho_n\le e^{-\mu n}$ for $n\ge s$, $\mu>0$. Keep the coordinate directions and the embedding of $A$ fixed, and label the side lengths in increasing order for the comparison. For a bounded local gauge-invariant observable $A$ we say $A$ has \emph{time span at most $\tau$} if its thickness in each of the three directions is at most $\tau$ (\vv, Section~4). On a periodic torus $\Lambda$ with all sides $>\tau$, $\langle A\rangle_\Lambda$ is the expectation; by translation invariance it does not depend on the position of the support.
+
+\begin{lemma}[Fixed section]\label{lem:fixed}
+Assume (M3). Let $S$ be a slice with both sides $\ge2s$ such that the support of $A$ embeds in the slice directions, let $\tau_A$ be the actual thickness of $A$ in the time direction, $\tau_A\le\tau<t$ with $\tau$ an integer, and let $\omega_S(A)=\lambda_0^{-\tau_A}\langle\Omega_S,K_A\Omega_S\rangle$ be the vacuum value ($\Omega_S$ the top eigenvector of $T_S$; $K_A$ with $\tau_A$ in the vacuum formula). Then $|\langle A\rangle_{(t,S)}-\omega_S(A)|\le2\|A\|_\infty R_{t-\tau_A}(S)\le2\|A\|_\infty R_{t-\tau}(S)$.
+\end{lemma}
+\begin{proof}
+By (M3) with $\tau_A$ in place of $\tau$, $\Tr(T^{t-\tau_A}K_A)/\lambda_0^t=\omega+\varepsilon$ with $\varepsilon=\sum_{i\ge1}(\lambda_i/\lambda_0)^{t-\tau_A}\lambda_0^{-\tau_A}\langle e_i,K_Ae_i\rangle$, $|\varepsilon|\le\|A\|_\infty R_{t-\tau_A}$ (since $\|K_A\|\le\|A\|_\infty\lambda_0^{\tau_A}$), and $|\omega|\le\|A\|_\infty$. The denominator is $Z/\lambda_0^t=1+R_t$. Hence $|\langle A\rangle-\omega|\le|\varepsilon|/(1+R_t)+|\omega|R_t/(1+R_t)\le\|A\|_\infty(R_{t-\tau_A}+R_t)\le2\|A\|_\infty R_{t-\tau_A}\le2\|A\|_\infty R_{t-\tau}$, as $R$ is non-increasing in $t$.
+\end{proof}
+
+\begin{lemma}[One move]\label{lem:move}
+Assume (M3) and the hypotheses of Theorem~\ref{thm:crit}(iii). Let $A$ have time span at most $\tau$, let $x,\tau$ be integers with $x\ge\max(2s,6,6\tau)$, and let two tori differ only in one side, of lengths $y,y'\ge x$, the other two sides $c_1,c_2$ satisfying $2s\le c_i\le4x/3$. Then $|\langle A\rangle_{(y,c_1,c_2)}-\langle A\rangle_{(y',c_1,c_2)}|\le4\|A\|_\infty e^{-\mu(x-\tau)}$.
+\end{lemma}
+\begin{proof}
+Take the changed side as time and $S=c_1\times c_2$. By Lemma~\ref{lem:fixed} each expectation is within $2\|A\|_\infty R_{x-\tau}(S)$ of $\omega_S(A)$ (as $y,y'\ge x$). Since $\tau\le x/6$ and $x\ge6$, $x-\tau\ge\lceil2x/3\rceil\ge\lceil\max(c_1,c_2)/2\rceil$ (indeed $\lceil2x/3\rceil\le2x/3+1\le5x/6$ for $x\ge6$), so Theorem~\ref{thm:crit}(iii) gives $R_{x-\tau}(S)\le e^{-\mu(x-\tau)}$.
+\end{proof}
+
+\begin{theorem}[Unique limit along all periodic tori]\label{thm:tori}
+Assume (M1)--(M3) and an admissible sequence seeded by $e(s)$ with $\rho_n\le e^{-\mu n}$ for all $n\ge s$, where $\mu>0$. Let $A$ be bounded, local, gauge invariant, of time span at most $\tau$. Let $\tau$ be an integer and $a\ge\max(2s,6,6\tau)$. Then the limit
+\[
+ \nu(A)=\lim_{\ell_{\min}(\Lambda)\to\infty}\langle A\rangle_\Lambda
+\]
+exists over periodic tori $\Lambda$ with minimal side $\ell_{\min}(\Lambda)\to\infty$, in any way, it does not depend on the shape of the tori or on the sequence, and for every torus $\Lambda$ with all sides $\ge a$
+\[
+ |\langle A\rangle_\Lambda-\nu(A)|\le24\|A\|_\infty\frac{e^{-\mu(a-\tau)}}{1-e^{-\mu a/6}} .
+\]
+Moreover, for every slice $S$ with both sides $\ge a$, $|\omega_S(A)-\nu(A)|\le$ the same bound.
+\end{theorem}
+\begin{proof}
+\emph{Ladder.} For integers $6\le y\le z$, define $x_{i+1}=\min(z,\lfloor4x_i/3\rfloor)$, starting at $x_0=y$, until $z$ is reached (the ladder is empty if $y=z$); for $z=\infty$ the ladder is infinite. Consecutive lower endpoints satisfy $x_{i+1}-x_i\ge x_i/3-1\ge x_0/6$ (non-final rungs; $x_0\ge6$), so for any quantity decreasing as $e^{-\mu(x_i-\tau)}$ the sum over the starting endpoints $x_i$ of the rungs is $\le e^{-\mu(x_0-\tau)}/(1-e^{-\mu x_0/6})=:\Sigma(x_0)$.
+
+\emph{Cubes.} Moving a cube $(x_{i+1})^3$ to $(x_i)^3$ takes three moves: $(x_{i+1},x_{i+1},x_{i+1})\to(x_i,x_{i+1},x_{i+1})\to(x_i,x_i,x_{i+1})\to(x_i,x_i,x_i)$, each with changed side between $x_i$ and $x_{i+1}$ and the other two sides $\le x_{i+1}\le4x_i/3$ (Lemma~\ref{lem:move}); the cost is $\le3\cdot4\|A\|e^{-\mu(x_i-\tau)}$. Hence for $\max(2s,6,6\tau)\le N<N'$ the cubes of sides $N,N'$ satisfy $|\langle A\rangle_N-\langle A\rangle_{N'}|\le12\|A\|\Sigma(N)\to0$: the sequence is Cauchy, define $\nu(A)$ as its limit.
+
+\emph{A torus.} Let the sides be $\ell_1\le\ell_2\le\ell_3$, all $\ge a$. (1) Change $\ell_3$ to $\ell_2$ with the other sides $\ell_1,\ell_2\le\ell_2=x$: one move, cost $\le4\|A\|\Sigma(\ell_1)$ (Lemma~\ref{lem:move} with $x=\ell_2$ and $e^{-\mu(\ell_2-\tau)}\le e^{-\mu(\ell_1-\tau)}$). (2) The torus $(\ell_1,\ell_2,\ell_2)$ is moved to the cube $\ell_1^3$ along the ladder from $\ell_1$ to $\ell_2$ with two moves per rung: $(\ell_1,p_{i+1},p_{i+1})\to(\ell_1,p_i,p_{i+1})\to(\ell_1,p_i,p_i)$; in each the changed side lies between $p_i$ and $p_{i+1}$ and the other two sides ($\ell_1\le p_i$ and $p_{i+1}\le4p_i/3$, respectively $\ell_1$ and $p_i$) are $\le4p_i/3$. Cost $\le2\cdot4\|A\|\Sigma(\ell_1)$. (3) The cube $\ell_1^3$ to the cube $N^3$ along the ladder from $\ell_1$ to $N$ (or $\infty$): cost $\le12\|A\|\Sigma(\ell_1)$. In total $|\langle A\rangle_\Lambda-\langle A\rangle_{N}|\le(1+2+3)\cdot4\|A\|\Sigma(\ell_1)=24\|A\|\Sigma(\ell_1)$; letting $N\to\infty$ (with $N\ge\ell_1$ in the comparison of the torus with the cube) gives the bound with $\ell_1$ in place of $a$, and $\Sigma$ is decreasing in $\ell_1$; for real $a$ one applies this to the integer $\ell_1\ge\lceil a\rceil$ and uses monotonicity of $\Sigma$. The prefactor $24$ remains valid if the last rung of a ladder is truncated. Hence $\langle A\rangle_\Lambda\to\nu(A)$ whenever $\ell_{\min}\to\infty$.
+
+\emph{Slices.} For $S$ with both sides $\ge a$ and $t\to\infty$ (the torus $(t,S)$ has all sides $\ge a$), Lemma~\ref{lem:fixed} gives $\langle A\rangle_{(t,S)}\to\omega_S(A)$ because $R_{t-\tau}(S)\to0$, while the bound just proved holds for all these tori.
+\end{proof}
+\status{\pseed\ (given the criterion hypotheses)}{Claude Opus 5.5 (\texttt{review-osare-astra-14/}, \S1.2): ladder, one-move condition $\tau\le x/6$, $x\ge6$, and the count $4(1+2+3)=24$ confirmed. Not formalised in Lean}
+
+\begin{remark}[Scope of uniqueness]
+$\nu$ is unique among limits of \emph{periodic} tori with all sides tending to infinity, of any shape. Uniqueness among all Gibbs measures (DLR) is not claimed. The Osterwalder--Schrader step of \vv\ (Theorem~4.7 there) takes as input a sequence of slices whose vacuum states converge to a translation-invariant state and whose gaps are $\ge\mu$; the last assertion of Theorem~\ref{thm:tori} and Theorem~\ref{thm:crit}(iii) supply the same two inputs, but we have not re-examined that step in the present setting, and we do not claim a new reconstruction statement here.
+\end{remark}
+
+%======================================================================
+\section{The string tension}\label{sec:AL}
+
+\subsection{The flux estimate}
+The following bound is the main result of the note \cite{Francescato2026flux}; its proof is long and rests on the inputs (S2)--(S4), (V1) and on the constants of the criterion of Sussman and Alp\"oge \cite[\S18]{SussmanAlpoge2026} as rewritten in \vv\ (Appendix~D). We state it and describe its structure; the full proof and the table of exact-rational constants are in the note.
+
+\begin{theorem}[Flux theorem; \cite{Francescato2026flux}]\label{thm:flux}
+Let $\beta>0$ and suppose $\Delta(4;\beta)\le0.0449$. Put $q=0.00028$, $s=\log(1/q)/64=0.1278237\ldots>0.127823$. Then for every integer $M\ge4$:
+\begin{enumerate}
+\item[(a)] $z_-(M,M,M)\le e^{-sM^2}$;
+\item[(b)] on the $M\times M$ slice, the lowest energy of the centre-odd sector is $-\log(\lambda_{\mathrm{odd}}/\lambda_0)\ge sM$;
+\item[(c)] for a rectangle $W_{R,T}$ in a coordinate plane of the periodic $M^3$ torus with $R\le M/2$, $T\le M-1$: $0\le\langle W_{R,T}\rangle_M\le8^{T/M}e^{-sRT}$.
+\end{enumerate}
+\end{theorem}
+\status{\pseed\ ($\Delta(4)\le0.0449$ and the structural inputs of \vv); constants exact rational}{Claude Opus 5.5 (ROA3, \texttt{review-osare-astra-3/}: correct with editorial corrections, applied) and GPT/Codex (RNF, \texttt{review-note-flux/}: publishable with corrections, applied); constants rechecked with independent rational code. No human review}
+
+\emph{Structure of the proof.} We use inputs F1--F7 of the flux note. Put $A(L,m)=z_-(L,m,L)e^{\delta(L,m,L)}=a_-(L,m,L)e^{-L^2mP}$, $\delta_L=\delta(L,L,L)$ and $r_m=R_m(L\times L)$. (1) Widening: applying (S2) in the two widening directions and cancelling the pressure factors, with Lemma~\ref{lem:D1}(a), gives $A(W,m)\le A(L,m)^{(W/L)^2}$ for $W\ge L\ge3$ (this is (V1)); $z_-\le A\le e^\delta-1$. (2) Excess along the column: $\delta(L,m,L)\le(m/L)\delta_L$ for $m\ge L$ by Lemma~\ref{lem:D1}(b). (3) Column inequalities from (S3), for $m>n\ge3$: with $z=z_-(L,m,L)$, $\varepsilon=\log(\lambda_0/\lambda_-)$ and $u_L=L\varepsilon$ (this notation is reserved for this summary and is distinct from $u_l(h)$ of Lemma~\ref{lem:tube}), $2z\le\frac mL u_L+r_m$ and $u_L\le\frac L{m-n}[r_n-\log(1-2z)]$. (4) The seed $\Delta(4)\le0.0449$ gives, through the tight three-step map of \vv\ and the number $\theta=12.9\,x_0$ of \cite[\S18]{SussmanAlpoge2026}, where $x_0$ is the upper bound on the directional defect at the starting scale, thermal bounds $r_L(L,L)\le at^{2h}$, $\delta_L\le dt^{2h}$ for $L=8h$ with $a=0.001615$, $d=0.01655$, $t=0.58$ (the thermal and excess bounds use F6, i.e.\ \vv, Appendix~D, D4), and a restart at side $8$ with ratio $v=0.274$ (F7). (5) Base at $L=8$: $\delta_4\le D=0.0063084275$, then $z_-(8,20,8)\le(e^{5D}-1)^4\le1.0545\cdot10^{-6}$ and $u_8\le4.808203\cdot10^{-6}<Bq$ with $B=0.0173$. (6) Induction $u_L\le Bq^{h^2}/h$ for $L=8h$, $h=2^j$, with columns of length $34hL$ (thin) and widening by $4$; then all sizes $M\ge4$ by three regimes ($4\le M<16$, $16\le M<128$, $M\ge128$), which bound $A(M,M)\le q^{M^2/64}$. In the electric reading, $(\lambda_{\mathrm{odd}}/\lambda_0)^M\le z_-(1+R_M)\le A(M,M)$ because $\lambda_0(M\times M)^M\ge e^{PM^3}$; this is item~(b). The decisive margin is the seed coverage: $\Delta(4)$ stays below $0.0449$ on $(0,1.80]$ with clearance at least $1.159224\cdot10^{-5}$, on $(1.76,1.80]$ (Table~\ref{tab:range}). Numerical search located a feasible threshold near $0.044993$ for the algebra of the note (\S4 there); individual accepted tests used outward bounds.
+
+\begin{corollary}[Area law on {$(0,1.80]$}]\label{cor:AL}
+Assume the certificate hypotheses of \vv. For every $\beta\in(0,1.80]$ and every rectangle $C$ with sides $R,T\ge1$ in a coordinate plane, the limit $\nu$ of Theorem~\ref{thm:range} satisfies
+\[
+ 0\le\nu(W_C)\le e^{-sRT},\qquad s>0.127823 .
+\]
+\end{corollary}
+\begin{proof}
+By Table~\ref{tab:range} (the seed bounds of \vv) $\Delta(4;\beta)\le0.0449$ on $(0,1.80]$, so Theorem~\ref{thm:flux}(c) holds on every cube $M^3$, $M\ge4$. $W_C$ is bounded, local and gauge invariant, with time span $\le\max(R,T)+1$; for all sufficiently large $M$ one has $R\le M/2$ and $T\le M-1$, and by Theorem~\ref{thm:tori} (whose hypotheses hold by Theorem~\ref{thm:range}) $\langle W_C\rangle_{M^3}\to\nu(W_C)$ as $M\to\infty$, while $8^{T/M}\to1$. At $\beta=0$ the law is product Haar and the ordinary transfer is rank one; with $m=+\infty$ in the rank-one case, the gap and the vanishing mean of each fixed non-wrapping fundamental rectangle follow directly (cf.\ Remark~8.1 of \vv).
+\end{proof}
+\status{\pseed\ with seed coverage \cert}{as for Theorem~\ref{thm:flux}; the seed coverage by the cell certificates of \vv\ (recomputed cells of \texttt{full-band-corrected/}) has been reviewed by GPT models only}
+
+Elementary tension of \vv: $\sigma\ge\Lambda/32>0.0170$ (Theorem~5.3 there), and $\sigma^+>0.0431$, conditional on the numerical recursion of \cite[Prop.~18.16(c)]{SussmanAlpoge2026}. The bound above exceeds both on every range of $(0,1.80]$ (Table~\ref{tab:range}); it is a lower bound only, with no claim of sharpness.
+
+\subsection{A quadratic estimate on the tube}
+The following lemma is used below for a conditional remark and in the tube induction of the project record \texttt{osare-astra-14/}; it replaces a loss linear in the thermal radius, in the bound (V2)(ii) of \vv, by a quadratic one. Take $l,h\ge2$. Let $(l,h,l)$ be a periodic torus, the twist column running along direction~2 (of length $h$). On the slice $l\times l$ let $\lambda_0$ be the top ordinary eigenvalue and $\mu_i''$ the twisted ones (S3); put $b_i=\mu_i''/\lambda_0$, ordered, $b_0=\lambda_-/\lambda_0\le1$, $u_l(h)=1-b_0^h$, $z=z_-(l,h,l)$, $R_t=R_t(l\times l)$ with time along direction~2.
+
+\begin{lemma}[Quadratic tube estimate]\label{lem:tube}
+Assume (S2), (S3). Then:
+\begin{enumerate}
+\item[(A)] $2z\le u_l(h)+R_h$;
+\item[(B)] $u_l(ch)\le c\,u_l(h)$ for $c\ge1$ (with $ch$ an integer);
+\item[(C)] for even $h\ge4$ and $r=R_{h/2}$: $u_l(h)\le1-\bigl[(1-2z)/(1+r)\bigr]^2$;
+\item[(D)] for even $h\ge4$ and $r=R_{h/2}$: $u\,(1-2r-u)\le2z+r^2$, with $u=u_l(h)$.
+\end{enumerate}
+Moreover, assume (V1) and the hypotheses of Theorem~\ref{thm:crit}; with $P$ the pressure and $\delta=F-|\mathbf n|P$, for $h\ge l\ge2s$:
+\begin{enumerate}
+\item[(E)] $\delta(l,h,l)\le(h/l)\,\delta(l,l,l)$ and $\delta(l,l,l)\le2\sup_{i\ge0}\rho_{2^il}$;
+\item[(F)] (uses (V1)) $z_-(2l,h,2l)\le z_-(l,h,l)^4\exp\bigl(4\delta(l,h,l)\bigr)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Write $1-2z=Z^-/Z=\sum_ib_i^h/(1+R_h)$.
+
+(A) $1-2z\ge b_0^h/(1+R_h)=(1-u)/(1+R_h)\ge(1-u)(1-R_h)\ge1-u-R_h$.
+
+(B) $u(h)=1-e^{-h\varepsilon}$, $\varepsilon=-\log b_0\ge0$, is concave with $u(0)=0$, so $u(x)/x$ is non-increasing.
+
+(C) (Here $h\ge4$ is even, so that the comparison $Z^-\le Z$ and the trace identities apply at the half-period.) As $Z\ge\lambda_0^h$, $1-2z\le\sum_ib_i^h\le b_0^{h/2}\sum_ib_i^{h/2}$ (since $b_i\le b_0$). By (S3) and $Z^-\le Z$ on the torus of length $h/2$, $\sum_ib_i^{h/2}=Z^-(l,h/2,l)/\lambda_0^{h/2}\le Z(l,h/2,l)/\lambda_0^{h/2}=1+r$. So $1-2z\le\sqrt{1-u}\,(1+r)$.
+
+(D) From $\sum_ib_i^{h/2}\le1+r$ (proof of (C)), subtracting $b_0^{h/2}=\sqrt{1-u}$ gives $\sum_{i\ge1}b_i^{h/2}\le1+r-\sqrt{1-u}\le r+u$ (as $1-\sqrt{1-u}\le u$), so by Lemma~\ref{lem:D1}(a) $\sum_{i\ge1}b_i^h\le(r+u)^2$. Then $1-2z\le b_0^h+\sum_{i\ge1}b_i^h\le(1-u)+(r+u)^2$, which rearranges to $u(1-2r-u)\le2z+r^2$.
+
+(E) $F(l,h,l)/h$ is non-increasing in $h$ (Lemma~\ref{lem:D1}(b)), so $F(l,h,l)\le(h/l)F(l,l,l)$; subtract $Pl^2h=(h/l)Pl^3$. For the cube, $8F(n^3)-F((2n)^3)=\Delta(n)$ and $8P n^3=P(2n)^3$, so $\delta(n^3)=\frac18[\Delta(n)+\delta((2n)^3)]$ and $\delta(l^3)=\sum_{i\ge0}8^{-i-1}\Delta(2^il)+\lim_k8^{-k}\delta((2^kl)^3)$, the limit being $0$ since $F/|\mathbf n|\to P$ along cubes. By \vv\ (Section~2), $\Delta(n)=4D(n;n,n)+2D(n;2n,n)+D(n;2n,2n)$, and for $n\ge2s$ all three sections lie in $[2s,2n]$, so by Theorem~\ref{thm:crit}(i) each $D\le d(\rho_n)\le2\rho_n$; thus $\Delta(n)\le14\rho_n$ and $\delta(l^3)\le14\sup\rho\cdot\sum8^{-i-1}=2\sup\rho$.
+
+(F) This is (V1) with $\kappa=4$ and $\delta\ge0$.
+\end{proof}
+\status{\proved\ (given the criterion hypotheses for (E))}{Claude Opus 5.5 (\texttt{review-osare-astra-14/}, \S1.3: ``correct''; 279\,810 random spectra tested without violation, \numer). Not formalised in Lean}
+
+\subsection{Short periods}
+The seeds at side $2$ (Section~\ref{sec:small}) require tori with a period equal to $2$, for example $(4,2,4)$, which is half of the tube $(4,4,4)$. The facts of Section~\ref{sec:twist} and (M3) hold there:
+
+\begin{lemma}[Periods $\ge2$]\label{lem:short}
+(S2), (S3), (S4) (for $1\le R\le n_1/2$, $1\le T\le n_3-1$), (V1) and (M3) hold on periodic tori whose periods are all $\ge2$. In particular on $(4,2,4)$ with the twist normal to direction~2 and time along~2, $0<Z^-=\Tr T_1^2\le Z=\Tr T_0^2$, and with time along $1$ or $3$, $a_-=\Tr(T_0^4P_-)$ on the slice $2\times4$.
+\end{lemma}
+\begin{proof}
+Index positive links by $(x,i)$ and plaquettes by $(x,i<j)$. At period $2$ the links from $0$ to $1$ and from $1$ to $0$ are distinct Haar variables, every elementary plaquette uses four distinct links, and each mixed plaquette belongs to a single time step, including the closing one; so the step-by-step construction of \vv\ (Section~2.2, Theorem~2.1) goes through. The product convolution $K$ has non-negative spectrum and finite trace ($w(1)$ per link) by Peter--Weyl, $P_G$ commutes with $K$, and $T_m=W_m^{1/2}P_GKP_GW_m^{1/2}$ is positive and trace class, also with one reversed spatial plaquette; its kernel after gauge averaging is strictly positive, hence the top eigenvalue is simple with a positive eigenvector. The two-layer cyclic contraction is the identity $\Tr(AB)=\int A(x,y)B(y,x)\,dx\,dy$ (with a fibre trace for charged kernels); the two layers integrate disjoint sets of temporal links.
+
+\emph{(S2), (S3).} With time along $1$, place the twist at the closing step and flip the sign of the direction-$3$ links starting on a cut at a fixed direction-$3$ coordinate, for every direction-$2$ coordinate. Every spatial plaquette contains zero or two such links, and the mixed plaquettes altered in the closing step are exactly the twist column. The sign change $J$ is a unitary involution commuting with gauge and transfer, the positive vacuum is even, and $Z^-=\Tr(JT_0^t)$: so $Z^-\le Z$ and $a_-=\Tr(T_0^t(1-J)/2)$. Exchanging $1$ and $3$ gives the other reading. With time along $2$ one spatial plaquette is reversed in every layer; positivity of the integrand gives $Z^->0$, and the comparison $Z^-\le Z$ holds for every length $\ge2$ along $2$. Taking roots and letting this length tend to infinity gives $\lambda_-\le\lambda_0$ on each section.
+
+\emph{(S4).} The two-charge argument of \vv, Appendix~D, uses the gauge projector on the space with fibre $M_2$ and action $X\mapsto g_oXg_r^{-1}$ at the two sites; convolution tensored with the identity on the fibre commutes with it. With the slice weights this gives $\widehat T\ge0$, trace class, also if $n_3-T=1$, and $2Z\langle W\rangle=\Tr(T_0^{n_3-T}\Upsilon^*\widehat T^T\Upsilon)$, $\Upsilon^*\Upsilon=2$, $\Tr\widehat T^{n_3}=4Z\langle p_op_r\rangle$: the two endpoints are distinct and winding lines cross the cut once, also at period $2$. Hölder's inequality for traces gives $\langle W\rangle\le(4\langle p_op_r\rangle)^{T/n_3}$; with time along $1$ each Polyakov line exchanges parities with norm $\le1$ and $\langle p_op_r\rangle\le z_+^{1-R/n_1}z_-^{R/n_1}+z_-^{1-R/n_1}z_+^{R/n_1}\le2z_-^{R/n_1}$ using $z_+\ge z_-$.
+
+\emph{(V1) and (M3).} In each plane direction $a_-$ is a power sum of a non-negative spectrum independent of the lengthened side, so $\sum\mu_i^{qt}\le(\sum\mu_i^t)^q$ for $q\ge1$ and integer times. Lengthening both sides and dividing by $Z'\ge e^{PV'}$ gives $z_-(\mathbf n')\le[z_-(\mathbf n)e^{\delta(\mathbf n)}]^{V'/V}$; the density decreases coordinatewise by Schatten monotonicity, so $P$ equals the cubic limit also with periods $2$ included. The same positive weights give $|K_A(U,V)|\le\|A\|_\infty T_0^\tau(U,V)$, and absolute values of gauge-invariant vectors are gauge invariant, so $\|K_A\|\le\|A\|_\infty\lambda_0^\tau$.
+\end{proof}
+\status{\proved}{GPT Sol (\texttt{review-sigma-small-beta/}, \S2: replacement text for the short-period torus $(4,2,4)$); the general twist--trace identity is that of \vv. Not formalised in Lean. No human review}
+
+\subsection{The tube induction}
+\begin{proposition}[Tube induction]\label{prop:ind}
+Assume the hypotheses of Theorem~\ref{thm:crit}(iii) (admissible $(\rho_n)_{n\ge s}$ seeded by $e(s)$, $\rho_n\le e^{-\mu n}$), (M3), and (S2)--(S4), (V1) for periods $\ge2$ as supplied by Lemma~\ref{lem:short} in the Wilson model, and let $L$ be even, $L\ge2s$, with
+\[
+ \mu L\ge2.562,\qquad \rho_{L/2}\le0.0284,\qquad \rho_L\le0.01,\qquad \rho_{2L}\le0.005 .
+\]
+Put $p=0.026$. Then for $l=L2^j$, $k=4^j$, $h=3Lk/2$ ($j\ge0$), $u_l(h)\le0.18\,p^k$, and for every coordinate rectangle $C$ with sides $R,T$ in the limit $\nu$ of Theorem~\ref{thm:tori},
+\[
+ 0\le\nu(W_C)\le p^{RT/L^2}=\exp\bigl(-RT\log(1/p)/L^2\bigr),\qquad\log(1/p)\ge3.649658740 .
+\]
+\end{proposition}
+\begin{proof}
+Throughout, Lemma~\ref{lem:tube} and Lemma~\ref{lem:short} are used, and for a slice $l\times l$ with $l\ge L$, Theorem~\ref{thm:crit}: $R_t(l\times l)\le\rho_n$ at $t=n$ if $l\le2n$, and $R_t\le e^{-\mu t}$ for $t\ge\lceil l/2\rceil$. Put $M_0=\mu L\ge2.562$.
+
+\emph{Base} ($j=0$, $l=L$, $h=3L/2$). By (S2) with time $L$, $z_-(L,L,L)\le R_L(L\times L)\le R_{L/2}(L\times L)^2\le0.0284^2$ (Lemma~\ref{lem:D1}(b)). Lemma~\ref{lem:tube}(C) on $(L,L,L)$ with $r=R_{L/2}\le0.0284$ and $z\le0.0284^2$ gives $u_L(L)\le1-[(1-2z)/(1+r)]^2<0.06$; then (D), with $1-2r-u\ge0.883$, gives $u_L(L)\le3(0.0284)^2/0.883<0.003$. By (B), $u_L(3L/2)\le1.5\cdot0.003=0.0045\le0.18p$. (The half-time torus in (C) has period $L/2$, which is $2$ for $L=4$: this is the torus $(4,2,4)$ of Lemma~\ref{lem:short}.)
+
+\emph{Step} ($(l,h,k)\mapsto(2l,4h,4k)$; note $4h=3L\cdot4k/2$, so the target is the case $j+1$). Assume $u_l(h)\le0.18p^k$. (1) By (B), $u_l(4h)\le4\cdot0.18p^k$. (2) $R_{4h}(l,l)\le e^{-\mu6Lk}=e^{-6M_0k}<0.002p^k$. (3) By (A): $2z_l(4h)\le(0.72+0.002)p^k$, so $z_l(4h)\le2.01\cdot0.18\,p^k$. (4) Excess: by (E), $\delta(l,4h,l)\le(4h/l)\cdot2\sup_i\rho_{2^il}$ with $4h/l=6\cdot2^j$, so $4\delta\le48\cdot2^j\sup_{i\ge0}\rho_{2^il}$; this is $\le0.48$: for $j=0$ since $\rho_L\le0.01$ and $\rho_{2^iL}\le e^{-\mu2^iL}<0.01$ for $i\ge1$; for $j=1$ use $\rho_{2L}\le0.005$ and $\rho_{2^i2L}\le e^{-4\mu L}<0.005$ for $i\ge1$ (the radii are not assumed monotone); for $j\ge2$ since $\rho_{2^il}\le e^{-M_02^j}$ and $48\cdot2^je^{-2.562\cdot2^j}\le0.48$ (decreasing from $j=2$). (5) By (F) and $e^{0.48}<1.62$: $z_{2l}(4h)\le1.62\,(2.01\cdot0.18)^4p^{4k}<0.028\,p^{4k}$. (6) On the tube $(2l,4h,2l)$ let $r=R_{2h}(2l\times2l)$. For $j=0$, $2h=3L$ and $r\le\rho_L^3\le0.01^3$ (Lemma~\ref{lem:D1}(b)), so $r^2\le10^{-12}<0.052p^4$. For $j\ge1$, $r^2\le e^{-2\mu\cdot3Lk}=e^{-3.843\cdot4k}$ with $3.843=1.5\cdot2.562$, and $(e^{-3.843}/p)^{4k}<0.83^{16}<0.052$ since $4k\ge16$. So $r^2\le0.052p^{4k}$, and $r<0.001$, $z_{2l}(4h)<0.001$. (7) Lemma~\ref{lem:tube}(C) gives $u_{2l}(4h)<0.01$; then (D), with $1-2r-u\ge0.9$: $u_{2l}(4h)\le(2\cdot0.028+0.052)p^{4k}/0.9<0.18\,p^{4k}$. This is the claim for $(2l,4h,4k)$.
+
+\emph{Tension.} By (A), $2z_l(h)\le0.18p^k+R_h\le0.18p^k+e^{-\mu h}$, $\mu h=1.5M_0k\ge3.843k$, and $e^{-3.843}<p$, so $2z_l(h)\le1.18p^k$. For fixed $R,T$ and $j$ large ($R\le l/2$, $T\le l-1$), (S4) on $(l,h,l)$ gives $0\le\langle W_{R,T}\rangle_{(l,h,l)}\le8^{T/l}(0.59p^k)^{RT/l^2}$, and $l^2=L^2k$, so the right side is $8^{T/l}0.59^{RT/l^2}p^{RT/L^2}\to p^{RT/L^2}$. The tori $(l,h,l)$ have all sides $\ge l\to\infty$; by Theorem~\ref{thm:tori} (with $\tau=\max(R,T)$, $W_C$ local) $\langle W_C\rangle_{(l,h,l)}\to\nu(W_C)$.
+\end{proof}
+\status{\pseed\ (given the criterion hypotheses, (M3), (S2)--(S4), (V1) and the numerical conditions, which are checked in exact rational arithmetic for each application below)}{Claude Opus 5.5 (\texttt{review-osare-astra-14/}, \S1.4: all sixteen numerical inequalities recomputed in rationals, ``correct''); then GPT Sol for the case $s=2$, $L=4$ (\texttt{review-sigma-small-beta/}, \S4: confirmed). Not formalised in Lean. No human review}
+
+Each use below also assumes (M3) and the structural hypotheses of the tube model, (S2)--(S4), (V1) and Lemma~\ref{lem:short}. For $\beta=2$ ($s=3$, $L=6$) the conditions hold with $\mu L=2.5676$ against $2.562$, $\rho_3\le0.028352$, $\rho_6\le0.009263$, $\rho_{12}\le0.000756$ (\texttt{review-osare-astra-14/indep14.txt}): the margins in $\mu L$ and $\rho_3$ are thin. On $(0,1.80]$ ($s=4$, $L=8$) the proposition gives $\sigma>0.0570$, weaker than Corollary~\ref{cor:AL}, and is not used there.
+
+\subsection{Small coupling: seeds at side 2}\label{sec:small}
+\begin{theorem}[Gap and string tension on {$(0,0.70]$}]\label{thm:small}
+Assume (I1)--(I3), (N1) of \vv. The certified cells of \vv\ (Appendix~C, $n_0=2$; the first $10$, $14$ and $18$ cells) give $\Delta(2;\beta)\le\epsilon_2$ with the ceilings of Table~\ref{tab:small}, valid up to $0.50$, $0.60$, $0.70$ inclusive; the first interval excludes $\beta=0$ (at $\beta=0$ see Remark~8.1 of \vv: the gap is $+\infty$ and the rectangular loops have zero mean). Put $s=2$, $L=4$; $e(2)=D(2;4,4)\le\Delta(2)$ since $e(2)$ is the last of the three non-negative terms of $\Delta=4x+2y+z$. Then for every $\beta$ in the respective interval:
+\begin{enumerate}
+\item[(i)] every rectangular slice with both sides $\ge4$, of any aspect ratio, has $m(S)$ greater than the gap of Table~\ref{tab:small};
+\item[(ii)] the limit $\nu$ of Theorem~\ref{thm:tori} along all periodic tori exists (with $a\ge\max(4,6,6\tau)$) and coincides with the limit of \vv;
+\item[(iii)] for every coordinate rectangle $C$ with sides $R,T\ge1$, $0\le\nu(W_C)\le p^{RT/16}$, $p=0.026$: the exponent $\log(1/p)/16$ is the proof value of the tension, and $0.228103$ is a lower bound for it: $\sigma>0.228103$ (the proof value lies in $[0.228103671310,0.228103671311]$).
+\end{enumerate}
+\end{theorem}
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Interval & $\Delta(2)$ ceiling & seed used & gap $m>$ & $\sigma\ge$\\
+\midrule
+$(0,0.50]$ & $0.024798784190$ & $0.024798784190$ & $1.038376$ & $0.228103$\\
+$(0,0.60]$ & $0.027604196120$ & $0.031$ & $0.918745$ & $0.228103$\\
+$(0,0.70]$ & $0.049685635107$ & $0.050$ & $0.651140$ & $0.228103$\\
+\bottomrule
+\end{tabular}
+\caption{Small-coupling constants (\pseed; the ceilings of $\Delta(2)$ are \cert\ under stated hypotheses). Margins of the used seeds to the thresholds $0.031$ and $0.050$: $\ge0.003395803880$ and $\ge0.000314364893$. Margins in the worst row: with $\mu=0.651140$, $4\mu=2.604560>2.562$; $\rho_2\le0.025652417572$, $\rho_4\le0.008582299208$, $\rho_8\le0.000690002175$, all below the conditions of Proposition~\ref{prop:ind}. At $\beta=0.50$ both the first and the second estimate apply; the first row, from the stronger seed, is the sharper. Source: \texttt{review-sigma-small-beta/README.md}, \texttt{check.txt}.}\label{tab:small}
+\end{table}
+\begin{proof}
+By monotonicity of all maps in the seed, the ceiling $\epsilon_2$ is replaced by the seed used. Theorem~\ref{thm:crit}, Proposition~\ref{prop:tail} (with $N=50$; the minimum is taken with all finite-time bounds, including $n=2$) give the gap on every slice with both sides $\ge4$ and $R_t\le e^{-\mu t}$ for $t\ge\lceil\max(a,b)/2\rceil$, with $\mu$ any value below the printed gap, which is item~(i). Item~(ii) is Theorem~\ref{thm:tori}. For (iii), the hypotheses of Proposition~\ref{prop:ind} with $s=2$, $L=4$ hold by the numbers of Table~\ref{tab:small}, and Lemma~\ref{lem:short} supplies the torus $(4,2,4)$ at the base. The value $\log(1/p)/16$ is as stated.
+\end{proof}
+\status{\pseed; seed coverage \cert\ (the ceilings rest on (I1)--(I3), (N1) of \vv: binary64 round-to-nearest, correctly rounded \texttt{sqrt} and \texttt{fsum}, one-ulp widening, no overflow, implementation and insertion formulas; pointwise kernels are archived inputs)}{two model referees, in this order: Claude Opus 5.5 (\texttt{review-osare-astra-14/}, \S2, observation with the seeds $n_0=2$); then GPT Sol (\texttt{review-sigma-small-beta/}: confirms both claims, rational recomputation of the constants, replay of the $18$ cells from the corrected JSON inputs identical to the earlier replay; \texttt{check.py} and the cell replay rerun by the project coordinator with identical results). The cell reconstruction uses $\widehat Z_{444}\ge1$ (constant trial vector), the four ordinary electric sectors at $t=2$ to bound $\widehat Z_{222}$, the upper chord of $\log Z_{\mathrm{raw}}$ and lower tangents to $24\log c_0$ on $32$ subcells. No human review}
+
+\begin{remark}[Comparison]
+The exponents compared here are lower bounds. On $(0,0.70]$ the tension $0.228103$ exceeds both $0.127823$ of the flux theorem and the values $0.0815$, $0.0478$ of \vv\ for the same interval; the gap exceeds $0.544$ of \vv\ and extends to every rectangle with both sides $\ge4$ (for the first interval $1.038376$ versus $0.544$). The flux theorem covers all of $(0,1.80]$ and also gives finite-volume flux and odd-sector energy bounds. The comparison is between stated guarantees, with their hypotheses.
+\end{remark}
+
+%======================================================================
+\section{\texorpdfstring{Constants on $(0,1.80]$}{Constants on (0,1.80]}}\label{sec:constants}
+
+\begin{theorem}[Gap and limit on {$(0,1.80]$}]\label{thm:range}
+Assume the certificate hypotheses of \vv\ for the seeds of Section~\ref{sec:seeds}. For every $\beta\in(0,1.80]$ and every slice $S$ with both sides $\ge8$ (any aspect ratio), $m(S)>0.391332$. Moreover, with $s=4$, for every bounded local gauge-invariant $A$ of time span $\le\tau$ and every $a\ge\max(8,6,6\tau)$ the limit $\nu(A)$ of Theorem~\ref{thm:tori} exists with the error bound there, $\mu=0.391332$ (take $\mu=0.391332$ or any smaller positive value). It coincides with the limit of \vv\ (Corollary~4.4 there).
+\end{theorem}
+\begin{proof}
+By Section~\ref{sec:seeds} and the bound $e(4)\le\Delta(4)\le0.044888407760\le0.044889$ on every range (Table~\ref{tab:range}), the row ``$x=0.044889$, $s=4$'' of the computation of Section~\ref{sec:crit} applies (the maps are increasing in the seed, so the bound of the largest seed holds for all smaller ones): \texttt{osare-astra-14/check.py} gives $m>0.391332$ with $N=50$ and $\rho_n\le e^{-\mu n}$ for all $n\ge4$ in the sense of Proposition~\ref{prop:tail}. Theorem~\ref{thm:crit}(iii) gives the gap and Theorem~\ref{thm:tori} the limit. The tori of the windows of \vv\ are among all tori, so the two limits agree.
+\end{proof}
+\status{\pseed; the seed coverage is \cert\ under the hypotheses of \vv}{Claude Opus 5.5 (\texttt{review-osare-astra-14/}, \S\S1, 2: constants recomputed per range with independent rational code, gap $>0.391$ on all of $(0,1.80]$, minimum on $I_3$); \texttt{check.py} rerun identical}
+
+Table~\ref{tab:range} gives the range-by-range values. The gap column is for slices with both sides $\ge8$; the column FB is the gap of Theorem~8.2(a) of \vv\ for squares with $M\ge4$ and $\mu_R$ the gap of its item~(b) for slices with both sides in a common window $[4\cdot2^k,16\cdot2^k]$. In particular on $I_3=(1.76,1.80]$ the minimum is $0.391336$ here (and $0.391332$ in the headline, which uses the rounded seed $0.044889$), against $0.0765$ for squares of side $\ge4$ and $0.019$ for common windows in \vv; for squares with $4\le M\le7$ the uniform side-8 theorem leaves the estimate of \vv\ in place, and the side-2 seeds give the separate improvement of Theorem~\ref{thm:small} on $(0,0.70]$.
+
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lllcccccc@{}}
+\toprule
+Range & seed bound used & $s$ & gap $m>$ & FB $\mu$ & FB $\mu_R$ & $\sigma$ AL & $\sigma$ flux\\
+\midrule
+$(0,0.50]$ & $e(4)\le0.005695761148$ & 4 & $0.930339$ & $0.544$ & $0.544$ & $0.0815$ & $0.127823$\\
+$[0.50,1.425]$ & $\Delta(4)\le0.009670890603$ & 4 & $0.796136$ & $0.544$ & $0.544$ & $0.0478$ & $0.127823$\\
+$(1.425,1.50)$ & $\Delta(4)\le0.016781039253$ & 4 & $0.654766$ & $0.227$ & $0.227$ & $0.0478$ & $0.127823$\\
+$I_1=[1.50,1.63]$ & $\Delta(4)\le0.010128943967$ & 4 & $0.784346$ & $0.544$ & $0.544$ & $0.0635$ & $0.127823$\\
+$I_2=(1.63,1.76]$ & $\Delta(4)\le0.030952011481$ & 4 & $0.493599$ & $0.227$ & $0.227$ & $0.0286$ & $0.127823$\\
+$I_3=(1.76,1.80]$ & $\Delta(4)\le0.044888407760$ & 4 & $0.391336$ & $0.0765$ & $0.019$ & $0.0170$ & $0.127823$\\
+\bottomrule
+\end{tabular}
+\caption{Range-by-range constants on $(0,1.80]$ (lattice units; lower bounds rounded down, upper bounds rounded up). The gap column: slices with both sides $\ge8$, recomputed by the referee in exact rational arithmetic (\texttt{review-osare-astra-14/indep14.txt}; the producer's \texttt{check.py} reproduces only the minimum row, $0.391332$). Seeds and FB columns from \vv\ (Theorem~8.2, Table in Section~8); on $(0,0.50]$ the cubic bound is $\Delta(4)\le0.009561648992709$, and $e(4)\le0.005695761148$ is the seed used; AL: Table~5.1 there; $\sigma$ flux: Theorem~\ref{thm:flux} on all ranges, where $\Delta(4)\le0.0449$ holds with clearance $\ge1.159224\cdot10^{-5}$ on $I_3$ and $\ge0.0139$ on $I_2$. Label: \pseed; seeds \cert. The gap is a gap on every slice with both sides $\ge8$ and $\sigma$ a tension in the limit $\nu$.}\label{tab:range}
+\end{table}
+
+\begin{remark}[Comparison]
+The comparison with \vv\ is of scope and constant, not of method: on $(1.76,1.80]$ the gap lower bound rises from $0.0765$ (squares, $M\ge4$) and $0.019$ (windows) to $0.391$ (all rectangles, sides $\ge8$), and the limit is no longer restricted to windows. The exponents compared here are lower bounds. For sides $4$ to $7$, Theorem~\ref{thm:small} gives the improvement on $(0,0.70]$, and the \vv\ square bounds are available on the rest of the certified range; the bound above for sides $\ge8$ does not replace them. The gain comes from using a single directional defect and the common estimate instead of the cubic defect with its three-term telescoping and thresholds.
+\end{remark}
+
+%======================================================================
+\section{\texorpdfstring{The extension towards $\beta\le2$}{The extension towards beta <= 2}}\label{sec:beta2}
+
+\subsection{Why a new seed, and which one}
+The seeds of \vv\ are computed on tori of side $\le4$ through a flux-free reduction, and the pipeline stops at $\beta=1.80$: pointwise bounds at $1.85$ and $1.90$ exceed the thresholds of the doubling lemma, and at $\beta=2$ the map leaves its domain (\vv, Section~9). The criterion of Section~\ref{sec:crit} needs a bound on $e(s)$ at one smaller side $s$ but with a much weaker threshold ($e\lesssim0.13$ asymptotically; for $s=3$, $e(3)\le0.067$ already gives a gap on slices with both sides $\ge6$, see below). The present calculation uses $s=3$. The certificates below give a directional seed for the $6\times6$ slice from $3\times3$ transfer traces. We therefore compute the seed $e(3;\beta)$ with a code for the $3\times3$ spatial slice (project folder \texttt{seed-3x3/}).
+
+\subsection{The $3\times3$ code}\label{sec:code33}
+Summary of the method (full description and tests in \texttt{seed-3x3/README.md}; reviewed in \texttt{review-seed-3x3/}). The transfer matrix of the $3\times3$ slice is written in the gauge-invariant basis (projected Peter--Weyl basis; doubled spin labels on links and an admissible intermediate label per vertex; the parities of the electric flux are cycles modulo $2$ and the four electric sectors are all included), as $T=D^{1/2}WD^{1/2}$, with $D$ diagonal (products of Bessel ratios $u_n=I_{n+1}(\beta)/I_1(\beta)$) and $W$ the spatial plaquette weight, evaluated through $6j$ and $9j$ recoupling coefficients; the magnetic twist is the sign flip on all $9$ faces; the nine signs are equivalent to a single twist, because changes of centre on the links move the signs in pairs. The seed $e(3;\beta)$ is bounded by combining (i) a lower bound $M$ for the relevant top eigenvalue by a Rayleigh quotient with a trial vector built from a polynomial of degree $6$ (rational coefficients) on a truncation by electric energy, (ii) upper bounds for the traces of the powers of $T$ entering $e(3)$, by a Temple inequality on the neutral sector, explicit variance and tail estimates, and a ``bridge'' bound over the electric sectors, with the size change of \texttt{tail-t25/} (reviewed) that relates $e(3)$ to $3\times3$-slice traces, and (iii) the combination $e(3)\le2\log(H/M^3)$ with $H=(U^2+T^2)/2$, where $M$ is a Rayleigh lower bound on the ordinary $6\times6$ slice and $U$, $T$ bound the ordinary and the magnetically twisted sixth traces on the $3\times3$ slice. Rounding is outward throughout (directed logarithms, rational series).
+
+\subsection{The node $\beta=2$}
+\begin{theorem}[The node $\beta=2$]\label{thm:beta2}
+Under the hypotheses of the seed certificate (listed in the status line below), at $\beta=2$: $e(3;2)\le0.055111183994$ and $e(5;2)\le0.033876918202$. Consequently, at $\beta=2$ alone (fixed coupling), $m(S)>0.427936$ for every rectangular slice with both sides $\ge6$, of any aspect ratio, the limit $\nu$ of Theorem~\ref{thm:tori} along all periodic tori exists, with $\mu=0.427936$, and, by Proposition~\ref{prop:ind} with $s=3$, $L=6$, $0\le\nu(W_C)\le0.026^{RT/36}$, i.e.\ $\sigma>0.1013$ (thin margins, see after Proposition~\ref{prop:ind}).
+\end{theorem}
+\begin{proof}
+The seed bound is the output of \texttt{seed-3x3/out\_beta2/} (shell parameter $R=16$: $142\,177$ states of electric energy $\le16$, $15\,813$ orbits; variance $\le0.005114$ and $0.004926$ against the admitted $0.005563$; tail beyond energy $16$ bounded above by $0.000111027$ and $0.000103519$, the archived ordinary tail being $0.00011102642230226384$). Let $M$ be a Rayleigh lower bound on the ordinary $6\times6$ slice, and let $U,T$ bound the ordinary and the magnetically twisted sixth traces on the $3\times3$ slice. The two electric-parity traces under the transverse reading give $Z(3,6,6)\le H=(U^2+T^2)/2$, while $Z(6,6,6)\ge M^6$, in the same normalization; hence $e(3;2)\le2\log(H/M^3)$. For $e(5;2)$ use the two transverse steps and the time step with $q=5/3$ (Section~\ref{sec:crit}), which give the upper bound $0.033564243676$ even from the printed ceiling on $e(3;2)$; this is below the value $0.033876918202$ stated above, which is the archived one. Then the row ``$x=0.055112$, $s=3$'' of Table~\ref{tab:vals} gives the gap with $N=50$ (since $0.055111183994<0.055112$) and Theorem~\ref{thm:crit}(iii), Theorem~\ref{thm:tori} give the rest. For the tube take $L=6$ and $\mu=0.427936$, so $\mu L=2.567616\ge2.562$; the radii satisfy the three inequalities of Proposition~\ref{prop:ind} ($\rho_3\le0.028352$, $\rho_6\le0.009263$, $\rho_{12}\le0.000756$), as checked at the seed ceiling $0.055112$.
+\end{proof}
+\status{\cert\ for the seed (hypotheses: correctness of the $6j/9j$ identities and of the implementation of the symmetries, IEEE binary64 round-to-nearest with subnormals, no overflow, correct \texttt{sqrt} and \texttt{fsum}, \texttt{nextafter} outward rounding, faithful JSON round trip, intact sources and outputs, no BLAS in the certified quantities); \pseed\ for the consequences}{seed reviewed by Claude Opus 5.5 (\texttt{review-seed-3x3/}, \S6: code correct; independent tests T1--T5 passed; the sum over all orbits and the merge redone; independent rational recomputation gives the same ceiling); the gap by Claude Opus 5.5 (\texttt{review-osare-astra-13/}, \S2: independent code gives $0.427936$, and $0.427942$ with the unrounded seed). The margins are thin: the variance clears the admitted value by an amount above $0.000449$ using the archived enclosure, and the seed clears the ceiling $0.067$ by at least $0.011888816006$. The kernels are inherited from \vv; only the model referees named have read the code. No human review}
+
+\begin{remark}
+In the finite Lean transfer model, the numerical seed hypothesis gives $m\ge0.42791$ on every slice $a\times b$ with $a,b\ge6$ (Section~\ref{sec:lean}); the formal numerical instance uses the tighter seed, a rational chain to $N=30$, the majorant $\hat b$ and its own tail summation bound, which accounts for the difference from $0.427936$.
+\end{remark}
+
+\subsection{The cells in $\beta$}\label{sec:cells}
+The criterion is a statement at fixed $\beta$, and a bound on $e(3;\beta)$ holds for every $\beta$ of a cell if the convex function $\Phi$ below is bounded at the endpoints. The method of the cells (\texttt{cells-to-2/README.md}): on $[a,b]$ with centre $c=(a+b)/2$ and $C=2I_1(\beta)/\beta$, for each cell fix the Rayleigh coefficients at its centre $c$. The raw Rayleigh quotient has numerator bounded below by the partial series $N(x)=C(x)^{72}\mathrm{num}(x)$ with nonnegative coefficients, and denominator $D(x)=\mathrm{den}(x)/C(x)^{36}$. Consequently $Z^{\rm raw}_{6,6,6}(x)\ge(N(x)/D(x))^6$. Set $L(x)=\log N(c)+cs\log(x/c)$, $s=N'(c)/N(c)\ge0$. Convexity of $\log N$ in $\log x$ gives $L(x)\le\log N(x)$, while $s\ge0$ makes $L$ concave in $x$. H\"older gives convexity of $\log Z^{\rm raw}_{3,6,6}$ and $\log D$. The convex function is therefore $\Phi$ (defined in the proof below), which keeps the true tangent; the slope is oriented only in the evaluation of $E(a)$ and $E(b)$. The majorant $Z^{\rm raw}_{3,6,6}\le H\,C^{324}$ is known only at the endpoints, where $\Phi(a)$ and $\Phi(b)$ are bounded by $E(x)=2\log H(x)+432\log C(x)+6\log\mathrm{den}(x)-6L(x)$, $x\in\{a,b\}$; the raw factors $324$ and $36$ give $2\cdot324-6\cdot36=432$. So on the whole cell it suffices to evaluate $E$ at the two endpoints. The partition into ten cells is $[1.80,1.81]$, $[1.81,1.827]$, $[1.827,1.855]$, $[1.855,1.882]$, $[1.882,1.907]$, $[1.907,1.930]$, $[1.930,1.951]$, $[1.951,1.970]$, $[1.970,1.986]$, $[1.986,2.00]$, with the ceiling $e(3)\le0.067$ as target on each. Pointwise ceilings are known at $1.80$, $1.81$ and $2$: $0.045620049587$, $0.050653566119$, $0.055111183994$.
+
+\begin{theorem}[{The interval $(1.80,2]$}]\label{thm:cells}
+Under the hypotheses of the seed certificate of Theorem~\ref{thm:beta2} and of the cell computation (status line below), $e(3;\beta)\le0.061199$ for every $\beta\in[1.80,2]$, with the cell ceilings of Table~\ref{tab:cells}. Consequently, at every fixed $\beta\in(1.80,2]$: $m(S)>0.385981$ for every rectangular slice with both sides $\ge6$, of any aspect ratio, and the limit $\nu$ of Theorem~\ref{thm:tori} along all periodic tori exists, with $\mu=0.385981$. Together with Theorem~\ref{thm:range}, for every $\beta\in(0,2]$, $m(S)>0.385981$ for every slice with both sides $\ge8$.
+\end{theorem}
+\begin{proof}
+On a cell $[a,b]$ with centre $c$, fix the Rayleigh coefficients chosen at $c$. The function $\Phi(x)=2\log Z^{\rm raw}_{3,6,6}(x)+6\log D(x)-6L(x)$, with $D=\mathrm{den}/C^{36}=\int G^2e^{-xS_{\rm sp}}$ and $L$ the tangent at $c$, in $\log x$, of the logarithm of the raw partial Rayleigh numerator (a series of powers of $x$ with nonnegative coefficients), is convex and satisfies $e(3;x)\le\Phi(x)\le\max(\Phi(a),\Phi(b))$. At the endpoints $Z^{\rm raw}_{3,6,6}\le H\,C^{324}$, so $\Phi(a),\Phi(b)$ are bounded by the values $E=2\log H+432\log C+6\log\mathrm{den}-6L$, evaluated with outward rounding (the slope $s=N'(c)/N(c)$ is taken from above at $a$ and from below at $b$). Table~\ref{tab:cells} gives $\max(E(a),E(b))\le0.061199$ on every cell. The criterion (Theorem~\ref{thm:crit}, $s=3$) with the tail (Proposition~\ref{prop:tail}, $N=50$) gives $m>0.385981$ from $e(3)\le0.061199$ (and $m>0.348530$ from the target $0.067$); Theorem~\ref{thm:crit}(iii) and Theorem~\ref{thm:tori} give the rest, and Theorem~\ref{thm:range} gives $0.391332>0.385981$ on $(0,1.80]$ for sides $\ge8$.
+\end{proof}
+\status{\cert\ for the ceilings (hypotheses: those of Theorem~\ref{thm:beta2}, the convexity lemma of the cell, faithful centre data and archived node files, identified by hash; active assertions, correct derivative insertion, correct archived class rows); \pseed\ for the consequences}{Claude Opus 5.5 (\texttt{review-cells-to-2/}): cell lemma checked line by line; directed roundings and assertions of \texttt{collect.py} checked; independent exact-rational recomputation of all twenty endpoint values (own Bessel series, denominator and logarithms; agreement within $7\cdot10^{-12}$, always on the safe side); the eight new nodes rebuilt from their rows (complete coverage, identical merge); provenance keys and archive hashes checked; tangent checked numerically at eight endpoints; gap constant recomputed with independent code. The computation assumes active assertions, correct derivative insertion and correct archived class rows. The referee checked the derivative numerically at eight endpoints and merged the eight nodes from the archived rows. Nine centre jobs and $384$ classes ($8\times48$ class jobs) remain computational inputs; the matrix rows were not recomputed one by one. Code by GPT Astra. No human review}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lcccc}
+\hline
+cell & $E(a)\le$ & $E(b)\le$ & ceiling & margin to $0.067$\\
+\hline
+$[1.800,1.810]$ & $0.049516$ & $0.053460$ & $0.053460$ & $\ge0.013540$\\
+$[1.810,1.827]$ & $0.060279$ & $0.015817$ & $0.060279$ & $\ge0.006721$\\
+$[1.827,1.855]$ & $0.034526$ & $0.033923$ & $0.034526$ & $\ge0.032474$\\
+$[1.855,1.882]$ & $0.034575$ & $0.035009$ & $0.035009$ & $\ge0.031991$\\
+$[1.882,1.907]$ & $0.033692$ & $0.035362$ & $0.035362$ & $\ge0.031638$\\
+$[1.907,1.930]$ & $0.033947$ & $0.037054$ & $0.037054$ & $\ge0.029946$\\
+$[1.930,1.951]$ & $0.035574$ & $0.040380$ & $0.040380$ & $\ge0.026620$\\
+$[1.951,1.970]$ & $0.038873$ & $0.045708$ & $0.045708$ & $\ge0.021292$\\
+$[1.970,1.986]$ & $0.043119$ & $0.051721$ & $0.051721$ & $\ge0.015279$\\
+$[1.986,2.000]$ & $0.050374$ & $0.061199$ & $0.061199$ & $\ge0.005801$\\
+\hline
+\end{tabular}
+\caption{Cell ceilings for $e(3;\beta)$ on $[1.80,2]$ (\cert; upper bounds rounded up, margins rounded down). Nodes $1.80$, $1.81$: archived ceilings ($R=10$ with the refinement of the shell $E=12$); nodes $1.827,\dots,1.986$: $P=8$, $R=16$, $142\,177$ states; node $2$: Theorem~\ref{thm:beta2}. Pointwise node ceilings: $0.045621$, $0.050654$, $0.007020$, $0.009183$, $0.012051$, $0.015740$, $0.020487$, $0.026596$, $0.034441$, $0.043759$, $0.055112$. The drop between $1.81$ and $1.827$ reflects the larger truncation $R$ (the archived variance tail is $75\%$ of the variance), not the model.}\label{tab:cells}
+\end{table}
+
+\begin{remark}[{What remains open on $(1.80,2]$}]
+The string tension: the flux theorem needs $\Delta(4)\le0.0449$, which is not available beyond $1.80$; only the pointwise value of Theorem~\ref{thm:beta2} at $\beta=2$ is. No interpolation in $\beta$ is used outside the convexity argument of the cells, and nothing is said about $\beta>2$ or the continuum.
+\end{remark}
+
+%======================================================================
+\section{Formalisation in Lean}\label{sec:lean}
+Part of the criterion is formalised in Lean~4 with Mathlib (folder \texttt{lean-pilot/}, files \texttt{SpectralGap.lean}, \texttt{SpectralGapTail.lean}, \texttt{SpectralGapNum.lean}; project repository \cite{FrancescatoWorkRepo2026}). According to the coordinator's build record, the build completes without \texttt{sorry}, and \texttt{\#print axioms} on $32$ statements shows only \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}. The statements are in a \emph{finite transfer model} (\texttt{TransferModel}): for positive integer sides, $Z(t,a,b)=\Tr T_{a,b}^t$ for finite real symmetric positive semidefinite matrices with a distinguished positive top eigenvalue, the same $T$ for every $t$; the model assumes the trace identity, symmetry under permutations of the three sides, and coordinate monotonicity of the free-energy density. Label: \proved\ \emph{in the model}.
+
+\paragraph{Formalised.}
+\begin{itemize}
+\item the purity bound (Lemma~\ref{lem:purity}; \texttt{purity\_d}), the common estimate (Lemma~\ref{lem:common}; \texttt{common\_estimate}, with the constants $(1-r^2)\ge15/16$ and $\log r\le-2\log2$ in place of $\log4>4/3$), the transverse step (\texttt{TM.transverse}, from norm monotonicity \texttt{trace\_pow\_mono}), and the time step (\texttt{time\_step});
+\item the hypothesis $H(n)$ over the whole square of side pairs $[2s,2n]^2$ and the induction $H(n)\Rightarrow H(n+1)$ (\texttt{Hyp}, \texttt{TM.hyp\_step}, \texttt{TM.hyp\_step\_dinv}), and the criterion (\texttt{TM.criterion}, \texttt{TM.criterion\_gap}): a gap on every rectangle with both sides $\ge2s$;
+\item the infinite tail (\texttt{TM.tail\_hyp}, \texttt{TM.tail\_gap}), with the majorant $\hat b\ge b$ in place of $b$ for the monotonicity (the referee's correction) and the sum $\sum_{n\ge N}n^{-2}<1/(N-1/2)$ in place of $1/(N-1)$;
+\item the instance at $\beta=2$: from $e(3)\le0.055111183994$ (hypothesis), 27 explicit steps with rational radii checked by \texttt{norm\_num}, then the tail from $N=30$: $m\ge0.42791$ on every slice $a\times b$ with $a,b\ge6$ (\texttt{hyp30\_of\_seed}, \texttt{gap\_beta2}). The value $0.427936$ of the exact computation uses $N=50$ and is not reproduced to six digits in Lean.
+\end{itemize}
+
+\paragraph{Not formalised, hence hypotheses.} (i) The finite model itself: the Wilson transfer matrix is a trace-class operator on an infinite-dimensional space; the identification of $Z$ with a matrix trace, positivity, side symmetry and the Haar computations are not proved in Lean. (ii) All certified seed values, including $e(3;2)$ (a hypothesis \texttt{he}), and the cell interpolation. (iii) \textbf{In this paper the formalisation covers the spectral criterion and the tail of Section~\ref{sec:crit} (of the record \texttt{osare-astra-14/}, its \S1, the iteration over rectangles and the gap).} The Wilson identification and the results of Sections~\ref{sec:AL}--\ref{sec:beta2} are outside the formalisation. The limit along all tori (kernel domination, Lemma~\ref{lem:fixed}, Theorem~\ref{thm:tori}), the quadratic tube estimate (Lemma~\ref{lem:tube}), the tube induction and the string tension are \emph{not} formalised, and neither is the flux theorem; nor (S2)--(S4), (V1), nor the Osterwalder--Schrader step. (iv) No interpolation in $\beta$.
+
+\paragraph{Review.} Built by the coordinator of the project (5\,612 jobs, no \texttt{sorry}; the outcome of the build and of the axiom checks is that recorded by the project, and was not rerun by a referee); the statements have not been read by a referee of another model family. In particular the Lean files do not discharge any hypothesis of the paper and make no theorem unconditional.
+
+%======================================================================
+\section{What this paper does not do}\label{sec:limits}
+\begin{itemize}
+\item \emph{No continuum statement.} All results are at fixed $\beta\le2$ in lattice units; nothing controls $\beta\to\infty$ at fixed physical size. The continuum problem is open here. A note on it \cite{FrancescatoContinuum2026} (hexagon:2612.02333, in moderation) reduces it to a statement on a box of bounded physical size and records a \emph{no-go}: a family of lattice measures (``Wilson at coupling $\varphi(\beta)$'') has all the properties used in a fixed-$\beta$ argument of the present kind, the same seeds and the same asymptotic control, yet violates the seed in the band; hence the induction rule needed to pass from the lattice to the continuum cannot be derived from fixed-$\beta$ inputs alone (the equivalence with a statement on the fixing of the scale is conditional in the referee's report). Our criterion is a fixed-$\beta$ tool of exactly this kind. Its asymptotic seed $s\ge20000$, $e(s)\le0.1301$, giving $s\,m>0.000084$, is arithmetic and conditional on a uniform seed that is not available.
+\item \emph{Only $\beta\le2$ is covered by certificates} (Theorems~\ref{thm:range}, \ref{thm:beta2} and~\ref{thm:cells}); the string tension is obtained on $(0,1.80]$ and at the node $\beta=2$, not on $(1.80,2)$. Nothing above $2$.
+\item \emph{Uniqueness only along periodic tori}; not among all DLR Gibbs measures, no other boundary conditions.
+\item \emph{Hypotheses not discharged.} The seeds on $(0,1.80]$ rest on (H2)--(H5), (I1)--(I3), (N1) of \vv; the seed at $\beta=2$ on the hypotheses of Theorem~\ref{thm:beta2}. The kernels of the three codes have not been independently re-implemented beyond the checks recorded there. No human has refereed any proof, code or Lean file.
+\item \emph{The string tension} is on the lattice at fixed coupling, for coordinate rectangles, as a lower bound; the flux theorem depends on the seed coverage with a thin clearance on $(1.76,1.80]$ ($\ge1.159\cdot10^{-5}$ below $0.0449$). It is not claimed to be sharp. Its mechanism is the known one of \cite[\S18]{SussmanAlpoge2026} with \cite{TomboulisYaffe1985}.\footnote{Priority not claimed for the statements: the directional criterion, the rectangular gap and the limit along all periodic boxes belong to \cite{SussmanAlpoge2026}; the arbitrary-rectangle gap from total purity and clustering in limit points to \cite{ClaudeOspina2026}; the even spatial hypercubes to \cite{Grover2026}; see Section~\ref{sec:intro}.}
+\item \emph{Four dimensions and other gauge groups} are not treated. The criterion of Section~\ref{sec:crit} uses only (M1), (M2) and extends to other models with a positive trace-class transfer matrix and a simple top eigenvalue; a seed is needed in each.
+\end{itemize}
+
+%======================================================================
+\section{Statement on AI assistance, data and code}\label{sec:decl}
+\paragraph{How the work was done.} The author, Alberto Francescato, directed the project and takes responsibility for the text. The mathematics, code, computations and reviews were produced with AI assistance by language models of three families: Claude (Anthropic: Opus~5.5, Sonnet~5.5, Fable), GPT (OpenAI: GPT-6.x in the Sol and Astra variants, via Codex) and DeepSeek. In particular: the criterion in the present form (the improved propagation estimate; the directional-seed statements are asserted in \cite{SussmanAlpoge2026}, which was read in \S18 before this proof was written) and the tube estimate were derived by GPT Astra~6.3 (\texttt{osare-astra-13/}, \texttt{osare-astra-14/}); the $3\times3$ code and the cell plan by GPT Astra~6.3 (\texttt{seed-3x3/}, \texttt{cells-to-2/}); the flux theorem by GPT Astra~6.3 (\texttt{osare-astra-3/}); the Lean files by Claude Opus~5.5; and the referee reports of the criterion, of the tube estimate and of the $\beta=2$ seed by Claude Opus~5.5 (\texttt{review-osare-astra-13/}, \texttt{review-osare-astra-14/}, \texttt{review-seed-3x3/}), of the flux note by GPT/Codex (\texttt{review-note-flux/}). This manuscript was drafted by Claude Sonnet~5.5 from the project records; proofs have been rewritten here from them and rechecked for consistency with their referee reports. The first GPT/Codex review (project folder \texttt{review-paper-new/}) requested substantive corrections; the revised manuscript received a second, independent GPT/Codex review (RPN2, \texttt{review-paper-new-2/}), whose corrections were applied in this version of 17 December. The cell computation was also reviewed by a Claude Opus referee (\texttt{review-cells-to-2/}). The dated reports and the record of changes are included in the archive. All reviews reported here were performed by models; the version with the RPN2 corrections has not itself been re-refereed. Model review status is given per component (the \emph{Review} lines) and for the assembled draft here. Author accountability and review by a human expert are distinct facts: the first is stated here and the second has not taken place. We ask readers to treat every \proved\ label as a claim to be checked.
+
+\paragraph{Verification, in short.} The small-coupling statements (Theorem~\ref{thm:small}) were refereed twice, in this order: by Claude Opus~5.5 (\texttt{review-osare-astra-14/}, an observation of the referee) and by GPT Sol (\texttt{review-sigma-small-beta/}), which confirms the gap and the tension and rewrites the short-period lemma; the coordinator reran its scripts with identical output. Producer and referee of the criterion are from different families (GPT, Claude); the referee's independent code (\texttt{indep.py}, \texttt{indep14.py}) uses different methods for $\exp$ and $\log$ and reproduces the producer's constants. The seed at $\beta=2$ was produced by GPT and reviewed by Claude Opus with independent rational recomputation, but the kernels it uses are those of \vv, read by model referees only. The cell computation on $(1.80,2]$ was refereed by Claude Opus~5.5 (\texttt{review-cells-to-2/}), with an independent recomputation of all endpoint values; the class-job matrix rows were not recomputed one by one. The Lean files have no referee. A replay of a script on the same host tests reproducibility only.
+
+\paragraph{Availability of data and code.} The public repositories contain the sources, logs, reviews and Lean files cited here. The clean repository \cite{FrancescatoCleanRepo2026} (\url{https://github.com/altair-veyr/su2-3d-gap-area-law}, concept DOI \href{https://doi.org/10.5281/zenodo.25188408}{10.5281/zenodo.25188408}; release v1.1.0: \href{https://doi.org/10.5281/zenodo.25200759}{10.5281/zenodo.25200759}; v1.0.0: \href{https://doi.org/10.5281/zenodo.25188409}{10.5281/zenodo.25188409}) holds the stable material behind \vv. The working archive \cite{FrancescatoWorkRepo2026} (\url{https://github.com/altair-veyr/su2-3d-lattice-gap}, concept DOI \href{https://doi.org/10.5281/zenodo.25188355}{10.5281/zenodo.25188355}; v1.1.0: \href{https://doi.org/10.5281/zenodo.25230302}{10.5281/zenodo.25230302}; v1.0.0: \href{https://doi.org/10.5281/zenodo.25188356}{10.5281/zenodo.25188356}) holds the folders of the criterion, the flux note, the $3\times3$ code, the cells and \texttt{lean-pilot/}. The concept DOIs resolve to the latest version; an immutable snapshot containing the sources of this paper has not yet been made. We distinguish replay of scalar bounds from reconstruction of seeds. Commands to reproduce the arithmetic of this paper are in Appendix~\ref{app:repro}. The versioned archive (release DOI to be added at deposit) contains the input and output manifests with full SHA-256 values, the arithmetic and implementation hypotheses (including the BLAS hypotheses of \vv, tied to the exact sources in the release), and the commands for scalar replay, endpoint replay, and regeneration from archived matrix rows. Until that release exists, the chain from the raw data to the flux and node bounds is not reproducible from this paper alone; Appendix~\ref{app:repro} indexes the existing procedures.
+
+%======================================================================
+\appendix
+\section{Reproduction}\label{app:repro}
+All paths are relative to the project root \texttt{mass\_gap\_YM/}; one thread each, no large matrices (seconds to minutes).
+{\small
+\begin{verbatim}
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python -B osare-astra-13/check.py
+    # Table 1, = check.txt (about 1 s)
+.venv/bin/python -B osare-astra-14/check.py
+    # rows beta=2 and (0,1.80], = check.txt
+cd review-osare-astra-13 && ../.venv/bin/python -B indep.py main
+    # ~2 min
+cd ../review-osare-astra-14 && ../.venv/bin/python -B indep14.py
+    # ~6 min (Table 2)
+\end{verbatim}
+}
+For the Lean files: \texttt{cd lean-pilot \&\& lake build} (the three modules \texttt{SpectralGap}, \texttt{SpectralGapTail}, \texttt{SpectralGapNum}; about $6$, $11$, $3$ seconds each on a laptop). SHA-256 of records used (15 December 2026):
+{\small
+\begin{verbatim}
+d443a8f4...22db  osare-astra-13/check.py
+ba940be2...097f  osare-astra-13/check.txt
+d654f5bc...b7    osare-astra-14/check.py
+c72566cb...a002  osare-astra-14/check.txt
+7d94fe5f...ab4   review-osare-astra-14/indep14.txt
+8ea0aff4...f537  review-osare-astra-13/indep_main.txt
+e71d6cfa...a7da  seed-3x3/out_beta2/ref.json
+\end{verbatim}
+Cell register with outcome \texttt{COVERED} (full value):
+\begin{verbatim}
+c1722a2a0979e0d4fe31f3503c78f82a21c39a88ef99ba3b46b15c4b2eb80d99
+   cells-to-2/out/SUMMARY_final2.txt
+\end{verbatim}
+}
+(The full hashes are in the folder \texttt{paper-new-2026/README.md}.)
+
+\paragraph{Index of procedures.} Existing procedures, to be tied to the versioned archive at deposit (all paths from the project root).
+\begin{itemize}
+\item Low-band cells (replay, scalar): \texttt{full-band-corrected/cells\_n2.py 32 0.7} (record: \texttt{review-sigma-small-beta/README.md}).
+\item Flux arithmetic: \texttt{review-osare-astra-3/indep\_flux.py} (record: \texttt{review-note-flux/README.md}).
+\item Node $\beta=2$: merge of the archived shell rows (\texttt{slice3.py}, merge mode), then \texttt{refine.py}, then \texttt{finish.py}, \texttt{audit.py}, \texttt{transfer.py} in \texttt{seed-3x3/}; record in \texttt{review-seed-3x3/README.md}.
+\item Endpoints of the cells on $[1.80,2]$: \texttt{review-cells-to-2/indep\_cells.py}, from the context given in the README of that folder (\texttt{provenance.py}, \texttt{gap\_check.py}, \texttt{tangent\_check.py}, \texttt{run\_endpoints.sh}).
+\end{itemize}
+The v2 hypotheses, including the BLAS ones, are those of \vv\ (\texttt{paper-2026-v3/paper.tex}); the release is to link them to the exact sources.
+
+\begingroup
+\raggedright
+\bibliographystyle{plain}
+\bibliography{refs}
+\endgroup
+\end{document}

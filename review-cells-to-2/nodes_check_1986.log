@@ -1,0 +1,14 @@
+orbits 15813 states 142177 n 34
+1986 m=0: 48/2 files, 15779 rows, per E {10: 120, 12: 663, 14: 2858, 16: 12138}
+1986 m=1: 48/2 files, 15779 rows, per E {10: 120, 12: 663, 14: 2858, 16: 12138}
+progress 0 False 0 CacheInfo(hits=0, misses=1, maxsize=120000, currsize=1) 29.0
+progress 0 False 20 CacheInfo(hits=3019, misses=5060, maxsize=120000, currsize=5060) 33.3
+progress 0 True 0 CacheInfo(hits=0, misses=1, maxsize=120000, currsize=1) 43.3
+progress 0 True 20 CacheInfo(hits=3019, misses=5060, maxsize=120000, currsize=5060) 48.7
+{'mu': '[1.27505430425419, 1.27505430425423]', 'tail_hi': 9.253679799283104e-05, 'var_hi': 0.004611902063216712, 'nu_hi': 0.5567595287357188, 'lambdaN_hi': 1.2814749301872017, 'Z_lo': 4.29701739783175, 'Z_hi': 4.458377843183616, 'excitedN_hi': 0.029785572458844067}
+progress 1 False 0 CacheInfo(hits=0, misses=1, maxsize=120000, currsize=1) 63.4
+progress 1 False 20 CacheInfo(hits=3019, misses=5060, maxsize=120000, currsize=5060) 67.3
+progress 1 True 0 CacheInfo(hits=0, misses=1, maxsize=120000, currsize=1) 77.1
+progress 1 True 20 CacheInfo(hits=3019, misses=5060, maxsize=120000, currsize=5060) 82.5
+{'mu': '[1.27259434293245, 1.27259434293250]', 'tail_hi': 8.642667867728343e-05, 'var_hi': 0.004446740705866149, 'nu_hi': 0.5623595735572195, 'lambdaN_hi': 1.2788552877603236, 'Z_lo': 4.247515301821309, 'Z_hi': 4.406179440374197, 'excitedN_hi': 0.03162893418769481}
+1986 rebuild raw/ref identical (except seconds/rss): [True, True] 97s

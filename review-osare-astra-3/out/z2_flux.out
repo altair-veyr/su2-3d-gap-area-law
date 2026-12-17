@@ -1,0 +1,26 @@
+beta=0.2: M=2  -log(lambda_odd/lambda0) = 5.771855   z_-(M^3) = 3.103667e-03
+beta=0.2: M=3  -log(lambda_odd/lambda0) = 4.868128   z_-(M^3) = 1.404459e-06
+beta=0.2: P^ = log lambda0(3x3)/9 = 2.13910519
+beta=0.35: M=2  -log(lambda_odd/lambda0) = 2.440366   z_-(M^3) = 3.062615e-02
+beta=0.35: M=3  -log(lambda_odd/lambda0) = 3.252995   z_-(M^3) = 2.208908e-04
+beta=0.35: P^ = log lambda0(3x3)/9 = 2.26106723
+beta=0.5: M=2  -log(lambda_odd/lambda0) = 1.020219   z_-(M^3) = 1.377973e-01
+beta=0.5: M=3  -log(lambda_odd/lambda0) = 2.284252   z_-(M^3) = 9.773011e-03
+beta=0.5: P^ = log lambda0(3x3)/9 = 2.45111886
+beta=0.65: M=2  -log(lambda_odd/lambda0) = 0.808608   z_-(M^3) = 3.003133e-01
+beta=0.65: M=3  -log(lambda_odd/lambda0) = 0.786368   z_-(M^3) = 1.986426e-01
+beta=0.65: P^ = log lambda0(3x3)/9 = 2.72603479
+beta=0.8: M=2  -log(lambda_odd/lambda0) = 0.389068   z_-(M^3) = 4.024138e-01
+beta=0.8: M=3  -log(lambda_odd/lambda0) = 0.185918   z_-(M^3) = 4.286080e-01
+beta=0.8: P^ = log lambda0(3x3)/9 = 3.11152269
+beta=1.0: M=2  -log(lambda_odd/lambda0) = 0.158293   z_-(M^3) = 4.603739e-01
+beta=1.0: M=3  -log(lambda_odd/lambda0) = 0.038159   z_-(M^3) = 4.856660e-01
+beta=1.0: P^ = log lambda0(3x3)/9 = 3.69647826
+
+G2 (m-n)eps <= log(1+r_n) - log(1-2z(m))                   casi=  960 violazioni=  0 margine minimo=3.767e-06
+EV (Z+Z^-)/2 >= lambda0^n1  (=> A <= e^delta - 1)          casi=  252 violazioni=  0 margine minimo=-1.421e-14
+DL F(L,m,L) <= (m/L) F(L,L,L)                              casi=  126 violazioni=  0 margine minimo=0.000e+00
+AW a_-(3,m,3) <= a_-(2,m,2)^(9/4)  [log]                   casi=   42 violazioni=  0 margine minimo=8.755e-01
+BM a_-(3,m,3) <= (Z(2,m,2) - e^{4mP^})^(9/4)  [log]        casi=   42 violazioni=  0 margine minimo=1.516e+00
+OD (lambda_odd/lambda0)^M <= z(M,M,M)(1+r_M)  [log]        casi=   12 violazioni=  0 margine minimo=3.510e-01
+ESITO: nessuna violazione

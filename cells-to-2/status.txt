@@ -1,0 +1,22 @@
+node 1800 e3 <= 45620049587e-12
+node 1810 e3 <= 50653566119e-12
+missing/invalid 1827 
+missing/invalid 1855 
+missing/invalid 1882 
+missing/invalid 1907 
+missing/invalid 1930 
+missing/invalid 1951 
+missing/invalid 1970 
+missing/invalid 1986 
+node 2000 e3 <= 55111183994e-12
+PASS 1800 1810 edges <= 49515183329e-12 53459634238e-12 margin >= 13540365762e-12
+OPEN 1810 1827
+OPEN 1827 1855
+OPEN 1855 1882
+OPEN 1882 1907
+OPEN 1907 1930
+OPEN 1930 1951
+OPEN 1951 1970
+OPEN 1970 1986
+OPEN 1986 2000
+INCOMPLETE

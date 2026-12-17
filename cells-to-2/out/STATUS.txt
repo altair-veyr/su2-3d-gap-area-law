@@ -1,0 +1,5 @@
+BKG queue <project root>/cells-to-2/jobs_par.txt — status at 2026-12-16 11:29:10  (host workstation)
+load1 = 1.14 ; own jobs running = 0 / max 30 ; MAXLOAD = 30
+jobs: total 409 ; launched in this run 409 ; skipped (already done) 0 ; done markers 409
+result lines saved: 0 ; last result written: 
+state: FINISHED at 2026-12-16 11:29:10; jobs without a done marker: 0

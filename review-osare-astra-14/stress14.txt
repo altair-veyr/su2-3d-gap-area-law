@@ -1,0 +1,5 @@
+admissible samples: 279810
+max violation A: 0.000e+00
+max violation C: 0.000e+00
+max violation D: -3.261e-04
+max violation B: -4.286e-06

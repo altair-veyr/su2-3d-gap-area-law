@@ -1,0 +1,22 @@
+progress 0 False 0 CacheInfo(hits=0, misses=1, maxsize=120000, currsize=1) 0.4
+progress 0 False 20 CacheInfo(hits=3019, misses=5060, maxsize=120000, currsize=5060) 4.5
+progress 0 False 40 CacheInfo(hits=19488, misses=24264, maxsize=120000, currsize=24264) 21.4
+progress 0 False 60 CacheInfo(hits=49793, misses=44289, maxsize=120000, currsize=44289) 40.5
+progress 0 False 80 CacheInfo(hits=97346, misses=61515, maxsize=120000, currsize=61515) 61.5
+progress 0 False 100 CacheInfo(hits=145221, misses=79674, maxsize=120000, currsize=79674) 83.2
+progress 0 False 120 CacheInfo(hits=199537, misses=95222, maxsize=120000, currsize=95222) 102.9
+progress 0 False 140 CacheInfo(hits=250261, misses=109610, maxsize=120000, currsize=109610) 121.7
+progress 0 True 0 CacheInfo(hits=0, misses=1, maxsize=120000, currsize=1) 134.6
+progress 0 True 20 CacheInfo(hits=3019, misses=5060, maxsize=120000, currsize=5060) 139.9
+{'mu': '[1.17870742735269, 1.17870742735273]', 'tail_hi': 0.00421820157614949, 'var_hi': 0.005189731470697235, 'nu_hi': 0.32395707089644393, 'lambdaN_hi': 1.1847790615222829, 'Z_lo': 2.681850648057076, 'Z_hi': 2.766987645666909, 'excitedN_hi': 0.0011559120242600632}
+progress 1 False 0 CacheInfo(hits=0, misses=1, maxsize=120000, currsize=1) 153.3
+progress 1 False 20 CacheInfo(hits=3019, misses=5060, maxsize=120000, currsize=5060) 157.4
+progress 1 False 40 CacheInfo(hits=19488, misses=24264, maxsize=120000, currsize=24264) 173.6
+progress 1 False 60 CacheInfo(hits=49793, misses=44289, maxsize=120000, currsize=44289) 192.4
+progress 1 False 80 CacheInfo(hits=97346, misses=61515, maxsize=120000, currsize=61515) 212.6
+progress 1 False 100 CacheInfo(hits=145221, misses=79674, maxsize=120000, currsize=79674) 233.7
+progress 1 False 120 CacheInfo(hits=199537, misses=95222, maxsize=120000, currsize=95222) 253.8
+progress 1 False 140 CacheInfo(hits=250261, misses=109610, maxsize=120000, currsize=109610) 272.1
+progress 1 True 0 CacheInfo(hits=0, misses=1, maxsize=120000, currsize=1) 284.6
+progress 1 True 20 CacheInfo(hits=3019, misses=5060, maxsize=120000, currsize=5060) 289.6
+{'mu': '[1.17757882915812, 1.17757882915816]', 'tail_hi': 0.004045590838253401, 'var_hi': 0.004991494924243557, 'nu_hi': 0.3280357971301469, 'lambdaN_hi': 1.1834543348548174, 'Z_lo': 2.66648044257245, 'Z_hi': 2.7485743393912028, 'excitedN_hi': 0.0012460269448543637}

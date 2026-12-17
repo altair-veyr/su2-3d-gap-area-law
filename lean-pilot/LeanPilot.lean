@@ -17,3 +17,6 @@ import LeanPilot.ContinuumGap
 import LeanPilot.SeedSpectral
 import LeanPilot.SeedCriteria
 import LeanPilot.SeedToCP
+import LeanPilot.SpectralGap
+import LeanPilot.SpectralGapTail
+import LeanPilot.SpectralGapNum

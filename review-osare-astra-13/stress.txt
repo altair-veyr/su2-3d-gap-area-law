@@ -1,0 +1,13 @@
+admissible random spectra: 76092
+max violation P   5.551e-17 (<= ~1e-15 means no violation)
+max violation Tr  2.220e-16 (<= ~1e-15 means no violation)
+max violation Ti  1.110e-16 (<= ~1e-15 means no violation)
+max violation C   2.220e-16 (<= ~1e-15 means no violation)
+b increasing on (0,1/4]: True  b(1/4)=2.158223
+max of T_q - d - (q-1)B over grid: 0.000e+00
+max of d^-1(T_q(r)) - r exp((q-1)b(r)) where rhs<=1/4: -5.004e-13
+limiting a* = 0.069820141, x* = d(a*) = 0.130118075 (numerical)
+crude small-step iteration from e(3)<=0.055112 stops at n = (100000, 'ok r=4.94e-324')
+s=3: survival threshold on e(s) (no radius > 1/4 up to n=20000, r_n below r_s) (numerical): sharp OSA13 0.1189, crude 0.0985
+s=30: survival threshold on e(s) (no radius > 1/4 up to n=20000, r_n below r_s) (numerical): sharp OSA13 0.1294, crude 0.0461
+s=300: survival threshold on e(s) (no radius > 1/4 up to n=20000, r_n below r_s) (numerical): sharp OSA13 0.1301, crude 0.0108

@@ -1,0 +1,15 @@
+Table: 10/10 cells, 20/20 endpoints; worst ceiling 0.061198705838; printed 0.061199
+Opus endpoint ceilings and margins fit all printed bounds; 11/11 node ceilings match
+SUMMARY_final2 SHA-256 c1722a2a0979e0d4fe31f3503c78f82a21c39a88ef99ba3b46b15c4b2eb80d99
+Manuscript README: 8/8 recorded SHA-256 values match
+s=3, N=50, e(s)<=0.061199: m>0.385981617197328, finite minimum >= 0.427622544544877
+s=3, N=50, e(s)<=0.061198705838: m>0.385983573198912, finite minimum >= 0.427624500546413
+s=3, N=50, e(s)<=0.067: m>0.348530301009089, finite minimum >= 0.390171230932811
+s=3, N=50, e(s)<=0.055112: m>0.427936857368568, finite minimum >= 0.469577784267314
+s=4, N=50, e(s)<=0.044889: m>0.391332893975876, finite minimum >= 0.432973821206413
+s=20000, N=20000, e(s)<=0.1301: m>4.248015E-9, finite minimum >= empty
+e(5;2) <= 0.033564243676 from Section 3
+BH(f) uniform term >= 0.136522543216
+p=0.00028, area=64: exponent > 0.127823764918672
+p=0.026, area=16: exponent > 0.228103671310040
+p=0.026, area=36: exponent > 0.101379409471129

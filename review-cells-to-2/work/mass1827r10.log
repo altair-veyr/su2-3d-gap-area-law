@@ -1,0 +1,10 @@
+progress 0 False 0 CacheInfo(hits=0, misses=1, maxsize=120000, currsize=1) 1.9
+progress 0 False 20 CacheInfo(hits=3019, misses=5060, maxsize=120000, currsize=5060) 6.0
+progress 0 False 40 CacheInfo(hits=43987, misses=28624, maxsize=120000, currsize=28624) 32.1
+progress 0 False 60 CacheInfo(hits=149265, misses=51636, maxsize=120000, currsize=51636) 61.9
+progress 0 False 80 CacheInfo(hits=247351, misses=76644, maxsize=120000, currsize=76644) 86.3
+progress 1 False 0 CacheInfo(hits=0, misses=1, maxsize=120000, currsize=1) 99.0
+progress 1 False 20 CacheInfo(hits=3019, misses=5060, maxsize=120000, currsize=5060) 101.6
+progress 1 False 40 CacheInfo(hits=43987, misses=28624, maxsize=120000, currsize=28624) 119.2
+progress 1 False 60 CacheInfo(hits=149265, misses=51636, maxsize=120000, currsize=51636) 144.9
+progress 1 False 80 CacheInfo(hits=247351, misses=76644, maxsize=120000, currsize=76644) 169.2

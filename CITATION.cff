@@ -1,14 +1,14 @@
 cff-version: 1.2.0
-message: "If you use this material, please cite the paper (hexagon:2612.00919v2) and this repository. Prepared with substantial AI assistance; checked by model referees only."
-title: "Transfer-matrix gap and area law for 3D SU(2) Wilson lattice gauge theory at 0 <= beta <= 1.80: certificates, code and reviews (v1.1: seeds at fixed physical size, Lean bridge)"
+message: "If you use this material, please cite the paper (hexagon:2612.00919v3) and this repository. Prepared with substantial AI assistance; checked by model referees only."
+title: "Transfer-matrix gap and area law for 3D SU(2) Wilson lattice gauge theory at 0 <= beta <= 1.80: certificates, code and reviews (v1.2: spectral criterion, cells up to beta = 2, string tension, new article; v1.1: seeds at fixed physical size, Lean bridge)"
 authors:
   - family-names: Francescato
     given-names: Alberto
     affiliation: "Independent researcher"
     email: altair_veyr@proton.me
     orcid: "https://orcid.org/0009-0002-5126-9256"
-date-released: 2026-12-14
-version: "1.1.0"
+date-released: 2026-12-17
+version: "1.2.0"
 license: MIT
 doi: "10.5281/zenodo.25188408"
 repository-code: "https://github.com/altair-veyr/su2-3d-gap-area-law"
@@ -16,6 +16,9 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.25188408"
     description: "Zenodo concept DOI (all versions)"
+  - type: other
+    value: "DOI of release 1.2: to be added"
+    description: "Zenodo DOI of release v1.2.0 (not yet assigned)"
   - type: doi
     value: "10.5281/zenodo.25200759"
     description: "Zenodo DOI of release v1.1.0"
@@ -24,4 +27,4 @@ identifiers:
     description: "Zenodo DOI of release v1.0.0"
   - type: url
     value: "https://hexagonmath.org/2612.00919"
-    description: "Hexagon preprint of the paper, version 2 (hexagon:2612.00919v2)"
+    description: "Hexagon preprint of the paper, version 3 (hexagon:2612.00919v3)"

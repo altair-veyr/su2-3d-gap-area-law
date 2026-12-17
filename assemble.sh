@@ -15,7 +15,7 @@ copy() { # copy SRC_SUBDIR DEST_SUBDIR [extra rsync args]
 }
 echo "Assembly plan (dry run unless --do):"
 # Paper (only these four files)
-copy paper-2026-v3 paper --include=paper.tex --include=refs.bib --include=paper.pdf --include=CHANGES.md --exclude='*'
+copy paper-2026-v4 paper --include=paper.tex --include=refs.bib --include=paper.pdf --include=CHANGES.md --exclude='*'
 # Published paper v1 (hexagon:2612.00919): its tex is read by the check scripts of the [1.50, 1.80] certificate under this name
 copy paper-2026 paper-2026 --include=paper.tex --include=refs.bib --include=paper.pdf --exclude='*'
 # Certificate on [1.50, 1.80] (the published paper) and its shared code
@@ -46,6 +46,17 @@ copy lean-pilot lean-pilot --exclude .github --exclude build
 copy review-full-band review-full-band --exclude 'out/*.json'
 copy review-seed-reimpl review-seed-reimpl
 copy review-paper-final review-paper-final
+# Version 1.2: new article (version 1), cells up to beta = 2, spectral criterion, flux note and their referee folders.
+# Excluded: raw .jsonl data, *.partial, cells-to-2/out/logs, cells-to-2/test, replay, LaTeX build files. Folder names stay flat.
+for d in paper-new-2026 osare-astra-13 osare-astra-14 review-osare-astra-13 review-osare-astra-14 review-sigma-small-beta \
+         review-paper-new review-paper-new-2 review-priority-purity osare-astra-3 review-osare-astra-3 review-note-flux; do
+    copy $d $d --exclude '*.jsonl' --exclude '*.partial' --exclude build
+done
+copy note-flux-2026 note-flux-2026 --exclude 'note.aux' --exclude 'note.log' --exclude 'note.blg' --exclude 'note.out'
+# cells-to-2: scripts, plans, node/cell JSON (out/*/*.json), completion markers and the verdict out/SUMMARY_final2.txt
+copy cells-to-2 cells-to-2 --exclude '*.jsonl' --exclude '*.partial' --exclude 'out/logs' --exclude test --exclude replay \
+     --exclude 'out/*/*.ok'
+copy review-cells-to-2 review-cells-to-2 --exclude '*.jsonl' --exclude '*.partial' --exclude full-band-corrected   # symlink not copied
 if [ "$DO" = "--do" ]; then
     # PRIVACY: privacy.py: paths, machine name, prompt references, links to folders not included; files hashed in the paper are never touched
     python3 "$here/privacy.py" "$DEST"

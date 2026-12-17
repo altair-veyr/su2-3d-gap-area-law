@@ -1,0 +1,6 @@
+orbits 15813 states 142177 n (E<=8) 34 max E 16
+m=0: 24 files, 15779 rows = orbits 34..15812, no duplicates, rows per E {10: 120, 12: 663, 14: 2858, 16: 12138}
+m=1: 24 files, 15779 rows = orbits 34..15812, no duplicates, rows per E {10: 120, 12: 663, 14: 2858, 16: 12138}
+m=0 shells (E=10..16): 10: 0.003382, 12: 0.001427, 14: 0.000159, 16: 0.000035; sum 0.005003 (Ritz: E<=8 part = mu^2); author var_hi - tail_hi = 0.005003
+m=1 shells (E=10..16): 10: 0.003261, 12: 0.001377, 14: 0.000151, 16: 0.000033; sum 0.004822 (Ritz: E<=8 part = mu^2); author var_hi - tail_hi = 0.004822
+elapsed 25 s

@@ -1,0 +1,11 @@
+progress 0 False 0 CacheInfo(hits=0, misses=1, maxsize=120000, currsize=1) 43.0
+progress 0 False 20 CacheInfo(hits=3019, misses=5060, maxsize=120000, currsize=5060) 48.7
+progress 0 True 0 CacheInfo(hits=0, misses=1, maxsize=120000, currsize=1) 62.7
+progress 0 True 20 CacheInfo(hits=3019, misses=5060, maxsize=120000, currsize=5060) 70.3
+{'mu': '[1.28519200514144, 1.28519200514148]', 'tail_hi': 0.00011102642230226384, 'var_hi': 0.005113921260147204, 'nu_hi': 0.5980852882806755, 'lambdaN_hi': 1.2926346936419069, 'Z_lo': 4.506118315156061, 'Z_hi': 4.710863808408349, 'excitedN_hi': 0.04576976878735994}
+progress 1 False 0 CacheInfo(hits=0, misses=1, maxsize=120000, currsize=1) 88.5
+progress 1 False 20 CacheInfo(hits=3019, misses=5060, maxsize=120000, currsize=5060) 94.3
+progress 1 True 0 CacheInfo(hits=0, misses=1, maxsize=120000, currsize=1) 108.3
+progress 1 True 20 CacheInfo(hits=3019, misses=5060, maxsize=120000, currsize=5060) 115.7
+{'mu': '[1.28256379180462, 1.28256379180466]', 'tail_hi': 0.0001035183512811374, 'var_hi': 0.004925809299206164, 'nu_hi': 0.6037007719798029, 'lambdaN_hi': 1.2898197612054894, 'Z_lo': 4.451110234177257, 'Z_hi': 4.65288021484295, 'excitedN_hi': 0.048409476614796436}
+<project root>/seed-3x3/out/ref.json ray6.json H [21.306758182678, 21.306758182679] e3 [0.055111183993, 0.055111183994] passes True e3_floor_for_this_mu [-0.065607265263, -0.065607265262]

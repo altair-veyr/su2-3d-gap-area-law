@@ -439,6 +439,63 @@ sui tre file. Tempi (portatile, 4 thread, con un altro agente attivo): `lake env
 cancellato i tre moduli: «Built LeanPilot.SeedSpectral (3.8s)», «SeedCriteria (3.0s)», «SeedToCP (4.2s)», totale 13 s,
 picco 3,3 GB. Restano solo avvisi di stile.
 
+### 13. `LeanPilot/SpectralGap.lean`, `SpectralGapTail.lean`, `SpectralGapNum.lean` — dal difetto al gap su ogni sezione (OSA13, OSA14 §1) (15 dic 2026)
+Fonti: `osare-astra-13/README.md` §1–§3 con `review-osare-astra-13/README.md` §1.1–§1.6 (correzioni del referee
+recepite), `osare-astra-14/README.md` §1 («congelare un lato», rettangoli) con `review-osare-astra-14/README.md` §1.1.
+**Senza `sorry`**, assiomi solo `propext`, `Classical.choice`, `Quot.sound` (`#print axioms` su 32 enunciati in fondo
+ai tre file). Etichetta: **[D, verificato da Lean]** per le implicazioni e per le costanti dell'istanza; il valore del
+seme resta **ipotesi**. I file esistenti non sono toccati (solo tre `import` aggiunti a `LeanPilot.lean`).
+
+**Enunciato in parole.** In un `TransferModel` (stesso β), con d(r) = 2 log(1+r) − log(1+r²),
+T_q(r) = 2q log(1+r) − log(1+r^{2q}): (1) purezza, D ≤ d(r) con 0 ≤ r < 1 ⇒ R ≤ r; (2) stima comune
+(1+S₂)/(1+S_{2q}) ≤ C = (1+r²)/(1+r^{2q}) per q ≥ 1, 0 < r ≤ 1/4; (3) passo trasverso D(n;2n,v) ≤ d(r) ⇒
+D(n;M,v) ≤ T_{M/2n}(r) per M ≥ 2n; passo temporale D(n) ≤ d(r) ⇒ D(n') ≤ d(r^{n'/n}); (4) iterazione n → n+1
+con q = 1 + 1/n **su tutto il quadrato di indici [2s,2n]²** (OSA14 §1), quindi gap su **ogni rettangolo** con lati
+≥ 2s, di qualunque rapporto; (5) coda infinita di OSA13 §2; (6) istanza β = 2: e(3) ≤ 0,055111183994 ⇒
+**m ≥ 0,42791 > 0,4279 su ogni sezione a × b con a, b ≥ 6** (quadrati M ≥ 6 compresi).
+
+| Lean | Enunciato | Fonte |
+|---|---|---|
+| `dfun`, `Tq`, `dinv`, `Cq` | d(r), T_q(r), d⁻¹ = `rr ∘ exp` (ramo crescente su [0,1]), C | OSA13 §1; review §1.1 |
+| `dinv_dfun`, `dfun_dinv`, `dinv_le`, `le_dfun_dinv` | d⁻¹(d(r)) = r su [0,1]; d(d⁻¹(y)) = y e d⁻¹(y) ∈ [0,1] per 0 ≤ y ≤ log 2; d⁻¹ è il raggio minimo | review §1.1 |
+| `dfun_le_dfun`, `le_of_dfun_le`, `dfun_le_Tq`, `Tq_mono_q` | d crescente su [0,1]; d ≤ T_q (q ≥ 1); T_q crescente in q | review §1.5 |
+| `purity_d` | D(t) ≤ d(r), 0 ≤ r < 1 ⇒ R_t ≤ r (tramite `slice_purity`) | OSA13 §1; review §1.1 |
+| `key_factor`, `tangent_rpow`, `f_mono`, `common_estimate` | (2q−1)C r^{2q−2} ≤ 1; x − Cx^{2q−1} crescente su [0,r]; 1 + S₂ ≤ C(1 + S_{2q}) | OSA13 §1; review §1.2 (costante log 4 ≥ 16/15) |
+| `TM.transverse` | D(n;2n,v) ≤ d(r) ⇒ D(n;M,v) ≤ T_{M/2n}(r), M ≥ 2n (`mono` = `trace_pow_mono`) | OSA13 §1; review §1.3 |
+| `time_scalar`, `time_step` | D(n) ≤ d(r) ⇒ D(n') ≤ d(r^{n'/n}) a sezione fissa (ogni coppia contiene un eccitato) | OSA13 §1; review §1.4 |
+| `GapGe`, `gap_of_a` | m ≥ μ ⇔ λ_i ≤ e^{−μ}λ₀ per i ≠ 0; R_t ≤ ρ ⇒ m ≥ −log(ρ)/t | OSA13 §1 |
+| `Hyp`, `TM.hyp_start`, `TM.hyp_gap` | H(n): D(n;a,b) ≤ d(ρ) per 2s ≤ a,b ≤ 2n; e(s) ≤ d(ρ) ⇒ H(s); H(n) ⇒ m ≥ −log(ρ)/n su ogni a × b del quadrato (per 2n ≤ M ≤ 2n+2 si legge H(n+1): m_M ≥ −log(r_{n+1})/(n+1)) | OSA13 §1; OSA14 §1 |
+| `TM.hyp_step`, `TM.hyp_step_dinv` | H(n) ⇒ H(n+1) con T_q(r) ≤ d(u), T_q(u) ≤ d(v), r' ≥ v^q, raggi ≤ 1/4; versione letterale u = d⁻¹T_q(r), v = d⁻¹T_q(u), r' = v^q | OSA13 §1; OSA14 §1; review-OSA14 §1.1 |
+| `TM.criterion`, `TM.criterion_gap` | successioni ammissibili per ogni n ≥ s e seme e(s) ≤ d(r_s) ⇒ H(n) ∀ n ≥ s; se −log(r_n)/n ≥ m ∀ n ⇒ gap ≥ m su ogni rettangolo con lati ≥ 2s | OSA13 §1; OSA14 §1 |
+| `Bf`, `Tq_le_concave` | concavità in q: T_q(r) ≤ d(r) + (q−1)B(r) (AM–GM pesata) | OSA13 §2; review §1.5 |
+| `gfun`, `gfun_mono`, `dfun_exp_ge` | r d′(r) crescente su [0,1/4]; d(r e^t) ≥ d(r) + t·r d′(r) (teorema del valor medio) | OSA13 §2; review §1.5 |
+| `bhat`, `negMulLog_mono`, `bhat_mono`, `B_le_bhat_g`, `Tq_le_dfun_exp` | b̂(r) = (1+r)(1+r²−r log r)/(1−r) ≥ b(r), crescente (fattori positivi crescenti, −r log r crescente); d⁻¹T_q(r) ≤ r e^{(q−1)β} per β ≥ b̂(r) | OSA13 §2; **correzione 1 di review §1.6** |
+| `Lseq`, `inv_sq_le`, `TM.tail_hyp`, `TM.tail_gap` | coda da H(N): c₁ ≥ b̂(ρ), c₂ ≥ b̂(ρe^{c₁/N}), −log ρ ≥ c(1+1/N) ⇒ H(n) ∀ n ≥ N e gap ≥ −log(ρ)/N − c/(N − 1/2) | OSA13 §2 (con Σ_{n≥N} n⁻² < 1/(N−1/2) invece di 1/(N−1)) |
+| `Tq_le_dfun_of_pow`, `hyp_step_num`, `chain_3` … `chain_29` | 27 passi espliciti n → n+1 con razionali (X ≥ (1+r)^{2q}, Y ≤ r^{2q} via potenze intere), tutti controllati da `norm_num` | OSA13 §3, riga 1; `check.py` |
+| `hyp30_of_seed`, `gap_beta2` | **e(3) ≤ 0,055111183994 ⇒ H(30) con r₃₀ = 3,47158238049·10⁻⁷ ⇒ m ≥ 0,42791 su ogni a × b, a, b ≥ 6** | OSA13 §3 (0,427936); OSA14 tabella, riga β = 2; review-OSA13 §2 (0,427942) |
+
+**Osservazioni.** (a) La monotonia di b (correzione 1 del referee) non serve nella forma originale: uso il
+maggiorante b̂ ≥ b (log(1+r) ≤ r), prodotto di fattori positivi crescenti; −r log r crescente su (0,1/4] è dimostrato
+direttamente (x e^{−x} decresce per x ≥ 1). (b) La costante «log 4 > 4/3» è sostituita da log r ≤ −2 log 2 < −4/3 e
+(1−r²) ≥ 15/16 (correzione 2). (c) L'istanza usa N = 30 anziché 50: con la somma Σ_{n≥N} n⁻² < 1/(N − 1/2)
+(1/n² ≤ 1/(n−1/2) − 1/(n+1/2)) bastano 27 passi espliciti; c₁ = c₂ = 1,00002, −log r₃₀ ≥ 14,8734 (Lean: e < 2,7182818286
+e Taylor), G/N ≥ 0,42798. Il valore di OSA13 0,427936 (con N = 50) non è riprodotto alla sesta cifra: Lean certifica
+0,42791. (d) Raggi razionali generati in Python (`Fraction`, arrotondamento verso l'esterno, 12 cifre) e ricontrollati
+da Lean; nessuna aritmetica in virgola mobile entra nella prova. (e) Il gap è nella forma λ_i ≤ e^{−m}λ₀ per ogni
+i ≠ 0, quindi include la non degenerazione di λ₀.
+
+**Che cosa resta ipotesi.** (i) Il modello `TransferModel`: fette di dimensione finita, Z(t,a,b) = Tr T_{a,b}^t con
+T simmetrica PSD, simmetria per permutazione dei tre lati (isotropia), stessa T per ogni t (review §3.2, punti 1–2).
+Nessuna misura di Haar, nessuna dimensione infinita, nessun settore elettrico esplicito (la traccia deve sommare tutti i
+settori, come nel seme). (ii) Il valore certificato e(3) ≤ 0,055111183994 a β = 2 (ipotesi T1–T5, binary64,
+ricombinazione di `review-seed-3x3/` §6): entra come ipotesi `he`. (iii) Di OSA14 è formalizzato solo §1 (rettangoli,
+gap); il limite su tutti i tori (§1, «Limit on all tori», dominazione del nucleo), la stima dei tubi e la tensione di
+stringa (§2–§3, S1–S4, V1) **non** sono in Lean. (iv) Nessuna interpolazione in β, nessun continuo.
+**Verifica:** `cd lean-pilot && export PATH=$HOME/.elan/bin:$PATH && LEAN_NUM_THREADS=4 lake build`; `grep -c sorry`
+dà 0 sui tre file. Tempi (portatile, 4 thread): `lake build` dopo aver cancellato i tre moduli: «Built
+LeanPilot.SpectralGap (5.7s)», «SpectralGapTail (11s)», «SpectralGapNum (2.5s)»; `lake env lean`: 5,9 s / 11,4 s /
+2,9 s, picco 3,4 GB RSS per file (745, 359, 426 righe). Restano solo avvisi di stile (righe > 100 caratteri).
+
 ## Che cosa resta fuori
 - Pezzo 1: il caso complesso hermitiano (qui solo reale simmetrico, che è il caso del nucleo di trasferimento reale);
   la versione in dimensione infinita (operatori di classe traccia su L² della fetta);
@@ -890,6 +947,63 @@ on the three files. Times (laptop, 4 threads, with another agent running): `lake
 RSS, 433 lines), SeedCriteria 2.2–3.5 s (3.3 GB, 463 lines), SeedToCP 1.5–4.7 s (3.3 GB, 349 lines); `lake build` after
 deleting the three modules: "Built LeanPilot.SeedSpectral (3.8s)", "SeedCriteria (3.0s)", "SeedToCP (4.2s)", total 13 s,
 peak 3.3 GB. Only style warnings remain.
+
+### 13. `LeanPilot/SpectralGap.lean`, `SpectralGapTail.lean`, `SpectralGapNum.lean` — from the defect to the gap on every slice (OSA13, OSA14 §1) (15 Dec 2026)
+Sources: `osare-astra-13/README.md` §1–§3 with `review-osare-astra-13/README.md` §1.1–§1.6 (referee corrections
+adopted), `osare-astra-14/README.md` §1 ("freezing a side", rectangles) with `review-osare-astra-14/README.md` §1.1.
+**No `sorry`**, axioms only `propext`, `Classical.choice`, `Quot.sound` (`#print axioms` on 32 statements at the end
+of the three files). Label: **[D, verified by Lean]** for the implications and for the constants of the instance; the
+seed value remains a **hypothesis**. Existing files untouched (only three `import`s added to `LeanPilot.lean`).
+
+**Statement in words.** In a `TransferModel` (same β), with d(r) = 2 log(1+r) − log(1+r²),
+T_q(r) = 2q log(1+r) − log(1+r^{2q}): (1) purity, D ≤ d(r) with 0 ≤ r < 1 ⇒ R ≤ r; (2) common estimate
+(1+S₂)/(1+S_{2q}) ≤ C = (1+r²)/(1+r^{2q}) for q ≥ 1, 0 < r ≤ 1/4; (3) transverse step D(n;2n,v) ≤ d(r) ⇒
+D(n;M,v) ≤ T_{M/2n}(r) for M ≥ 2n; time step D(n) ≤ d(r) ⇒ D(n') ≤ d(r^{n'/n}); (4) iteration n → n+1 with
+q = 1 + 1/n **on the whole index square [2s,2n]²** (OSA14 §1), hence a gap on **every rectangle** with sides ≥ 2s, of
+any aspect ratio; (5) the infinite tail of OSA13 §2; (6) instance β = 2: e(3) ≤ 0.055111183994 ⇒
+**m ≥ 0.42791 > 0.4279 on every slice a × b with a, b ≥ 6** (squares M ≥ 6 included).
+
+| Lean | Statement | Source |
+|---|---|---|
+| `dfun`, `Tq`, `dinv`, `Cq` | d(r), T_q(r), d⁻¹ = `rr ∘ exp` (increasing branch on [0,1]), C | OSA13 §1; review §1.1 |
+| `dinv_dfun`, `dfun_dinv`, `dinv_le`, `le_dfun_dinv` | d⁻¹(d(r)) = r on [0,1]; d(d⁻¹(y)) = y and d⁻¹(y) ∈ [0,1] for 0 ≤ y ≤ log 2; d⁻¹ is the smallest radius | review §1.1 |
+| `dfun_le_dfun`, `le_of_dfun_le`, `dfun_le_Tq`, `Tq_mono_q` | d increasing on [0,1]; d ≤ T_q (q ≥ 1); T_q increasing in q | review §1.5 |
+| `purity_d` | D(t) ≤ d(r), 0 ≤ r < 1 ⇒ R_t ≤ r (via `slice_purity`) | OSA13 §1; review §1.1 |
+| `key_factor`, `tangent_rpow`, `f_mono`, `common_estimate` | (2q−1)C r^{2q−2} ≤ 1; x − Cx^{2q−1} increasing on [0,r]; 1 + S₂ ≤ C(1 + S_{2q}) | OSA13 §1; review §1.2 (constant log 4 ≥ 16/15) |
+| `TM.transverse` | D(n;2n,v) ≤ d(r) ⇒ D(n;M,v) ≤ T_{M/2n}(r), M ≥ 2n (`mono` = `trace_pow_mono`) | OSA13 §1; review §1.3 |
+| `time_scalar`, `time_step` | D(n) ≤ d(r) ⇒ D(n') ≤ d(r^{n'/n}) on a fixed slice (every pair contains an excitation) | OSA13 §1; review §1.4 |
+| `GapGe`, `gap_of_a` | m ≥ μ ⇔ λ_i ≤ e^{−μ}λ₀ for i ≠ 0; R_t ≤ ρ ⇒ m ≥ −log(ρ)/t | OSA13 §1 |
+| `Hyp`, `TM.hyp_start`, `TM.hyp_gap` | H(n): D(n;a,b) ≤ d(ρ) for 2s ≤ a,b ≤ 2n; e(s) ≤ d(ρ) ⇒ H(s); H(n) ⇒ m ≥ −log(ρ)/n on every a × b of the square (for 2n ≤ M ≤ 2n+2 read H(n+1): m_M ≥ −log(r_{n+1})/(n+1)) | OSA13 §1; OSA14 §1 |
+| `TM.hyp_step`, `TM.hyp_step_dinv` | H(n) ⇒ H(n+1) given T_q(r) ≤ d(u), T_q(u) ≤ d(v), r' ≥ v^q, radii ≤ 1/4; literal version u = d⁻¹T_q(r), v = d⁻¹T_q(u), r' = v^q | OSA13 §1; OSA14 §1; review-OSA14 §1.1 |
+| `TM.criterion`, `TM.criterion_gap` | admissible sequences for every n ≥ s and seed e(s) ≤ d(r_s) ⇒ H(n) ∀ n ≥ s; if −log(r_n)/n ≥ m ∀ n ⇒ gap ≥ m on every rectangle with sides ≥ 2s | OSA13 §1; OSA14 §1 |
+| `Bf`, `Tq_le_concave` | concavity in q: T_q(r) ≤ d(r) + (q−1)B(r) (weighted AM–GM) | OSA13 §2; review §1.5 |
+| `gfun`, `gfun_mono`, `dfun_exp_ge` | r d′(r) increasing on [0,1/4]; d(r e^t) ≥ d(r) + t·r d′(r) (mean value theorem) | OSA13 §2; review §1.5 |
+| `bhat`, `negMulLog_mono`, `bhat_mono`, `B_le_bhat_g`, `Tq_le_dfun_exp` | b̂(r) = (1+r)(1+r²−r log r)/(1−r) ≥ b(r), increasing (positive increasing factors, −r log r increasing); d⁻¹T_q(r) ≤ r e^{(q−1)β} for β ≥ b̂(r) | OSA13 §2; **correction 1 of review §1.6** |
+| `Lseq`, `inv_sq_le`, `TM.tail_hyp`, `TM.tail_gap` | tail from H(N): c₁ ≥ b̂(ρ), c₂ ≥ b̂(ρe^{c₁/N}), −log ρ ≥ c(1+1/N) ⇒ H(n) ∀ n ≥ N and gap ≥ −log(ρ)/N − c/(N − 1/2) | OSA13 §2 (with Σ_{n≥N} n⁻² < 1/(N−1/2) instead of 1/(N−1)) |
+| `Tq_le_dfun_of_pow`, `hyp_step_num`, `chain_3` … `chain_29` | 27 explicit steps n → n+1 with rationals (X ≥ (1+r)^{2q}, Y ≤ r^{2q} via integer powers), all checked by `norm_num` | OSA13 §3, row 1; `check.py` |
+| `hyp30_of_seed`, `gap_beta2` | **e(3) ≤ 0.055111183994 ⇒ H(30) with r₃₀ = 3.47158238049·10⁻⁷ ⇒ m ≥ 0.42791 on every a × b, a, b ≥ 6** | OSA13 §3 (0.427936); OSA14 table, row β = 2; review-OSA13 §2 (0.427942) |
+
+**Remarks.** (a) The monotonicity of b (referee correction 1) is not needed in its original form: I use the majorant
+b̂ ≥ b (log(1+r) ≤ r), a product of positive increasing factors; −r log r increasing on (0,1/4] is proved directly
+(x e^{−x} decreases for x ≥ 1). (b) The constant "log 4 > 4/3" is replaced by log r ≤ −2 log 2 < −4/3 and
+(1−r²) ≥ 15/16 (correction 2). (c) The instance uses N = 30 instead of 50: with Σ_{n≥N} n⁻² < 1/(N − 1/2)
+(1/n² ≤ 1/(n−1/2) − 1/(n+1/2)) 27 explicit steps suffice; c₁ = c₂ = 1.00002, −log r₃₀ ≥ 14.8734 (Lean: e < 2.7182818286
+and Taylor), G/N ≥ 0.42798. The OSA13 value 0.427936 (with N = 50) is not reproduced to the sixth digit: Lean
+certifies 0.42791. (d) Rational radii generated in Python (`Fraction`, outward rounding, 12 digits) and rechecked by
+Lean; no floating point enters the proof. (e) The gap is stated as λ_i ≤ e^{−m}λ₀ for every i ≠ 0, so it includes
+non-degeneracy of λ₀.
+
+**What remains a hypothesis.** (i) The `TransferModel`: finite-dimensional slices, Z(t,a,b) = Tr T_{a,b}^t with T
+symmetric PSD, permutation symmetry of the three sides (isotropy), the same T for every t (review §3.2, items 1–2). No
+Haar measure, no infinite dimension, no explicit electric sectors (the trace must sum all sectors, as in the seed).
+(ii) The certified value e(3) ≤ 0.055111183994 at β = 2 (hypotheses T1–T5, binary64, recoupling of
+`review-seed-3x3/` §6): it enters as the hypothesis `he`. (iii) Only §1 of OSA14 is formalized (rectangles, gap); the
+limit over all tori (§1, "Limit on all tori", kernel domination), the tube estimate and the string tension (§2–§3,
+S1–S4, V1) are **not** in Lean. (iv) No β-interpolation, no continuum.
+**Check:** `cd lean-pilot && export PATH=$HOME/.elan/bin:$PATH && LEAN_NUM_THREADS=4 lake build`; `grep -c sorry`
+gives 0 on the three files. Times (laptop, 4 threads): `lake build` after deleting the three modules: "Built
+LeanPilot.SpectralGap (5.7s)", "SpectralGapTail (11s)", "SpectralGapNum (2.5s)"; `lake env lean`: 5.9 s / 11.4 s /
+2.9 s, peak 3.4 GB RSS per file (745, 359, 426 lines). Only style warnings remain (lines > 100 characters).
 
 ## What is left out
 - Piece 1: the complex Hermitian case (here only real symmetric, the case of a real transfer kernel); the

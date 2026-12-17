@@ -1,0 +1,18 @@
+1827 run_par key ok | jsonl 48 prefix {'73a1e9ecdc6b3472c63c'} recomputed queue3 key 73a1e9ecdc6b3472c63c
+1855 run_par key ok | jsonl 48 prefix {'59a9375040d43ed407ca'} recomputed queue3 key 59a9375040d43ed407ca
+1882 run_par key ok | jsonl 48 prefix {'d821bf1847af7e311550'} recomputed queue3 key d821bf1847af7e311550
+1907 run_par key ok | jsonl 48 prefix {'7bfc176ac60b57c2f4ce'} recomputed queue3 key 7bfc176ac60b57c2f4ce
+1930 run_par key ok | jsonl 48 prefix {'732d5f7fe8cb1c48d1a1'} recomputed queue3 key 732d5f7fe8cb1c48d1a1
+1951 run_par key ok | jsonl 48 prefix {'bb74b946ed5187f313ed'} recomputed queue3 key bb74b946ed5187f313ed
+1970 run_par key ok | jsonl 48 prefix {'24aafe33be9b8d2b8b70'} recomputed queue3 key 24aafe33be9b8d2b8b70
+1986 run_par key ok | jsonl 48 prefix {'0e332ee050f9d8264249'} recomputed queue3 key 0e332ee050f9d8264249
+1810 run_par key ok
+ALL KEYS MATCH LOCAL SOURCES
+# sha256 of archive inputs
+e71d6cfafd0b6cf589483258f7d3ea10e30c194bad00efdff89a6cf91e7bc7da  seed-3x3/out_beta2/ref.json
+682e2a08983824e382ca2694fdaac16bd5e5b4d32dd9dd36000b0c81c5c083f1  seed-3x3/ray6.json
+38cf24fe57fa410e6ac6c6452eefad657e7e6eeb274831855a6e857e4d1b0552  seed-3x3/plus18.json
+ed92715c13e59afad97d27cf7af7652d75b0a1edc660d60f7b7dbe262a201909  seed-3x3/ray18.json
+69f13b35f242dc5627a8186567f199bde303ee01a71ce77dd13d5eec080779bd  seed-3x3/plus181.json
+1defb90794592adb462d3b39ebd64544c8ff2a96dae599ae212e1eaaca20cf4f  seed-3x3/ray181.json
+9ee4c4c3316633a588d0b93464c941355462de3991c82e5051aa549c3f9d7c25  cells-to-2/mid1805.json

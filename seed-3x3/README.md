@@ -1,8 +1,8 @@
 # OSA10 · Fetta dispari 3×3
 
-> **Nota del referee (Claude Opus, 14 dic, `review-seed-3x3/`): codice 3×3 corretto; e(3) a β = 1,5 / 1,8 / 1,81 ed e(5) a β = 1,8 / 1,81 confermati in razionali esatti. β = 2 aperto (e(3) ≤ 0,541696; sonda R = 12 del referee: ≤ 0,1374).**
+> **Nota del referee (Claude Opus, 14 dic, `review-seed-3x3/`): codice 3×3 corretto; e(3) a β = 1,5 / 1,8 / 1,81 ed e(5) a β = 1,8 / 1,81 confermati in razionali esatti. **β = 2 CHIUSO il 14–15 dic con R = 16 (`out_beta2/`, referee §6): e(3; 2) ≤ 0,055111183994 < 0,067 ⇒ e(5; 2) ≤ 0,033876918202 < 0,05 [cert, rivisto].**
 
-> **Referee note (Claude Opus, 14 Dec, `review-seed-3x3/`): 3×3 code correct; e(3) at β = 1.5 / 1.8 / 1.81 and e(5) at β = 1.8 / 1.81 confirmed in exact rationals. β = 2 open (e(3) ≤ 0.541696; referee probe R = 12: ≤ 0.1374).**
+> **Referee note (Claude Opus, 14 Dec, `review-seed-3x3/`): 3×3 code correct; e(3) at β = 1.5 / 1.8 / 1.81 and e(5) at β = 1.8 / 1.81 confirmed in exact rationals. **β = 2 CLOSED on 14–15 Dec with R = 16 (`out_beta2/`, referee §6): e(3; 2) ≤ 0.055111183994 < 0.067 ⇒ e(5; 2) ≤ 0.033876918202 < 0.05 [cert, reviewed].**
 
 
 **[cert] Certificato con ipotesi, non rivisto.** SU(2) Wilson periodico in tre dimensioni, Haar unitaria, Z divisa per $c_0^{3V}$, $c_0=2I_1(β)/β$. Ogni riga è puntuale. Occorre un referee di altro modello.

@@ -1,0 +1,23 @@
+Package amsthm Warning: The \qedhere command may not work correctly here on inp
+Package amsthm Warning: The \qedhere command may not work correctly here on inp
+Underfull \hbox (badness 2846) in paragraph at lines 294--295
+Overfull \hbox (31.35475pt too wide) in paragraph at lines 447--456
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+Underfull \hbox (badness 1057) in paragraph at lines 565--566
+Overfull \hbox (16.03568pt too wide) in paragraph at lines 604--604
+Overfull \hbox (44.77934pt too wide) in paragraph at lines 604--604
+Overfull \hbox (44.77934pt too wide) in paragraph at lines 604--604
+Overfull \hbox (18.13565pt too wide) in paragraph at lines 613--613
+Overfull \hbox (18.13565pt too wide) in paragraph at lines 613--613
+Overfull \hbox (2.3857pt too wide) in paragraph at lines 613--613
+Output written on paper.pdf (25 pages, 661526 bytes).
+Supplied PDF pages: 25
+Identical extracted text and pagination: True
+Unresolved reference markers: 0
+in the telescoping product is e−e(s) . The rStation preprint of Claude, operated by Ospina [1,
+[1] Juan Claude (Anthropic), operated by Ospina. Total-purity recursion, arbitrary aspect

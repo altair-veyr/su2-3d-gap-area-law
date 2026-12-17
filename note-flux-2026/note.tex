@@ -1,0 +1,303 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hmargin=27mm,vmargin=25mm]{geometry}
+\usepackage{mathtools,amssymb,amsthm,booktabs,longtable,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\urlstyle{same}
+\Urlmuskip=0mu plus 2mu\relax
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\proved}{{\normalfont\textsc{proved}}}
+\newcommand{\pcert}{{\normalfont\textsc{proved given the certificate}}}
+\newcommand{\cert}{{\normalfont\textsc{certified under stated hypotheses}}}
+\newcommand{\numer}{{\normalfont\textsc{numerical}}}
+\newcommand{\conj}{{\normalfont\textsc{conjecture}}}
+\newcommand{\asserted}{{\normalfont\textsc{asserted by others}}}
+
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\ds}{\delta_s}
+\newcommand{\status}[2]{\par\nobreak\smallskip{\raggedright\noindent\textit{Status:} #1. \textit{Review:} #2.\par}\smallskip}
+\newcommand{\fp}[1]{{\urlstyle{tt}\path{#1}}}
+\newcommand{\vv}{\ensuremath{\mathsf{v2}}}
+
+\title{The flux cost and a strengthened area law\\ for three-dimensional Wilson $SU(2)$ lattice gauge theory\\ at $0\le\beta\le1.80$\\[2pt] \large A complement to hexagon:2612.00919v2}
+\author{Alberto Francescato\thanks{Independent researcher. Contact: \href{mailto:altair_veyr@proton.me}{\texttt{altair\_veyr@proton.me}}.}\\ \small Independent researcher; Vega project (\fp{mass_gap_YM})\\ \small Prepared with AI assistance; see Section~\ref{sec:decl}}
+\date{Version 1, 16 December 2026 \quad --- \quad not peer reviewed}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+Let $\Delta(4;\beta)=8\log Z_{4^3}-\log Z_{8^3}$ be the cubic doubling defect of pure three-dimensional Wilson $SU(2)$ lattice gauge theory on periodic tori. We show that $\Delta(4;\beta)\le0.0449$ implies, for every integer $M\ge4$ (dyadic or not), that the weight of a centre twist on the $M^3$ torus is at most $e^{-sM^2}$, that the lowest energy of the centre-odd sector on an $M\times M$ slice is at least $sM$, and that every weak limit point of periodic cubes of growing side obeys $0\le\langle W_{R,T}\rangle\le e^{-sRT}$ for coordinate rectangles, where $s=\log(1/0.00028)/64>0.127823$. Combined with the certificates of hexagon:2612.00919v2, which give $\Delta(4)\le0.0449$ on $0<\beta\le1.80$ (a guaranteed minimum clearance of at least $1.1592240\times10^{-5}$ from the seed threshold), this is an area law with string-tension exponent $\sigma>0.127823$, uniform on the whole range, where the elementary Theorem~AL of that paper gives $\sigma>0.0170$ and the strong tension $\sigma^+>0.0431$ is conditional on a numerical recursion. The argument re-optimises the transfer-matrix and tube method of Sussman--Alp\"oge \S18; Lemma~18.11(d) there supplies the arbitrary-period version of the twist-to-area step, an implication due to Tomboulis and Yaffe. The theorem is proved given the seed; its constants are certified in exact rational arithmetic; the seed hypothesis is certified under the hypotheses of the parent paper. Nothing here concerns the continuum limit or four dimensions. The work was done with AI assistance and has been checked by model referees only.
+\end{abstract}
+
+\section{Statement}\label{sec:statement}
+
+\paragraph{Context.} This note complements \cite{Francescato2026v2} (``\vv''), to which we refer for the setting, the notation, the labels of status and the certified seeds. Throughout, $SU(2)$ Wilson theory on periodic tori in three dimensions, weight $\exp(\tfrac\beta2\tr U_p)$ per plaquette, lattice units, fixed $\beta$ \cite{Wilson1974}. For a box $\mathbf n=(n_1,n_2,n_3)$ write $Z(\mathbf n)$, $F=\log Z$, $|\mathbf n|=n_1n_2n_3$, $P=\inf_{\mathbf n}F(\mathbf n)/|\mathbf n|$ (the pressure), $\delta(\mathbf n)=F(\mathbf n)-|\mathbf n|P\ge0$, $\delta_L=\delta(L,L,L)$, and $\Delta(n)=8F(n,n,n)-F(2n,2n,2n)$. Let $Z^-(\mathbf n)$ be the partition function with the sign of $\tr U_p$ reversed on a column of plaquettes of the $(1,3)$-plane running along direction~$2$, and
+\[
+ z(\mathbf n)=z_-(\mathbf n)=\frac{Z-Z^-}{2Z}\in[0,\tfrac12]
+\]
+the normalised odd electric-flux weight associated with the twist. Put
+\[
+ q=0.00028,\qquad s=\frac{\log(1/q)}{64}=0.1278237\ldots>0.127823 .
+\]
+
+\begin{theorem}[Flux theorem]\label{thm:flux}
+Let $\beta>0$ and assume $\Delta(4;\beta)\le0.0449$. Then for every integer $M\ge4$:
+\begin{enumerate}
+\item[(a)] $z_-(M,M,M)\le e^{-sM^2}$.
+\item[(b)] On the $M\times M$ slice, let $\lambda_0$ be the top eigenvalue of the physical transfer matrix and $\lambda_{\rm odd}$ its largest eigenvalue in the sector odd under the centre-sign operator of the spatial direction of the twist plane (either choice). Then $-\log(\lambda_{\rm odd}/\lambda_0)\ge sM>0.127823\,M$.
+\item[(c)] On the periodic $M^3$ torus, for a rectangle $W_{R,T}$ in a coordinate plane with $R\le M/2$, $T\le M-1$: $0\le\langle W_{R,T}\rangle_M\le8^{T/M}e^{-sRT}$. Hence in every weak limit point $\nu$ of periodic cubes of side $M_k\to\infty$ (no dyadic restriction; existence of a limit of tensions not assumed), $0\le\nu(W_{R,T})\le e^{-sRT}$.
+\end{enumerate}
+\end{theorem}
+\status{\proved\ given the seed hypothesis $\Delta(4)\le0.0449$ and the inputs F1--F7 of Section~\ref{sec:inputs}; the numerical constants are \pcert\ (Section~\ref{sec:constants})}{referee ROA3 (Claude Opus~5.5, folder \fp{review-osare-astra-3/}, 13 December): ``correct with editorial corrections'', all adopted below; no human has read it}
+
+\begin{corollary}[Uniform string tension on {$(0,1.80]$}]\label{cor:uniform}
+Under the certificate hypotheses of \vv\ (Sections~6.6 and~7.4), $\Delta(4;\beta)\le0.0449$ for every $0<\beta\le1.80$ (Section~\ref{sec:cover}). Hence Theorem~\ref{thm:flux} holds for every $\beta\in(0,1.80]$ and the area law $0\le\nu(W_{R,T})\le e^{-sRT}$ holds in every limit point of cubes, with $s>0.127823$; in particular in the limit $\nu$ of \vv, Corollary~4.4. At $\beta=0$ see Remark~\ref{rem:beta0}.
+\end{corollary}
+\status{\cert\ (theorem \pcert; coverage of the seed \cert)}{ROA3 re-derived the coverage band by band; the recomputed cells of \fp{full-band-corrected/} are not yet reviewed by a model of another family}
+
+\begin{remark}[The point $\beta=0$]\label{rem:beta0} As in \vv\ (Remark~8.1), at $\beta=0$ the link variables have the product Haar law and the transfer operator projects onto the constants, so all excited eigenvalues vanish: the odd-sector energy is $+\infty$, $Z^-=Z$ and $z_-=0$. Each fundamental loop in which some link appears an odd number of times has zero mean (the Haar measure of that link is invariant under $U\mapsto-U$, which flips the integrand); this holds for coordinate-plane rectangles, whose boundary uses each link once. Hence (a)--(c) of Theorem~\ref{thm:flux} hold trivially at $\beta=0$ for such rectangles, and Corollary~\ref{cor:uniform} extends to $0\le\beta\le1.80$; the certificates themselves cover $0<\beta\le1.80$. Negative $\beta$ is not considered.
+\end{remark}
+
+\section{Inputs}\label{sec:inputs}
+Everything below is taken from \vv\ and from the project folder \fp{bh-foundation/}, which rewrites the area-law chain of Sussman and Alp\"oge \cite[\S18]{SussmanAlpoge2026} and uses the twist-implies-area inequality of Tomboulis and Yaffe \cite{TomboulisYaffe1985}. It was refereed by GPT (RAL, \fp{review-bh-foundation/}: ``correct with corrections'', proved given the seed). For a slice $\Sigma$ and a direction taken as time, let $\lambda_0\ge\lambda_1\ge\dots\ge0$ be the eigenvalues of the physical transfer matrix $T_\Sigma$ \cite{Luscher1977}, $Z(t,\Sigma)=\sum_i\lambda_i^t$, and $r_t(\Sigma)=\sum_{i\ge1}(\lambda_i/\lambda_0)^t$. We use (labels in brackets refer to \fp{bh-foundation/}, \S3):
+\begin{itemize}
+\item[\textbf{F1}] (S1) $Z(t,\Sigma)=\sum_i\lambda_i(\Sigma)^t$; the $\lambda_i$ do not depend on $t$ and $Z$ is symmetric in the three sides.
+\item[\textbf{F2}] (S2, electric reading) With time along $1$ (or $3$), $a_-:=\tfrac12(Z-Z^-)=\sum_i\mu_i^{t}$, $t=n_1$ (resp.\ $n_3$), where the $\mu_i\ge0$ are the eigenvalues of $T_\Sigma$ in the centre-odd sector; they are among the $\lambda_i$, $i\ge1$. So $z\le r_t/(1+r_t)$, and $\max_i\mu_i=\lambda_{\rm odd}$.
+\item[\textbf{F3}] (S3, magnetic reading) With time along $2$ (along the column): $Z^-(L,m,L)=\Tr T_1^{\,m}=\sum_i\mu_i''(L,L)^m$ with $T_1\ge0$ the transfer matrix with one reversed plaquette in the slice; the $\mu_i''$ do not depend on $m$. Put $\lambda_-=\max_i\mu_i''$ and $\varepsilon=\log(\lambda_0/\lambda_-)\ge0$ ($Z^-\le Z$), $u_L=L\,\varepsilon$ for the $L\times L$ slice.
+\item[\textbf{F4}] (S4, twist implies area) $0\le\langle W_{R,T}\rangle_{\mathbf n}\le8^{T/n_3}z_-(\mathbf n)^{RT/(n_1n_3)}$ for $R\le n_1/2$, $T\le n_3-1$.
+\item[\textbf{F5}] (D1) For summable $\kappa_i\ge0$ and real $\mu\ge1$: $\sum\kappa_i^\mu\le(\sum\kappa_i)^\mu$. Consequently $r_{\mu t}\le r_t^{\mu}$; $F(t,\Sigma)/t$ is non-increasing, $\lambda_0(\Sigma)\ge e^{|\Sigma|P}$, and $\log(1+r_t(\Sigma))\le\delta(t,\Sigma)$.
+\item[\textbf{F6}] (D4) Let $e(l)=2F(l,2l,2l)-F(2l,2l,2l)$. Let $l\ge3$ be an integer and suppose $e(l)\le x_0$ with $0<x_0\le0.069$; put $\theta=12.9\,x_0$. For $n=2^kl$, $k\ge1$, $\mathsf t=\theta^{n/l}$: $r_n(n,n)\le0.001615\,\mathsf t$ and $\delta_n\le0.01655\,\mathsf t$.
+\item[\textbf{F7}] (\vv, Lemmas~3.2 and~5.1) $e(l)\le\Delta(l)$. Tight three-step map: with $F_\Phi(x)=-\log(1-\tfrac12(e^x-1)^2)$ and $z\ge e(n)$, put $a=F_\Phi(z)$, $b=F_\Phi(2z+a)$, $c=F_\Phi(4z+2a+b)$; then $e(2n)\le c$ and $\Delta(2n)\le4a+2b+c$. For the side-2 application see Lemma~5.2. The map is used on its increasing real branch, where the three input denominators are positive.
+\end{itemize}
+These are the only facts about the model used. Their proofs are in \vv\ (Appendix~D) and \fp{bh-foundation/}; we do not repeat them. The last claim of F5 reads, since $F(t,\Sigma)/t\ge\log\lambda_0\ge|\Sigma|P$,
+\begin{equation}\label{eq:1plusr}
+ 1+r_t(\Sigma)=Z(t,\Sigma)/\lambda_0^t\le e^{\delta(t,\Sigma)} .
+\end{equation}
+
+\section{Proof of Theorem~\ref{thm:flux}}\label{sec:proof}
+Put $A(L,m)=z(L,m,L)\,e^{\delta(L,m,L)}$ for integers $L\ge3$, $m\ge3$; since $a_-=zZ$ and $Z=e^{|\mathbf n|P+\delta}$, we have
+\begin{equation}\label{eq:Aform}
+ A(L,m)=a_-(L,m,L)\,e^{-L^2mP}.
+\end{equation}
+
+\begin{lemma}[Widening, V1 in the form with $A$]\label{lem:V1}
+For integers $W\ge L\ge3$ and $m\ge3$, $A(W,m)\le A(L,m)^{(W/L)^2}$.
+\end{lemma}
+\begin{proof}
+F2 with time along $1$ on the slice $(m,n_3)$ and F5: $a_-(W,m,n_3)=\sum\mu_i^W\le(\sum\mu_i^L)^{W/L}=a_-(L,m,n_3)^{W/L}$ (the $\mu_i$ do not depend on $n_1$). Repeating in direction $3$: $a_-(W,m,W)\le a_-(L,m,W)^{W/L}\le a_-(L,m,L)^{(W/L)^2}$. Put $\kappa=(W/L)^2$, so $|W,m,W|=\kappa|L,m,L|$ and the factors $e^{-|\mathbf n|P}$ in \eqref{eq:Aform} combine to the $\kappa$-th power: the pressure cancels. \qedhere
+\end{proof}
+(The weaker form of V1 in \fp{bh-foundation/} has $z_-$ on the left; ROA3 asks that this line be written, and it is.)
+
+\begin{lemma}[$A\le e^{\delta}-1$]\label{lem:Ae}
+$A(L,m)\le e^{\delta(L,m,L)}-1$, and $z(L,m,L)\le A(L,m)$.
+\end{lemma}
+\begin{proof}
+F2 (time along $1$, $t=L$): $z\le r/(1+r)=1-1/(1+r)$ with $r=r_L(m,L)$; by \eqref{eq:1plusr}, $1/(1+r)\ge e^{-\delta(L,m,L)}$, so $z\le1-e^{-\delta}$ and $A=ze^\delta\le e^\delta-1$. The second claim is $\delta\ge0$. (Equivalently $\tfrac12(Z+Z^-)\ge\lambda_0^{n_1}\ge e^{|\mathbf n|P}$.)
+\end{proof}
+
+\begin{lemma}[Growth of the excess along the column]\label{lem:delta}
+For integers $m\ge L\ge3$, $\delta(L,m,L)\le(m/L)\,\delta_L$.
+\end{lemma}
+\begin{proof}
+Time along $2$ on the slice $(L,L)$: $Z(L,m,L)=\sum\lambda_i^m\le(\sum\lambda_i^L)^{m/L}=Z(L,L,L)^{m/L}$ by F5; subtract $|L,m,L|P=(m/L)L^3P$.
+\end{proof}
+
+\begin{lemma}[Column inequalities]\label{lem:V2}
+Let $L\ge3$, $u_L=L\varepsilon$ as in F3, $r_t=r_t(L,L)$ with time along $2$. For integers $m>n\ge3$, writing $z=z(L,m,L)$:
+\[
+ \text{(i)}\ \ 2z\le\frac mL\,u_L+r_m,\qquad\qquad
+ \text{(ii)}\ \ u_L\le\frac{L}{m-n}\Bigl[r_n-\log(1-2z)\Bigr].
+\]
+\end{lemma}
+\begin{proof}
+By F1, F3: $Z(L,m,L)=\lambda_0^m(1+r_m)$ and $Z^-(L,m,L)\ge\lambda_-^m$ (a sum of nonnegative terms is at least its largest). As $1-2z=Z^-/Z$,
+$1-2z\ge e^{-m\varepsilon}/(1+r_m)\ge e^{-m\varepsilon-r_m}\ge1-m\varepsilon-r_m$, which is (i). ($Z^->0$ because the weight is positive.) For (ii), $Z^-(m)=\sum\mu_i''^m\le\lambda_-^{m-n}\sum\mu_i''^n=\lambda_-^{m-n}Z^-(n)\le\lambda_-^{m-n}Z(n)=\lambda_-^{m-n}\lambda_0^n(1+r_n)$, while $Z^-(m)=(1-2z)Z(m)\ge(1-2z)\lambda_0^m$. Dividing, $(m-n)\varepsilon\le\log(1+r_n)-\log(1-2z)\le r_n-\log(1-2z)$. \qedhere
+\end{proof}
+Lemma~\ref{lem:V2}(ii) uses only $\mu''\ge0$. With $n=m/2$ it is V2(ii) of \fp{bh-foundation/}; here $m-n$ is free, which is what the induction exploits.
+
+\subsection{Constants and the base}
+Assume $\Delta(4)\le0.0449$ and put
+\[
+ a=0.001615,\ d=0.01655,\ t=0.58,\ v=0.274,\ q=0.00028,\ B=0.0173,\ E=dt^2,\ R=at^2 .
+\]
+\emph{(1) Scale $4$.} By F7, $e(4)\le\Delta(4)\le0.0449\le0.069$, and $\theta_4=12.9\cdot0.0449=0.57921<t$. F6 with $l=4$ gives, for $L=8h$, $h=2^j$ ($j\ge0$), where $n/l=2h$:
+\begin{equation}\label{eq:D4a}
+ r_L(L,L)\le a\,t^{2h},\qquad \delta_L\le d\,t^{2h}.
+\end{equation}
+\emph{(2) Restart at scale $8$.} By the tight map F7 from $z=0.0449$: $e(8)\le c<0.021177$ and $12.9\,e(8)\le0.273182<v$ (rational values in Section~\ref{sec:constants}). Apply F6 with $l=8$ and $x_0=0.021177$, so $12.9\,x_0<v$; this gives for $2L=16h$ (here $n/l=2h$)
+\begin{equation}\label{eq:D4b}
+ r_{2L}(2L,2L)\le a\,v^{2h}.
+\end{equation}
+(With the present parameters, the looser D3 map of \fp{bh-foundation/} does not give the bound $v=0.274$.)
+\emph{(3) The elementary inequality} $ht^{2h}\le t^2$ for $h=2^j$: the ratio of consecutive values is $2t^{2h}\le2t^2=0.6728<1$. Hence $h\,dt^{2h}\le E$ and $h\,at^{2h}\le R$ for all $h=2^j$.
+
+\emph{(4) The excess at side 4.} With $\Delta(4)=8\delta_4-\delta_8$ (the pressure terms cancel because $8\cdot4^3=8^3$), $\delta_4=(\Delta(4)+\delta_8)/8\le D:=(0.0449+E)/8=0.006308428\ldots$ using \eqref{eq:D4a} at $h=1$.
+
+\emph{(5) Base of the induction, $L=8$.} By Lemma~\ref{lem:V1} with $(L,W)=(4,8)$, Lemma~\ref{lem:Ae}, Lemma~\ref{lem:delta}:
+\[
+ z(8,20,8)\le A(8,20)\le A(4,20)^4\le(e^{\delta(4,20,4)}-1)^4\le(e^{5D}-1)^4=:w\le1.0545\cdot10^{-6}.
+\]
+Lemma~\ref{lem:V2}(ii) with $L=8$, $m=20$, $n=16$ and $r_{16}(8,8)\le r_8^2\le R^2$ (F5, \eqref{eq:D4a}):
+\[
+ u_8\le2\Bigl[R^2+\frac{2w}{1-2w}\Bigr]\le4.808203\cdot10^{-6}<Bq=4.844\cdot10^{-6}.
+\]
+
+\subsection{Induction on the section}
+\begin{proposition}\label{prop:ind}
+For $L=8h$, $h=2^j$, $j\ge0$: $\ u_L\le B\,q^{h^2}/h$.
+\end{proposition}
+\begin{proof}
+$j=0$ is step (5). Assume it for $h$ and take $m=34hL$, $n=26hL$ (integers).
+
+\emph{Thin column.} By Lemma~\ref{lem:V2}(i), $2z(L,m,L)\le34h\,u_L+r_m\le34Bq^{h^2}+r_m$, and by F5, \eqref{eq:D4a}: $r_m\le r_L^{34h}\le(at^{2h})^{34h}\le a^{34}(t^{68})^{h^2}\le a^{34}q^{h^2}$ since $t^{68}<q$. So $z(L,m,L)\le C\,q^{h^2}$ with $C=17B+a^{34}/2<0.2942$. By Lemma~\ref{lem:delta} and \eqref{eq:D4a}, $\delta(L,m,L)\le34h\,dt^{2h}\le34E$.
+
+\emph{Widening to $2L$.} By Lemma~\ref{lem:Ae}, \ref{lem:V1} with $W=2L$:
+\[
+ z(2L,m,2L)\le A(2L,m)\le A(L,m)^4\le C^4e^{136E}q^{4h^2}=:H\,q^{4h^2},\qquad H\le0.015951976 .
+\]
+\emph{Fat column.} On the section $(2L)^2$, $r_n\le r_{2L}^{13h}\le(av^{2h})^{13h}\le a^{13}(v^{26})^{h^2}\le a^{13}q^{4h^2}$ by F5, \eqref{eq:D4b} and $v^{26}<q^4$ ($n=13h\cdot2L$). Lemma~\ref{lem:V2}(ii) on $(2L,m,2L)$ with $m-n=8hL$, $2L/(m-n)=1/(4h)$, and $-\log(1-x)\le x/(1-x)$:
+\[
+ u_{2L}\le\frac{q^{4h^2}}{4h}\Bigl(a^{13}+\frac{2H}{1-2Hq^4}\Bigr)\le0.007975988\,\frac{q^{4h^2}}{h}<\frac B2\,\frac{q^{4h^2}}{h}=B\,\frac{q^{(2h)^2}}{2h}.
+\]
+This is the claim for $2L=8\cdot(2h)$.
+\end{proof}
+
+\subsection{All sizes}
+\begin{proposition}\label{prop:all}
+For every integer $M\ge4$: $A(M,M)\le q^{M^2/64}$.
+\end{proposition}
+\begin{proof}
+Three regimes. In each we bound $A(L,M)$ for a thin column of length $M$ and widen by Lemma~\ref{lem:V1} to $(M,M,M)$, using $A(L,M)\le q^{h^2}<1$ and $(W/L)^2=M^2/L^2$.
+
+\emph{$M\ge128$.} The intervals $[128\cdot4^j,512\cdot4^j)$ cover $[128,\infty)$; choose $h=2^j$, $L=8h$ with $16h\le M/L<64h$. Lemma~\ref{lem:V2}(i), Proposition~\ref{prop:ind}, F5: $2z(L,M,L)\le64h\,Bq^{h^2}/h+r_L^{16h}\le(64B+a^{16})q^{h^2}$ (as $r_L<1$ and $(at^{2h})^{16h}\le a^{16}q^{h^2}$ using $t^{32}<q$). By Lemma~\ref{lem:delta}, $\delta(L,M,L)\le64h\,dt^{2h}\le64E$. So
+$A(L,M)\le(32B+a^{16}/2)e^{64E}q^{h^2}\le0.7906\,q^{h^2}<q^{h^2}$, and $A(M,M)\le q^{h^2M^2/L^2}=q^{M^2/64}$.
+
+\emph{$16\le M<128$.} Take $L=8$: $2z\le(M/8)Bq+r_8^{M/8}\le16Bq+R^2$ (since $M/8\ge2$), $\delta\le16E$, so $A(8,M)\le(8B+R^2/(2q))e^{16E}q\le0.1519\,q<q$, and $A(M,M)\le q^{M^2/64}$.
+
+\emph{$4\le M<16$.} Take $L=4$: Lemma~\ref{lem:Ae}, \ref{lem:delta}, step (4): $A(4,M)\le e^{(M/4)\delta_4}-1\le e^{4D}-1$ and $(e^{4D}-1)^4\le4.27\cdot10^{-7}<q$, i.e.\ $e^{4D}-1<q^{1/4}$. Hence $A(M,M)\le(q^{1/4})^{(M/4)^2}=q^{M^2/64}$. \qedhere
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:flux}]
+(a) $z_-\le A$, so $z_-(M,M,M)\le q^{M^2/64}=e^{-sM^2}$ by Proposition~\ref{prop:all}.
+(b) Time along $1$ on the $M\times M$ slice: by F2 and \eqref{eq:1plusr}, $\lambda_{\rm odd}^M\le a_-=z\lambda_0^M(1+r_M)\le z\,e^{\delta}\lambda_0^M=A(M,M)\lambda_0^M$. Thus $(\lambda_{\rm odd}/\lambda_0)^M\le q^{M^2/64}$, i.e.\ $-\log(\lambda_{\rm odd}/\lambda_0)\ge sM$. The choice of direction 3 as time gives the other centre sign.
+(c) F4 on the cube: $\langle W_{R,T}\rangle_M\le8^{T/M}z_-(M,M,M)^{RT/M^2}\le8^{T/M}e^{-sRT}$. For fixed $R,T$ the prefactor tends to $1$ along any sequence $M_k\to\infty$; the rectangle observable is local, so the inequality passes to weak limit points. Planes are exchanged by the symmetry of the cube. \qedhere
+\end{proof}
+
+\paragraph{What the proof does not use.} Neither the renormalisation group, nor the companion texts of Sussman--Alp\"oge, nor chessboard estimates, nor uniqueness of the Gibbs state; only F1--F7, which are proved in \vv\ and in \fp{bh-foundation/} for periodic tori. The restriction of the older Theorem~AL to dyadic cubes $2^i\cdot4$ disappears because Proposition~\ref{prop:all} covers every $M$.
+
+\section{The constants, in exact rational arithmetic}\label{sec:constants}
+All constants of Section~\ref{sec:proof} are verified by \fp{review-osare-astra-3/indep_flux.py}, which imports nothing from the project: it uses \fp{ratbounds.py} (rational Taylor/\,$\operatorname{atanh}$ bounds for $\exp$ and $\log$, 60-digit outward rounding after each operation, self-test). The ROA3 script bounds the logarithms directly by rational series. The rational fractions used in the proof (with $2w/(1-2w)$ in place of $-\log(1-2w)$) were checked separately with the same outward bounds for the exponentials, by \fp{review-note-flux/check.py}, which gives an upper bound $4.808202614335\cdot10^{-6}$ for the base. The script was rerun for this note: output identical to the stored \fp{out/indep_flux.out}. The producer's own script (\fp{osare-astra-3/bounds.py}, a second rational series) agrees (referee ROA3: byte-identical rerun). Table~\ref{tab:const} lists every inequality (value on the left rounded up, bound on the right rounded down).
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}llr@{\,$<$\,}l@{}}
+\toprule
+Step & Inequality & value & bound\\
+\midrule
+(1) & $12.9\cdot0.0449<t$ & 0.579210000000 & 0.58\\
+(2) & $12.9\,e(8)<v$ (tight map from $z=0.0449$) & 0.273181203876 & 0.274\\
+(5) & $2w<1$, $2w=2(e^{5D}-1)^4$ & $2.108938\cdot10^{-6}$ & 1\\
+(5) & $u_8\le2[R^2+2w/(1-2w)]<Bq$ & $4.808203\cdot10^{-6}$ & $4.844\cdot10^{-6}$\\
+(3) & $2t^2<1$ & 0.6728 & 1\\
+ind. & $t^{68}<q$ & $8.19\cdot10^{-17}$ & $2.8\cdot10^{-4}$\\
+ind. & $v^{26}<q^4$ & $2.41\cdot10^{-15}$ & $6.14\cdot10^{-15}$\\
+ind. & $2Hq^4<1$ & $1.97\cdot10^{-16}$ & 1\\
+ind. & $\tfrac14[a^{13}+2H/(1-2Hq^4)]<B/2$ & 0.007975987654 & 0.00865\\
+$M\ge128$ & $t^{32}<q$ & $2.69\cdot10^{-8}$ & $2.8\cdot10^{-4}$\\
+$M\ge128$ & $(32B+a^{16}/2)e^{64E}<1$ & 0.790572434979 & 1\\
+$16\le M<128$ & $(8B+R^2/(2q))e^{16E}<1$ & 0.151870448561 & 1\\
+$4\le M<16$ & $(e^{4D}-1)^4<q$ & $4.2647\cdot10^{-7}$ & $2.8\cdot10^{-4}$\\
+conclusion & $0.127823<\log(1/q)/64$ & 0.127823 & 0.127823764\\
+\bottomrule
+\end{tabular}
+\caption{The inequalities of the proof (hypothesis $\Delta(4)\le0.0449$), \pcert. Further values: $D=0.0063084275$, $w\le1.0545\cdot10^{-6}$, $C<0.2942$, $H\le0.015951976$.}\label{tab:const}
+\end{table}
+
+\paragraph{Margins and robustness.} A numerical bisection with $q$ and $B$ fixed and $t$ and $v$ adjusted gives a feasible seed threshold of about $0.044993$; each accepted evaluation is certified. At $0.0449$ the relative margin of the base ($4.8082\cdot10^{-6}$ against $4.844\cdot10^{-6}$) is below $1\%$, that of the step ($0.007976$ against $B/2=0.00865$) above $7\%$. For smaller seeds the same script, with $q,B$ taken from a coarse grid and not optimised, gives $s\ge0.143911$ if $\Delta(4)\le0.031$ and $s\ge0.190719$ if $\Delta(4)\le0.016781039253$; these band-dependent improvements are not claimed in the theorem. 
+
+\section{The seed on \texorpdfstring{$(0,1.80]$}{(0,1.80]}}\label{sec:cover}
+Theorem~\ref{thm:flux} needs only $\Delta(4;\beta)\le0.0449$. The certified values are taken from \vv\ and the folders \fp{full-band-corrected/} and \fp{band-grid-2/}; they are \cert\ under (H2)--(H5) (for $\beta\ge1.50$) and (I1)--(I3), (N1) (for $\beta<1.50$) of \vv, i.e.\ the arithmetic and implementation hypotheses of the parent paper, which we do not restate.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}l>{\raggedright}p{7.0cm}>{\raggedright\arraybackslash}p{4.3cm}@{}}
+\toprule
+Range of $\beta$ & Certified bound & Source / margin to $0.0449$\\
+\midrule
+$(0,0.50]$ & 10 cells on $(0,0.50]$ give $\Delta(2)\le0.024798784190$. The tight map gives $\Delta(4)\le0.009561648992709$ (the looser path via $\Delta(2)\le0.050$ also gives $0.0438528$) & \fp{cells_n2.log}; $\ge0.0353$\\
+$[0.50,1.425]$ & $\Delta(4)\le0.009670890603$ (37 cells) & \fp{cells_ff.log}; $\ge0.035$\\
+$[1.425,1.50)$ & $\Delta(4)\le0.016781039253$ (3 cells; at $1.50$ the right-hand cell is used under (H2)--(H5)) & \fp{cells_ff.log}; $\ge0.028$\\
+$[1.50,1.76]$ & $\Delta(4)\le0.030952011481$ (maximum on $[1.74,1.75]$) & \vv\ Appendix~B; $\ge0.0139$\\
+$(1.76,1.80]$ & $\Delta(4)\le0.044888407760$ (cell $[1.79,1.795]$); next largest $0.044549004264$ & \vv\ Appendix; $\ge\mathbf{1.1592240\cdot10^{-5}}$\\
+\bottomrule
+\end{tabular}
+\caption{Coverage of the hypothesis $\Delta(4)\le0.0449$. All 58 lower-band cell bounds agree with the original logs to twelve printed digits. The 33 upper-band bounds are inherited from version~1.}\label{tab:cover}
+\end{table}
+The looser path gives $\Delta(4)\le0.0438528$ on $(0,0.50]$. The guaranteed clearance from $0.0449$ on $(1.76,1.80]$ is at least $0.000011592240$, thin ($2.6\cdot10^{-4}$ in relative terms); it is the bottleneck of the whole statement, not the constants of Section~\ref{sec:constants}, and it is as reliable as the cell certificates of \vv.
+
+\section{Comparison with what was known}\label{sec:compare}
+Table~\ref{tab:compare} compares three lower bounds for the tension exponent, band by band, taken from \vv\ (Theorem~5.3 and the following remark; $\Lambda=\log(1/\theta)$ with $\theta=12.9\,x_0$).
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Band & AL: $\Lambda/32>$ & $\sigma^+=(\Lambda+0.835)/32>$ & This note\\
+ & \textit{proved, given seed} & \textit{conditional (seed + recursion)} & \textit{proved, given seed}\\
+\midrule
+$(0,0.50]$ & 0.0815 & 0.1076 & 0.127823\\
+$[0.50,1.50]$ & 0.0478 & 0.0739 & 0.127823\\
+$[1.50,1.63]$ & 0.0635 & 0.0896 & 0.127823\\
+$(1.63,1.76]$ & 0.0286 & 0.0547 & 0.127823\\
+$(1.76,1.80]$ & 0.0170 & 0.0431 & 0.127823\\
+\bottomrule
+\end{tabular}
+\caption{Lower bounds for the area-law exponent ("proved, given seed": proved given the applicable seed; "conditional": conditional on the seed and on the numerical recursion of SA Prop.~18.16(c)), SU(2) Wilson, three dimensions, lattice units.}\label{tab:compare}
+\end{table}
+\begin{itemize}
+\item \textbf{Theorem AL} of \vv\ (\pcert, tension $\sigma\ge\Lambda/32>0.0170$) proves the elementary exponent by taking the dyadic limit, and its finite-volume flux bound includes a subexponential prefactor. The uniform exponent here exceeds the five lower bounds reported for AL, with a ratio of about $7.5$ between the guarantees on the weakest band $(1.76,1.80]$ ($0.127823/0.0170$); on the best band $(0,0.50]$ the ratio is $1.6$.
+\item \textbf{$\sigma^+>0.0431$} is conditional on the numerical recursion $E_0,\dots,E_6$ of \cite[Prop.~18.16(c)]{SussmanAlpoge2026}, recomputed by two model referees but not part of our proofs; it is not claimed here. The bound of this note, proved given the applicable seed, exceeds the conditional $\sigma^+$ on all five bands of Table~\ref{tab:compare}, but the comparison is of certified lower bounds only, each from its own hypotheses (AL and $\sigma^+$ use $e(4)$ through $x_0$; this note uses $\Delta(4)\le0.0449$, which on the low bands is far from sharp).
+\item For $\beta<1/4$ an area law is known by a different method \cite{CaoNissimSheffield2025}.
+\item No claim of sharpness: a leading-order strong-coupling estimate of the tension is much larger at $\beta=1.8$ (about $0.92$, \numer, reported by ROA3 and not recomputed here, indicative only), so the bound is not in tension with it. Nothing is said about the continuum limit.
+\end{itemize}
+
+\section{What is not new, and where the gain comes from}\label{sec:novelty}
+\paragraph{Not new.} The argument re-optimises the transfer-matrix and tube method of Sussman--Alp\"oge \S18; Lemma~18.11(d) supplies the arbitrary-period version of the twist-to-area step, an implication due to Tomboulis and Yaffe. The chain consists of Sussman--Alp\"oge \S18 (twist-weight and column inequalities of Lemmas~18.11, 18.14; tube induction of Prop.~18.16(a),(b); the criterion with the numbers of eq.~(57), at line 50511 of \fp{YMM2.txt}) joined to the twist-implies-area inequality of Tomboulis and Yaffe \cite{TomboulisYaffe1985}, in the form rewritten and refereed in \vv\ (Appendix~D) and \fp{bh-foundation/}. The seed, the doubling lemma and the tight map are those of \vv. This note is an optimisation of that chain, not a new idea; priority of the underlying scheme belongs to Sussman and Alp\"oge. Their BH(b) already treats integer sides with the strong recursion, so the novelty claimed is limited to the estimate of this note.
+
+\paragraph{What is new in this note (and its limits).} The contribution is a stronger quantitative bound within this project, uniform over the certified range and valid for every integer cube size. It combines the side-four excess bound ($\delta_4\le0.006308428$), fourth-power widening, separately chosen tube lengths, and the restart at side eight using the tight map. For comparison, AL has $z_-\le\theta^{M^2/32}=(\theta^2)^{M^2/64}$, so the weight per area $64$ is $\theta^2\approx0.335$ at the worst band; here it is $q=0.00028$, and $\log(1/q)/\log(1/\theta^2)\approx7.5$. The thermal number $r\approx0.0016\,\theta^2$ of the AL base is replaced by the defect of the $4^3$ cube raised to the fourth power by widening $4\to8$ (Lemma~\ref{lem:V1}, with Lemma~\ref{lem:Ae}), $w\approx(5\delta_4)^4\approx10^{-6}$; the induction then keeps $q$ fixed with longer columns ($34h$ instead of $8h$, free $m-n$ in Lemma~\ref{lem:V2}(ii)). All of these are choices inside the argument of \S18, and no claim is made beyond the estimate itself.
+
+\begin{remark}[Seeds of arbitrary size; the odd sector alone]\label{rem:size}
+Referee ROA4 (Claude Opus~5.5, \fp{review-osare-astra-4/}) confirmed ``correct'' a rescaling by the producer GPT Astra (\fp{osare-astra-4/}, \S3): for any integer $n\ge3$ with $\Delta(n)\le0.0449$ and all $M\ge n$, $z_-(M,M,M)\le e^{-s'M^2/n^2}$ and $E_{\rm odd}(M)\ge s'M/n^2$ with $s'=\log(1/q)/4$ (for $n=4$ this is Theorem~\ref{thm:flux}); all estimates are in ratios and dimensionless defects, with the base $4$ replaced by $n$ and $L=8h$ by $2nh$. This is \proved\ given the seed with inherited constants. The same referee agrees that the odd sector alone does not yield a seed: a neutral doublet of energies $0,\epsilon$ added to an abstract spectrum leaves the odd minimum unchanged and adds $\log2$ to the defect as $l\epsilon\to0$. This is a spectral obstruction, not a statement about the Wilson model, and it is reported here only to delimit what the flux theorem does \emph{not} give.
+\end{remark}
+
+\begin{remark}[A cell beyond $1.80$ --- fragile, not used]\label{rem:cell}
+The archived enclosures yield a conditional gap certificate on $[1.80,1.8042]$, with $\Delta(4)\le0.074929<0.075$. The ROA3 reconstruction gives $0.074927460$ using 16 pieces. In the reconstruction, an upward perturbation of roughly $1.19\times10^{-4}$ relative to the archived upper inputs at $1.85$ exhausts the clearance. The tested cell ending at $1.8043$ misses the $0.075$ threshold. It is outside the scope of the flux theorem (the scheme here closes only up to $\Delta(4)\approx0.044993$), and we do not rely on it.
+\end{remark}
+
+\section{Review status and statement on AI assistance}\label{sec:decl}
+\paragraph{Status of each part.} (i) The proof of Theorem~\ref{thm:flux} was derived by GPT Astra~6.3 (\fp{osare-astra-3/}, \S1) and refereed line by line by Claude Opus~5.5 (ROA3: correct, with editorial corrections that we adopted: the $A$-form of V1, the inequality $A\le e^\delta-1$, and the remark on the tight map); the constants were rechecked with independent rational code; 1,434 numerical comparisons based on the exactly solvable $\mathbb Z_2$ model showed no violation (\numer, a check of signs and directions only, not a proof for $SU(2)$). Review to date includes GPT/Codex cross-checks of the derivation, rational constants and archived cell coverage (\fp{review-note-flux/}, referee RNF: publishable with corrections, all applied here). Cell-generation assumptions remain those of \vv. (ii) The inputs F1--F7 come from the chain refereed by GPT (RAL, \fp{review-bh-foundation/}) and from \vv, whose Theorem~AL chain was read by two model families; the Opus referee ROA3 is independent of the producer but \emph{not} independent of these lemmas, which are in large part Claude text. (iii) The seed coverage is \cert; the recomputed cells of \fp{full-band-corrected/} have not been reviewed by a model of another family, and the 33 upper-band cells are inherited from version~1. (iv) Remark~\ref{rem:size} is refereed by Opus; Remark~\ref{rem:cell} only recorded. \textbf{No human expert has reviewed any of it.}
+
+\paragraph{How the work was done.} As in \vv\ (Section~11): the author, Alberto Francescato, directs the project and takes responsibility for the text; the derivations, code, computations and reviews were produced with AI assistance by language models of three families (Claude of Anthropic, GPT of OpenAI, DeepSeek). The theorem and its proof here were derived by GPT Astra~6.3, refereed by Claude Opus~5.5, and this manuscript was drafted by Claude Sonnet~5.5 from the project records, with no new mathematics beyond the cited folders. Author accountability and review by a human expert are distinct facts: the first is stated here; independent human expert review has yet to take place. We ask readers to treat every \proved\ label as a claim to be checked. External references follow the source checks recorded by the individual referees (\fp{bh-foundation/}, ROA3, RNF); Tomboulis--Yaffe was read at the source only by the referee RAL, and the Sussman--Alp\"oge manuscript is a work in progress, declared largely LLM-written and not vetted.
+
+\paragraph{Reproduction.} From the project root (about 4 s, one thread, no large matrices):
+\begin{verbatim}
+.venv/bin/python -B review-osare-astra-3/indep_flux.py
+.venv/bin/python -B review-note-flux/check.py
+\end{verbatim}
+The first reproduces the ROA3 check (logarithm bounded directly), Table~\ref{tab:const} and the band-dependent values of Section~\ref{sec:constants}; the second checks the rational fractions of the note. The producer's script is \fp{osare-astra-3/run.sh}. Hashes of inputs: \fp{osare-astra-3/inputs.sha256}.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

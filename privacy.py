@@ -32,6 +32,7 @@ subs = [
     (re.compile(r"\bnel " + B), "nella workstation"), (re.compile(r"\bdal " + B), "dalla workstation"),
     (re.compile(r"\bIl " + B), "La workstation"), (re.compile(r"\bil " + B), "la workstation"),
     (re.compile(B), "workstation"),
+    (re.compile(B.lower()), "workstation"), (re.compile(r"\b(?:" + "aibo" + "s|" + "ly" + "ra)\\b"), "workstation"),   # lower-case host names (v1.2)
     (re.compile(r"in questa " + S), "in questo lavoro"), (re.compile(r"in this " + S), "in this work"),
 ]
 TEXT = {".md", ".py", ".sh", ".tex", ".bib", ".txt", ".log", ".out", ".time", ".toml", ".lean", ".cff", ".json", ".cpp", ""}
@@ -73,6 +74,10 @@ edit("area-law-band-opus/threshold.py", [("import sys; sys.path.insert(0, '.')",
 edit("full-band-corrected/bh_chain.py", [('ROOT = "<project root>/"', 'ROOT = os.path.join(' + HERE + ', "..") + "/"'),
      ("import re, sys\n", "import re, sys\n")])
 edit("area-law-band/check.py", [('"full-band/out/', '"full-band-corrected/out/'), ('"paper-2026/paper.tex"', '"paper/paper.tex"')])
+# Version 1.2: the paper source of version 3 is in paper/ (not paper-2026-v3/); the archived second copy of the n0 = 2 cell log
+# (private folder review-paper-v3/, not included) is replaced by the referee's re-run kept in review-sigma-small-beta/cells_n2.txt.
+edit("review-note-flux/check.py", [('"paper-2026-v3/paper.tex"', '"paper/paper.tex"')])
+edit("review-sigma-small-beta/check.py", [("'review-paper-v3/cells_n2.log'", "'review-sigma-small-beta/cells_n2.txt'")])
 for rel in ("review-fluxfree/z2_lemmas.py", "review-fluxfree/ff_tight.py"):
     p = os.path.join(dest, rel)
     if os.path.exists(p):

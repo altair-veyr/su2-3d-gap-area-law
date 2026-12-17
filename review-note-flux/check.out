@@ -1,0 +1,13 @@
+58 corrected bounds agree with the original logs and Appendix C.
+0 to 0.50: 10 cells, maximum at (Fraction(9, 20), Fraction(1, 2)): 0.024798784190
+0 to 0.70: 18 cells, maximum at (Fraction(27, 40), Fraction(7, 10)): 0.049685635107
+0.50 to 1.425: 37 cells, maximum at (Fraction(7, 5), Fraction(57, 40)): 0.009670890603
+1.425 to 1.50: 3 cells, maximum at (Fraction(59, 40), Fraction(3, 2)): 0.016781039253
+33 Appendix B bounds agree with the archived upper-band logs.
+1.50 to 1.76: 26 cells, maximum at (Fraction(87, 50), Fraction(7, 4)): 0.030952011481
+1.76 to 1.80: 7 cells, maximum at (Fraction(179, 100), Fraction(359, 200)): 0.044888407760
+Margin: 0.000011592240
+u8 <= 0.000004808202614335
+induction coefficient <= 0.007975987653751014
+2Hq^4 <= 0.00000000000000019609955
+Tight map from the actual low-band ceiling: 0.009561648992709

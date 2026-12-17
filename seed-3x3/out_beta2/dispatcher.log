@@ -1,0 +1,12 @@
+2026-12-14 16:46:57 dispatcher start: 48 jobs from <project root>/seed-3x3/jobs.txt, MAXLOAD=30 MAXJOBS=30 PY=<project root>/.venv/bin/python
+2026-12-14 16:47:42 load1=15.74 started 14 job(s) (next index 14/48), running 14
+2026-12-14 16:49:57 load1=16.07 started 13 job(s) (next index 27/48), running 27
+2026-12-14 16:52:12 load1=27.66 started 2 job(s) (next index 29/48), running 29
+2026-12-14 18:41:03 load1=27.70 started 2 job(s) (next index 31/48), running 26
+2026-12-14 18:42:33 load1=26.71 started 1 job(s) (next index 32/48), running 25
+2026-12-14 18:43:18 load1=26.79 started 2 job(s) (next index 34/48), running 26
+2026-12-14 18:45:33 load1=26.24 started 3 job(s) (next index 37/48), running 26
+2026-12-14 18:47:48 load1=25.21 started 4 job(s) (next index 41/48), running 25
+2026-12-14 18:50:03 load1=25.19 started 4 job(s) (next index 45/48), running 26
+2026-12-14 18:52:18 load1=26.89 started 3 job(s) (next index 48/48), running 28
+2026-12-14 20:34:24 dispatcher done

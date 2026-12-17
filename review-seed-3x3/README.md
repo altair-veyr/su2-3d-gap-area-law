@@ -11,9 +11,9 @@
 | **codice** 3×3 (`kernel.py`, `bridge.py`, `slice3.py`, `refine.py`, `collect.py`, `ray.py`, `finish.py`, `transfer.py`) | base gauge-invariante, N = 11, Temple/Rayleigh, arrotondamento verso l'esterno | **corretto** [certificato con ipotesi; rivisto da Claude Opus]. Nessun errore trovato nelle disuguaglianze né nei versi degli arrotondamenti. `tests.py` prova meno di quanto il README lascia intendere (sotto, §1.3); i buchi sono coperti dai miei test T1–T5, tutti superati |
 | **e(3)** a β = 1,5 / 1,8 / 1,81 | ≤ 0,005413145835 / 0,045620049587 / 0,050653566119 | **corretto** [certificato con ipotesi; rivisto da Claude Opus]. Riprodotti in razionali esatti con un metodo diverso; a 1,81 la catena rieseguita da zero dà JSON **identici** agli originali |
 | **e(5)** a β = 1,8 / 1,81 | ≤ 0,023793927918 / 0,028904251137 | **corretto** [certificato con ipotesi per e(3), dimostrato il cambio di taglia di `tail-t25/` §2; rivisto da Claude Opus]. Puntuale: nulla vale su (1,80725; 1,81) |
-| **β = 2** | e(3) ≤ 0,541695477165, nodo aperto; coda di 48 lavori, 15–220 ore-core | **confermato aperto**. Il prompt riassume «e(3) ≤ 0,54»: è arrotondato **per difetto**, il tetto corretto è 0,541696. Il costo è realistico (misurato ≈ 45 ore-core a cache fredda, §4). La chiusura **non è garantita** ma è **probabile** [numerico]: servono V ≤ 0,005563; la mia sonda R = 12 dà già 0,004810 fino a E = 12 e il guscio E = 14 stimato vale ≈ 0,0002. La sonda certifica anche e(3; 2) ≤ 0,1374 [non rivisto] |
+| **β = 2** (vedi anche §6: **chiuso** con R = 16, e(3) ≤ 0,055112, e(5) ≤ 0,033877) | e(3) ≤ 0,541695477165, nodo aperto; coda di 48 lavori, 15–220 ore-core | **confermato aperto**. Il prompt riassume «e(3) ≤ 0,54»: è arrotondato **per difetto**, il tetto corretto è 0,541696. Il costo è realistico (misurato ≈ 45 ore-core a cache fredda, §4). La chiusura **non è garantita** ma è **probabile** [numerico]: servono V ≤ 0,005563; la mia sonda R = 12 dà già 0,004810 fino a E = 12 e il guscio E = 14 stimato vale ≈ 0,0002. La sonda certifica anche e(3; 2) ≤ 0,1374 [non rivisto] |
 
-**In una riga.** Il codice nuovo è corretto e il punto β = 1,81 supera davvero il muro 1,80725, con e(5) ≤ 0,028905. È però un punto isolato su una semiretta già «in prima finestra». Per il Teorema CP′ non cambia l'ipotesi aperta (P3\*) lungo una semiretta (§3). A β = 2 la coda R = 16 dell'autore probabilmente chiude il nodo (5; 2), ma con margine sottile (§4).
+**In una riga.** Il codice nuovo è corretto e il punto β = 1,81 supera davvero il muro 1,80725, con e(5) ≤ 0,028905. È però un punto isolato su una semiretta già «in prima finestra». Per il Teorema CP′ non cambia l'ipotesi aperta (P3\*) lungo una semiretta (§3). A β = 2 la coda R = 16, eseguita il 14 dicembre, chiude il nodo (5; 2): e(5; 2) ≤ 0,033877 (§6), con margine sottile.
 
 ## 1 · Correttezza del codice
 
@@ -116,10 +116,51 @@ Che cosa aggiunge al Teorema CP′ (lettura di `review-tail-t25/` §3, che ho le
 
 **Che cosa servirebbe per chiudere il nodo.** (i) La coda R = 16 così com'è, che decide la questione per P = 8. (ii) Se non basta, aumentare P (la parte interna 0,0034 è la varianza propria del vettore P = 8 fino a E = 10, ed è già il 61 % del margine); P = 10 porta le colonne da 34 a 154 orbite. (iii) Una coda per gusci (pesi D massimi per tipo di etichetta, come ρ, estesi a E = 14, 16). La sonda R = 12 è già fatta (sopra); prima di (i) basta controllare che la parte interna fino a E = 12 coincida con quella di `r12_out/raw.json`.
 
+## 6 · β = 2 (R = 16): la coda completa
+
+*Aggiunta del 15 dicembre 2026.* Il coordinatore ha eseguito sulla workstation i 48 lavori della coda (P = 8, R = 16) e ha copiato le uscite in `seed-3x3/out_beta2/`. Le ho controllate da qui con [`beta2_r16.py`](beta2_r16.py) e [`beta2_chain.py`](beta2_chain.py), nella mia copia, con al più 2 processi.
+
+**Provenienza [verificato].** La chiave dei file, `0de6b2d8a865969699fb`, coincide con l'hash di `queue3.py` ricalcolato **qui**. L'hash copre tutti i `.py` di `seed-3x3/` e `full-band-corrected/code/` più `bridge_2.json`. Quei file sono invariati rispetto a [`inputs_seed3x3.sha256`](inputs_seed3x3.sha256). I lavori hanno quindi girato sul codice che ho rivisto. `STATUS.txt` riporta 48 marcatori di fine e nessun lavoro incompleto.
+
+**Copertura [verificato]** ([`beta2_r16_shells.log`](beta2_r16_shells.log)). Ci sono 48 file, cioè 24 classi di residui per ciascuno dei 2 segni. Per ogni segno ci sono 15779 righe: sono le orbite 34…15812, ciascuna una sola volta e nella sua classe mod 24, con 34 valori finiti. Le righe si ripartiscono così: E = 10: 120, 12: 663, 14: 2858, 16: 12138. In tutto sono 15813 orbite e **142177 stati**, con E ≤ 16.
+
+**Ricostruzione [verificato]** ([`beta2_r16_rebuild.log`](beta2_r16_rebuild.log)). Nella mia copia ho rifatto la fusione con il codice dell'autore (`slice3.run` in modo merge), poi `refine`. Ho ottenuto `b2r16_raw.json` e `b2r16_ref.json`, **identici** a `raw.json` e `ref.json` a parte `seconds`/`rss`. Anche `finish.py`, `audit.py` e `transfer.py` sul file ricostruito danno gli stessi numeri del coordinatore.
+
+**Catena in razionali esatti** ([`beta2_chain_coordinator.txt`](beta2_chain_coordinator.txt) = [`beta2_chain_rebuilt.txt`](beta2_chain_rebuilt.txt); metodo di §2). Il calcolo è indipendente da `finish.py`, `audit.py` e `transfer.py`.
+
+| passo | m = 0 (U) | m = 1 (T) |
+|---|---|---|
+| μ | [1,285192005141; 1,285192005142] | [1,282563791804; 1,282563791805] |
+| V (R = 16) | ≤ **0,005113921261** | ≤ **0,004925809300** |
+| di cui coda oltre E = 16 | 0,000111026423 | 0,000103518352 |
+| V ≤ 0,005563 | sì | sì |
+| ν | ≤ 0,432015121327 | ≤ 0,440471947836 |
+| L = μ + V/(μ−ν) | ≤ 1,291185980550 | ≤ 1,288413283561 |
+| traccia a tempo 6 | ≤ 4,645122682041 | ≤ 4,586540268454 |
+
+Valori comuni: η ≤ 2,345603·10⁻⁷ (ricalcolato), s₊ ≤ 1,875441501864, s₋ ≤ 0,133983000275 (trasformata mia di `bridge_2.json`). Poi H ≤ 21,306758182678 e M ≥ 2,746945513453. Si ottiene A₀ ≤ 1,056658091612, quindi **e(3; 2) ≤ 0,055111183994**. Il cambio di taglia dà A₁ ≤ 1,097671529001, A₂ ≤ 1,172698796367 e r^{5/3} ≤ 0,017082728214, quindi **e(5; 2) ≤ 0,033876918202**. In razionali il valore è 0,033876918201; tengo 0,033876918202, cioè l'arrotondamento per eccesso dell'autore.
+
+**Coerenza con la previsione di §4 [numerico].** Ho ricalcolato in virgola mobile, dalle righe salvate, il contributo di ogni guscio alla varianza (vettore y di `mass2.review.json`, stesso μ):
+
+| guscio | m = 0 | m = 1 | mia stima precedente |
+|---|---|---|---|
+| E = 10 | 0,003382 | 0,003261 | 0,003382 / 0,003261 (esatto, R = 10) |
+| E = 12 | 0,001427 | 0,001377 | 0,001427 / 0,001377 (esatto, sonda R = 12) |
+| E = 14 | 0,000159 | 0,000151 | 0,00017 ± 0,00005 / 0,00017 ± 0,00007 (campione) |
+| E = 16 | 0,000035 | 0,000033 | «più piccolo di E = 14» |
+| somma = var_hi − tail_hi | 0,005003 | 0,004822 | — |
+| coda oltre 16 | 0,000111 | 0,000104 | ≤ 0,000147 / ≤ 0,000138 |
+
+I gusci E = 10 e 12 coincidono con la sonda R = 12. E = 14 sta dentro la barra d'errore del campione. La coda sta sotto il mio maggiorante. V = 0,005114 cade all'estremo basso della previsione (0,0051–0,0053); V = 0,004926 (twist) sta un po' sotto. Per questo e(3) = 0,0551 viene **migliore** della forchetta prevista, 0,057–0,062. La previsione era prudente ma nella direzione giusta. Il margine resta sottile: 0,00045 in V e 0,0119 in e(3).
+
+**Verdetti.**
+- **e(3; β = 2) ≤ 0,055111183994 < 0,067** [certificato con ipotesi, le stesse di §1: binary64 al più vicino, nessuna BLAS, identità 6j/9j; rivisto da Claude Opus per l'aritmetica, la copertura e la ricostruzione]. Il calcolo pesante l'ha fatto la workstation. Io ho ricontrollato la provenienza, la fusione e tutta l'aritmetica a valle, non le 31558 righe una per una. La loro correttezza poggia sul codice rivisto in §1 (T1–T5) e sulla coerenza dei gusci con la sonda R = 12.
+- **e(5; β = 2) ≤ 0,033876918202 < 0,05** [certificato con ipotesi per e(3), dimostrato il cambio di taglia di `tail-t25/` §2 con s = 3, n = 5; rivisto da Claude Opus]. Vale al **solo** β = 2, cioè al nodo (5; 2) della semiretta t\* = 5/2. Sostituisce la lettura «aperto» della tabella dei verdetti e di §4. Per CP′ è il primo nodo certificato **oltre** n = 4 su t\* = 5/2. Non dice nulla su (1,81; 2) né sui nodi successivi (6; 2,4), (7; 2,8), (8; 3,2).
+
 ## 5 · File e riproduzione
 
 - `seed-3x3/`: copia dell'autore con le mie riesecuzioni (`*.rerun.*`, `mass2.review.json`); `full-band-corrected`, `.venv`: collegamenti simbolici necessari agli import relativi.
-- `rerun.sh`, `indep_chain.py` (+ `indep_chain_*.txt`), `chain181_table.py` (+ `.txt`), `referee_tests.py` (+ `T1.log`, `T2.log`, `T2eps.log`, `T2c.log`, `T3.log`, `T3big.log`, `T4.log`, `T5.log`), `rowcost.py` (+ `rowcost.log`, `rowcost.json`), `vstar.py` (+ `.txt`), `r12.py`, `r12.sh`, `r12_analysis.py` (+ `r12_*.log`, `r12_out/`, `r12_analysis.txt`), `r14s.py`, `r14s.sh` (+ `r14s_*.log`, `r14s_out/`, `r14s_analysis.txt`), `beta2_E12.txt`, `inputs_seed3x3.sha256`.
+- `rerun.sh`, `indep_chain.py` (+ `indep_chain_*.txt`), `chain181_table.py` (+ `.txt`), `referee_tests.py` (+ `T1.log`, `T2.log`, `T2eps.log`, `T2c.log`, `T3.log`, `T3big.log`, `T4.log`, `T5.log`), `rowcost.py` (+ `rowcost.log`, `rowcost.json`), `vstar.py` (+ `.txt`), `r12.py`, `r12.sh`, `r12_analysis.py` (+ `r12_*.log`, `r12_out/`, `r12_analysis.txt`), `r14s.py`, `r14s.sh` (+ `r14s_*.log`, `r14s_out/`, `r14s_analysis.txt`), `beta2_E12.txt`, `inputs_seed3x3.sha256`; §6: `beta2_r16.py` (+ `beta2_r16_*.log`, `seed-3x3/b2r16/`, `seed-3x3/b2r16_raw.json`, `seed-3x3/b2r16_ref.json`), `beta2_chain.py` (+ `beta2_chain_*.txt`).
 
 ```bash
 cd review-seed-3x3
@@ -145,9 +186,9 @@ bash r14s.sh                                              # campione E = 14, ~10
 | **code** 3×3 (`kernel.py`, `bridge.py`, `slice3.py`, `refine.py`, `collect.py`, `ray.py`, `finish.py`, `transfer.py`) | gauge-invariant basis, N = 11, Temple/Rayleigh, outward rounding | **correct** [certified with hypotheses; reviewed by Claude Opus]. No error found in the inequalities or in rounding directions. `tests.py` proves less than the README suggests (§1.3); the gaps are covered by my tests T1–T5, all passed |
 | **e(3)** at β = 1.5 / 1.8 / 1.81 | ≤ 0.005413145835 / 0.045620049587 / 0.050653566119 | **correct** [certified with hypotheses; reviewed by Claude Opus]. Reproduced in exact rationals by a different method; at 1.81 the chain rerun from scratch gives JSON files **identical** to the originals |
 | **e(5)** at β = 1.8 / 1.81 | ≤ 0.023793927918 / 0.028904251137 | **correct** [certified with hypotheses for e(3), proved size change of `tail-t25/` §2; reviewed by Claude Opus]. Pointwise: nothing holds on (1.80725, 1.81) |
-| **β = 2** | e(3) ≤ 0.541695477165, node open; queue of 48 jobs, 15–220 core hours | **confirmed open**. The prompt's summary "e(3) ≤ 0.54" is rounded **down**; the correct ceiling is 0.541696. The cost is realistic (measured ≈ 45 core hours with a cold cache, §4). Closure is **not guaranteed** but **likely** [numerical]: V ≤ 0.005563 is needed; my R = 12 probe already gives 0.004810 up to E = 12 and the estimated E = 14 shell is ≈ 0.0002. The probe also certifies e(3; 2) ≤ 0.1374 [unreviewed] |
+| **β = 2** (see also §6: **closed** with R = 16, e(3) ≤ 0.055112, e(5) ≤ 0.033877) | e(3) ≤ 0.541695477165, node open; queue of 48 jobs, 15–220 core hours | **confirmed open**. The prompt's summary "e(3) ≤ 0.54" is rounded **down**; the correct ceiling is 0.541696. The cost is realistic (measured ≈ 45 core hours with a cold cache, §4). Closure is **not guaranteed** but **likely** [numerical]: V ≤ 0.005563 is needed; my R = 12 probe already gives 0.004810 up to E = 12 and the estimated E = 14 shell is ≈ 0.0002. The probe also certifies e(3; 2) ≤ 0.1374 [unreviewed] |
 
-**In one line.** The new code is correct and the point β = 1.81 truly passes the 1.80725 wall, with e(5) ≤ 0.028905. It is however an isolated point on a ray already "in the first window". For Theorem CP′ it does not change the open hypothesis (P3\*) along a ray (§3). At β = 2 the author's R = 16 queue probably closes the node (5; 2), but with a thin margin (§4).
+**In one line.** The new code is correct and the point β = 1.81 truly passes the 1.80725 wall, with e(5) ≤ 0.028905. It is however an isolated point on a ray already "in the first window". For Theorem CP′ it does not change the open hypothesis (P3\*) along a ray (§3). At β = 2 the R = 16 queue, run on 14 December, closes the node (5; 2): e(5; 2) ≤ 0.033877 (§6), with a thin margin.
 
 ## 1 · Correctness of the code
 
@@ -250,9 +291,50 @@ What it adds to Theorem CP′ (reading of `review-tail-t25/` §3, which I read):
 
 **What would be needed to close the node.** (i) The R = 16 queue as it stands, which settles the question for P = 8. (ii) If it is not enough, increase P (the inner part 0.0034 is the P = 8 vector's own variance up to E = 10, already 61 % of the margin); P = 10 raises the columns from 34 to 154 orbits. (iii) A shell-resolved tail (maximal D per label type, like ρ, extended to E = 14, 16). The R = 12 probe is already done (above); before (i) it suffices to check that the inner part up to E = 12 agrees with `r12_out/raw.json`.
 
+## 6 · β = 2 (R = 16): the full queue
+
+*Added on 15 December 2026.* The coordinator ran the 48 queue jobs (P = 8, R = 16) on the workstation and copied the outputs to `seed-3x3/out_beta2/`. I checked them from here with [`beta2_r16.py`](beta2_r16.py) and [`beta2_chain.py`](beta2_chain.py), in my copy, with at most 2 processes.
+
+**Provenance [checked].** The file key, `0de6b2d8a865969699fb`, equals the `queue3.py` hash recomputed **here**. The hash covers all `.py` files of `seed-3x3/` and `full-band-corrected/code/` plus `bridge_2.json`. Those files are unchanged with respect to [`inputs_seed3x3.sha256`](inputs_seed3x3.sha256). The jobs therefore ran on the code I reviewed. `STATUS.txt` reports 48 done markers and no unfinished job.
+
+**Coverage [checked]** ([`beta2_r16_shells.log`](beta2_r16_shells.log)). There are 48 files, i.e. 24 residue classes for each of the 2 signs. Each sign has 15779 rows: they are orbits 34…15812, each exactly once and in its class mod 24, with 34 finite values. The rows split as E = 10: 120, 12: 663, 14: 2858, 16: 12138. In total there are 15813 orbits and **142177 states**, with E ≤ 16.
+
+**Rebuild [checked]** ([`beta2_r16_rebuild.log`](beta2_r16_rebuild.log)). In my copy I redid the merge with the author's code (`slice3.run` in merge mode), then `refine`. I obtained `b2r16_raw.json` and `b2r16_ref.json`, **identical** to `raw.json` and `ref.json` apart from `seconds`/`rss`. `finish.py`, `audit.py` and `transfer.py` on the rebuilt file also give the coordinator's numbers.
+
+**Exact-rational chain** ([`beta2_chain_coordinator.txt`](beta2_chain_coordinator.txt) = [`beta2_chain_rebuilt.txt`](beta2_chain_rebuilt.txt); method of §2). The computation is independent of `finish.py`, `audit.py` and `transfer.py`.
+
+| step | m = 0 (U) | m = 1 (T) |
+|---|---|---|
+| μ | [1.285192005141, 1.285192005142] | [1.282563791804, 1.282563791805] |
+| V (R = 16) | ≤ **0.005113921261** | ≤ **0.004925809300** |
+| of which tail beyond E = 16 | 0.000111026423 | 0.000103518352 |
+| V ≤ 0.005563 | yes | yes |
+| ν | ≤ 0.432015121327 | ≤ 0.440471947836 |
+| L = μ + V/(μ−ν) | ≤ 1.291185980550 | ≤ 1.288413283561 |
+| trace at time 6 | ≤ 4.645122682041 | ≤ 4.586540268454 |
+
+Common values: η ≤ 2.345603·10⁻⁷ (recomputed), s₊ ≤ 1.875441501864, s₋ ≤ 0.133983000275 (my transform of `bridge_2.json`). Then H ≤ 21.306758182678 and M ≥ 2.746945513453. This gives A₀ ≤ 1.056658091612, hence **e(3; 2) ≤ 0.055111183994**. The size change gives A₁ ≤ 1.097671529001, A₂ ≤ 1.172698796367 and r^{5/3} ≤ 0.017082728214, hence **e(5; 2) ≤ 0.033876918202**. In rationals the value is 0.033876918201; I keep 0.033876918202, the author's upward rounding.
+
+**Consistency with the §4 forecast [numerical].** From the stored rows I recomputed in floating point the contribution of each shell to the variance (vector y of `mass2.review.json`, same μ):
+
+| shell | m = 0 | m = 1 | my earlier estimate |
+|---|---|---|---|
+| E = 10 | 0.003382 | 0.003261 | 0.003382 / 0.003261 (exact, R = 10) |
+| E = 12 | 0.001427 | 0.001377 | 0.001427 / 0.001377 (exact, R = 12 probe) |
+| E = 14 | 0.000159 | 0.000151 | 0.00017 ± 0.00005 / 0.00017 ± 0.00007 (sample) |
+| E = 16 | 0.000035 | 0.000033 | "smaller than E = 14" |
+| sum = var_hi − tail_hi | 0.005003 | 0.004822 | — |
+| tail beyond 16 | 0.000111 | 0.000104 | ≤ 0.000147 / ≤ 0.000138 |
+
+The E = 10 and 12 shells agree with the R = 12 probe. E = 14 lies inside the sampling error bar. The tail lies below my upper bound. V = 0.005114 falls at the low end of the forecast (0.0051–0.0053); V = 0.004926 (twist) is slightly below it. This is why e(3) = 0.0551 comes out **better** than the forecast range 0.057–0.062. The forecast was conservative but pointed the right way. The margin stays thin: 0.00045 in V and 0.0119 in e(3).
+
+**Verdicts.**
+- **e(3; β = 2) ≤ 0.055111183994 < 0.067** [certified with hypotheses, the same as in §1: nearest binary64, no BLAS, 6j/9j identities; reviewed by Claude Opus for the arithmetic, the coverage and the rebuild]. The heavy computation was done on the workstation. I rechecked provenance, merge and all downstream arithmetic, not the 31558 rows one by one. Their correctness rests on the code reviewed in §1 (T1–T5) and on the agreement of the shells with the R = 12 probe.
+- **e(5; β = 2) ≤ 0.033876918202 < 0.05** [certified with hypotheses for e(3), proved size change of `tail-t25/` §2 with s = 3, n = 5; reviewed by Claude Opus]. It holds at β = 2 **only**, i.e. at the node (5; 2) of the ray t\* = 5/2. It replaces the "open" reading of the verdict table and of §4. For CP′ it is the first certified node **beyond** n = 4 on t\* = 5/2. It says nothing about (1.81, 2) nor about the next nodes (6; 2.4), (7; 2.8), (8; 3.2).
+
 ## 5 · Files and reproduction
 
 - `seed-3x3/`: the author's copy with my reruns (`*.rerun.*`, `mass2.review.json`); `full-band-corrected`, `.venv`: symbolic links needed by the relative imports.
-- `rerun.sh`, `indep_chain.py` (+ `indep_chain_*.txt`), `chain181_table.py` (+ `.txt`), `referee_tests.py` (+ `T1.log`, `T2.log`, `T2eps.log`, `T2c.log`, `T3.log`, `T3big.log`, `T4.log`, `T5.log`), `rowcost.py` (+ `rowcost.log`, `rowcost.json`), `vstar.py` (+ `.txt`), `r12.py`, `r12.sh`, `r12_analysis.py` (+ `r12_*.log`, `r12_out/`, `r12_analysis.txt`), `r14s.py`, `r14s.sh` (+ `r14s_*.log`, `r14s_out/`, `r14s_analysis.txt`), `beta2_E12.txt`, `inputs_seed3x3.sha256`.
+- `rerun.sh`, `indep_chain.py` (+ `indep_chain_*.txt`), `chain181_table.py` (+ `.txt`), `referee_tests.py` (+ `T1.log`, `T2.log`, `T2eps.log`, `T2c.log`, `T3.log`, `T3big.log`, `T4.log`, `T5.log`), `rowcost.py` (+ `rowcost.log`, `rowcost.json`), `vstar.py` (+ `.txt`), `r12.py`, `r12.sh`, `r12_analysis.py` (+ `r12_*.log`, `r12_out/`, `r12_analysis.txt`), `r14s.py`, `r14s.sh` (+ `r14s_*.log`, `r14s_out/`, `r14s_analysis.txt`), `beta2_E12.txt`, `inputs_seed3x3.sha256`; §6: `beta2_r16.py` (+ `beta2_r16_*.log`, `seed-3x3/b2r16/`, `seed-3x3/b2r16_raw.json`, `seed-3x3/b2r16_ref.json`), `beta2_chain.py` (+ `beta2_chain_*.txt`).
 
 Commands: see the Italian section (identical).
